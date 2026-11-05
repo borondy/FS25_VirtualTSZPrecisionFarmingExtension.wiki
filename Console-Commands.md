@@ -14,7 +14,7 @@ Open the developer console and type the command. (Whether the console is availab
 
 ## Who can run them?
 
-- The commands (`vtszNutrientDebug`, `vtszNutrientSet`, `vtszSelfTest`) **exist only where the game runs a server**: in single player, for the player hosting a game, and on a dedicated server. They are not registered on a client.
+- `vtszNutrientDebug` and `vtszNutrientSet` work in single player, for the player hosting a game, on a dedicated server console, and **from a multiplayer client as an admin** (log in as admin first). The client sends the command to the server, which checks the admin login, runs it, and sends the result line back to the console. `vtszSelfTest` exists only where the game runs a server.
 - `vtszPerf` is registered on every instance in the code, but it is a developer tool.
 - What a client is allowed to do in multiplayer has **not been tested yet**. Multiplayer as a whole is not tested yet either.
 

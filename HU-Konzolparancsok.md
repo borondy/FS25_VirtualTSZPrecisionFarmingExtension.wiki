@@ -14,7 +14,7 @@ Nyisd meg a fejlesztői konzolt, és írd be a parancsot. (A konzol engedélyez�
 
 ## Ki futtathatja?
 
-- A parancsok (`vtszNutrientDebug`, `vtszNutrientSet`, `vtszSelfTest`) **csak ott léteznek, ahol a játék szervert futtat**: egyjátékos módban, a játékot hosztoló játékosnál és dedikált szerveren. Kliensen nem regisztrálódnak.
+- A `vtszNutrientDebug` és a `vtszNutrientSet` működik egyjátékos módban, a játékot hosztoló játékosnál, a dedikált szerver konzolján, és **többjátékos kliensről adminként** (előbb jelentkezz be adminnak). A kliens elküldi a parancsot a szervernek, az ellenőrzi az admin jogosultságot, lefuttatja, és az eredménysort visszaküldi a konzolra. A `vtszSelfTest` csak ott létezik, ahol a játék szervert futtat.
 - A `vtszPerf` a kódban minden példányon regisztrálódik, de fejlesztői eszköz.
 - Hogy a kliens jogosultsága mit enged többjátékos módban, **még nincs tesztelve**. Ugyanígy a többjátékos mód egésze sincs még tesztelve.
 
