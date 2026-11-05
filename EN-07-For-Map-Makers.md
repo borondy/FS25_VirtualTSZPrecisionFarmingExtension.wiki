@@ -1,11 +1,11 @@
-🇭🇺 [Magyar változat](HU-Terkepkeszitoknek)
+🇭🇺 [Magyar változat](HU-07-Terkepkeszitoknek)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
 
 # For map makers
 
-This page is for anyone who wants to run the mod on another map, or change the Szalók settings. As a player you do not need it: [Getting started](Getting-Started) is enough.
+This page is for anyone who wants to run the mod on another map, or change the Szalók settings. As a player you do not need it: [Getting started](EN-01-Getting-Started) is enough.
 
 ## Can I use it on my map?
 
@@ -136,7 +136,7 @@ Every P and K `fruitRequirement` is the removal of the main product in kg at a t
 </nutrientMaps>
 ```
 
-Take the real values from a source (the sources of the mod are on the [Sources](Sources) page). The comments in the config say where each value comes from and where it is an estimate.
+Take the real values from a source (the sources of the mod are on the [Sources](EN-11-Sources) page). The comments in the config say where each value comes from and where it is an estimate.
 
 ### Cut count for grass, alfalfa and clover
 
@@ -180,7 +180,7 @@ Things to watch:
 
 - A new **solid** product shares the fill plane of FERTILIZER, and its name must also go into the `SOLID_PRODUCTS` list in `scripts/VtszNutrients.lua`. That is a change in the mod code, so it works only for the mod's own products (or in your fork), not from a map's `map.xml`.
 - If a product without nitrogen needs its own application rate, add it to the `<rateControl>` list (`default`, `step`, `min`, `max` in l/ha).
-- Adding or removing a product shifts the saved product IDs; for one pass the product lock can be wrong. Details: [Technical details](Technical-Details).
+- Adding or removing a product shifts the saved product IDs; for one pass the product lock can be wrong. Details: [Technical details](EN-08-Technical-Details).
 
 ### Catch crops
 
@@ -283,4 +283,4 @@ The file name depends on the bit depth: `vtsz_<id>Map.grle` at 5 bit, `vtsz_<id>
 
 On loading you should see three lines in `log.txt`, one per map, for example `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new` (new map) or ending in `loaded from savegame`.
 
-See also: [Getting started](Getting-Started) · [Technical details](Technical-Details) · [Console commands](Console-Commands) · [Known limitations](Known-Limitations)
+See also: [Getting started](EN-01-Getting-Started) · [Technical details](EN-08-Technical-Details) · [Console commands](EN-09-Console-Commands) · [Known limitations](EN-10-Known-Limitations)

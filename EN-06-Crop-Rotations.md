@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Vetesforgok)
+🇭🇺 [Magyar változat](HU-06-Vetesforgok)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -29,7 +29,7 @@ Each chart has four strips: nitrogen, phosphorus, potassium and organic matter. 
 - **pH:** phosphorus availability is 1.00, meaning the soil pH is between 6.2 and 7.2. On more acid or more limed soil the phosphorus target is higher.
 - **Map caps:** P₂O₅ 775, K₂O 1240 kg/ha, OM the target plus 2.19 percentage points. The examples stay below these.
 - **No K leaching in the simulation.** In the game, potassium above the soil target slowly falls, so the very high potassium values at the end of some tables are upper estimates.
-- **Product lock:** the same product only counts again on the same pixel after sowing, harvest or tillage, so partial doses are combined into one pass. For mixed passes that contain nitrogen, the examples assume the fertiliser layer is cleared in between (see [Known limitations](Known-Limitations)).
+- **Product lock:** the same product only counts again on the same pixel after sowing, harvest or tillage, so partial doses are combined into one pass. For mixed passes that contain nitrogen, the examples assume the fertiliser layer is cleared in between (see [Known limitations](EN-10-Known-Limitations)).
 
 <details>
 <summary>How to read the tables (full description)</summary>
@@ -419,7 +419,7 @@ The same dairy farm, the same crops and the same manuring. The difference is the
 
 ![Organic matter of rotations D and E in one chart: D falls to 2.84 %, E gains +0.17 percentage points in its alfalfa year and ends at 3.24 % in year 8](images/rotation-d-vs-e-en.svg)
 
-Organic matter does not only matter for the soil: once it falls below the target value, the yield factor drops too (see [Organic matter](Organic-Matter)).
+Organic matter does not only matter for the soil: once it falls below the target value, the yield factor drops too (see [Organic matter](EN-04-Organic-Matter)).
 
 ## Organic matter change per harvest
 
@@ -448,6 +448,6 @@ What it means: one silage maize harvest takes about as much (−0.070) as the st
 
 You can rerun the simulation (Python 3 and the repository needed): `python tools/rotation_sim/gen.py --wiki` rebuilds these charts and tables, and `python tools/rotation_sim/check_config.py` compares the simulation with the config. Until the Szalók map is updated, `check_config.py` prints 4 `N MISMATCH` lines (nitrogen targets of canola, sunflowers, silage maize and corn).
 
-More in [Technical details](Technical-Details).
+More in [Technical details](EN-08-Technical-Details).
 
-See also: [Organic matter](Organic-Matter) · [Products and application](Products-and-Application) · [Phosphorus](Phosphorus) · [Potassium](Potassium)
+See also: [Organic matter](EN-04-Organic-Matter) · [Products and application](EN-05-Products-and-Application) · [Phosphorus](EN-02-Phosphorus) · [Potassium](EN-03-Potassium)

@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Szerves-anyag)
+🇭🇺 [Magyar változat](HU-04-Szerves-anyag)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -37,16 +37,16 @@ The target values are estimates from literature ranges (±20–30 %). On a new s
 | −2.0 | 0.75 |
 | −2.5 | 0.68 |
 
-The curve is flat near the target and steeper further down: a small shortfall hardly hurts, a big one costs a lot. How the factor ends up in the harvest yield is described on [Technical details](Technical-Details).
+The curve is flat near the target and steeper further down: a small shortfall hardly hurts, a big one costs a lot. How the factor ends up in the harvest yield is described on [Technical details](EN-08-Technical-Details).
 
 The key rules:
 
-- **OM is a multiplier, not part of the phosphorus and potassium "minimum".** Yield = PF multiplier × min(P factor, K factor) × OM factor. For P and K the scarcer one limits the yield (Liebig's law of the minimum: 0.95 and 0.95 together give 0.95, not 0.90); OM then multiplies on top. See [Phosphorus](Phosphorus) and [Potassium](Potassium).
+- **OM is a multiplier, not part of the phosphorus and potassium "minimum".** Yield = PF multiplier × min(P factor, K factor) × OM factor. For P and K the scarcer one limits the yield (Liebig's law of the minimum: 0.95 and 0.95 together give 0.95, not 0.90); OM then multiplies on top. See [Phosphorus](EN-02-Phosphorus) and [Potassium](EN-03-Potassium).
 - **The mod only takes yield away; it never adds any.** At or above the target the OM factor is 1.00, so yield never exceeds what Precision Farming would give anyway.
 
 ## How to see it
 
-1. **Soil sampling.** Like the PF nitrogen and pH layers, OM stays hidden until you sample the field. See [Getting started](Getting-Started).
+1. **Soil sampling.** Like the PF nitrogen and pH layers, OM stays hidden until you sample the field. See [Getting started](EN-01-Getting-Started).
 2. **Map layer.** ESC > Map > the PF layer selector: *Organic matter*.
 3. **Legend.** The map is **relative**: it does not show the percentage but how far the soil is below or above the target of its soil type. That is why the colours mean the same on every soil type:
    - **green** = at or above target,
@@ -76,7 +76,7 @@ The values below are **percentage points per ha, in-game values** (per game year
 | Yeast vinasse (3-0.5-5) (Élesztővinasz in the Hungarian game) | +0.0168 | 0.0028 | estimate |
 | Carbolime (sugar factory lime, the Szalók map's own product) | +0.00216 | 0.00036 | estimate |
 
-Slurry carries less OM than solid manure. Mineral fertilisers (CAN 27, NPK, Potassium chloride 60 MOP and the rest) do **not** raise OM. The "config value" column is the real-world annual basis that the config file holds; the game multiplies it by 6 (see [Products and application](Products-and-Application) for the same products).
+Slurry carries less OM than solid manure. Mineral fertilisers (CAN 27, NPK, Potassium chloride 60 MOP and the rest) do **not** raise OM. The "config value" column is the real-world annual basis that the config file holds; the game multiplies it by 6 (see [Products and application](EN-05-Products-and-Application) for the same products).
 
 **Harvest and crops:**
 
@@ -165,7 +165,7 @@ It follows the same seasonal pattern, with the most in summer. The PF automatic 
 ### Time scale on the server
 
 > [!NOTE]
-> The OM values in the config are real-world annual values (VDLUFA). The `timeScale` of 6 multiplies every change, so **per game year OM moves 6 times as much as the real-world annual value**. The VirtualTSZ server runs about 6 game years per real-time year, so the effect shows within a real-time year. This is VirtualTSZ specific: `timeScale` is a map setting that map makers can change (see [For map makers](For-Map-Makers)), and it may differ on another server. This is a game rule, not reality.
+> The OM values in the config are real-world annual values (VDLUFA). The `timeScale` of 6 multiplies every change, so **per game year OM moves 6 times as much as the real-world annual value**. The VirtualTSZ server runs about 6 game years per real-time year, so the effect shows within a real-time year. This is VirtualTSZ specific: `timeScale` is a map setting that map makers can change (see [For map makers](EN-07-For-Map-Makers)), and it may differ on another server. This is a game rule, not reality.
 
 With the 6 times scale the balance stays the same: a balanced rotation stays balanced, you just see it sooner.
 
@@ -189,7 +189,7 @@ The mod uses the German VDLUFA "Humusbilanzierung" (2014) method: every crop and
 | Slurry (7 % dry matter) | 9 Häq/t | 0.00034 percentage points / 1000 l |
 | Biogas digestate | about 10 Häq/t (rough) | 0.00038 percentage points / 1000 l |
 
-1 % OM = 24 t C/ha, so 1 Häq = 0.0000417 percentage points. For straw the mod uses the long-term trial value of 55 Häq/t (the VDLUFA default would be 100), so chopped cereal straw roughly covers only the cereal's own humus demand and builds hardly any humus. There is no separate source for maize stover; that is an assumption. No humus balance table for Hungarian soils was available, so the German method was taken over. Sources: [Sources](Sources).
+1 % OM = 24 t C/ha, so 1 Häq = 0.0000417 percentage points. For straw the mod uses the long-term trial value of 55 Häq/t (the VDLUFA default would be 100), so chopped cereal straw roughly covers only the cereal's own humus demand and builds hardly any humus. There is no separate source for maize stover; that is an assumption. No humus balance table for Hungarian soils was available, so the German method was taken over. Sources: [Sources](EN-11-Sources).
 </details>
 
 ## Map limits
@@ -199,18 +199,18 @@ The OM map stores at most **+2.19 percentage points** above the target (about 5.
 ## Tips
 
 - **Manure alone is not enough in a silage rotation.** The dairy example (rotation D, Loam) falls from 3.25 % to 2.84 % over 6 game years even with manure after every silage maize harvest: nitrogen limits how much manure you can spread before over-fertilisation starts to cost yield. This is a simulation with typical yields, not an in-game measurement.
-- **An alfalfa break turns it around.** In rotation E the alfalfa year with three cuts gives a net of about +0.17 percentage points, and over 8 years OM stays about level, 3.25 % to 3.24 %. See [Crop rotations](Crop-Rotations).
+- **An alfalfa break turns it around.** In rotation E the alfalfa year with three cuts gives a net of about +0.17 percentage points, and over 8 years OM stays about level, 3.25 % to 3.24 %. See [Crop rotations](EN-06-Crop-Rotations).
 - **Chop the straw when you can.** With baled straw cereals give 0 OM; chopped they give +0.067 … +0.088. Do not expect miracles: it roughly covers only the cereal's own humus demand.
 - **Do not forage-harvest cereals without a reason.** Forage-harvested or mown cereal gives −0.035, with baled straw 0, chopped positive.
 - **Legumes and catch crops are cheap builders.** Faba beans +0.110, oilseed radish or mustard incorporated +0.048, humus-active mix +0.072.
 - **Watch the field info box before harvest.** At a yellow "low" you are already losing yield, but you can rebuild the level in the next rotation.
 
 > [!NOTE]
-> **What is tested?** The layer, the legend and the field info box work in game in single player, and so does mulching catch crops (the incorporation by plough, subsoiler, disc harrow, cultivator and direct seeding is read from code, not tested in game). The yellow ~−0.6 and red ~−1.2 marks of the legend are not yet checked in game. The products, the yield factors, the harvest values, the decomposition and the nitrogen release are checked at calculation level (self-test) but **not yet in game**. Multiplayer and dedicated servers are not tested yet. The numbers are estimates, see [Known limitations](Known-Limitations).
+> **What is tested?** The layer, the legend and the field info box work in game in single player, and so does mulching catch crops (the incorporation by plough, subsoiler, disc harrow, cultivator and direct seeding is read from code, not tested in game). The yellow ~−0.6 and red ~−1.2 marks of the legend are not yet checked in game. The products, the yield factors, the harvest values, the decomposition and the nitrogen release are checked at calculation level (self-test) but **not yet in game**. Multiplayer and dedicated servers are not tested yet. The numbers are estimates, see [Known limitations](EN-10-Known-Limitations).
 
 ## See also
 
-- [Products and application](Products-and-Application)
-- [Crop rotations](Crop-Rotations)
-- [Technical details](Technical-Details)
-- [Sources](Sources)
+- [Products and application](EN-05-Products-and-Application)
+- [Crop rotations](EN-06-Crop-Rotations)
+- [Technical details](EN-08-Technical-Details)
+- [Sources](EN-11-Sources)

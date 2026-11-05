@@ -1,4 +1,4 @@
-🇬🇧 [English version](Organic-Matter)
+🇬🇧 [English version](EN-04-Organic-Matter)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
@@ -37,16 +37,16 @@ A célértékek szakirodalmi tartományokból becsült értékek (becslés, ±20
 | −2,0 | 0,75 |
 | −2,5 | 0,68 |
 
-A görbe a célnál lapos, lejjebb meredekebb: kis hiány alig fáj, nagy hiány sokba kerül. Hogy a tényező hogyan kerül az aratás hozamába, azt a [Technikai részletek](HU-Technikai-reszletek) oldal írja le.
+A görbe a célnál lapos, lejjebb meredekebb: kis hiány alig fáj, nagy hiány sokba kerül. Hogy a tényező hogyan kerül az aratás hozamába, azt a [Technikai részletek](HU-08-Technikai-reszletek) oldal írja le.
 
 Az alapszabály:
 
-- **Az OM szorzó, nem a foszfor és kálium „szűk keresztmetszete".** A hozam: PF szorzó × min(P-tényező, K-tényező) × OM-tényező. A P és K közül a szűkebb számít (Liebig minimumtörvénye, 0,95 és 0,95 együtt 0,95, nem 0,90), az OM ezen felül külön szorzódik. Lásd [Foszfor](HU-Foszfor) és [Kálium](HU-Kalium).
+- **Az OM szorzó, nem a foszfor és kálium „szűk keresztmetszete".** A hozam: PF szorzó × min(P-tényező, K-tényező) × OM-tényező. A P és K közül a szűkebb számít (Liebig minimumtörvénye, 0,95 és 0,95 együtt 0,95, nem 0,90), az OM ezen felül külön szorzódik. Lásd [Foszfor](HU-02-Foszfor) és [Kálium](HU-03-Kalium).
 - **A mod csak levon, soha nem ad hozzá.** A célérték fölött az OM-tényező 1,00, a hozam nem lesz nagyobb annál, amit a Precision Farming egyébként adna.
 
 ## Hogyan látod
 
-1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, az OM sem látszik, amíg a mezőt nem mintavételezted. Lásd [Első lépések](HU-Elso-lepesek).
+1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, az OM sem látszik, amíg a mezőt nem mintavételezted. Lásd [Első lépések](HU-01-Elso-lepesek).
 2. **Térképréteg.** ESC > Térkép > a PF rétegválasztóban: *Szerves anyag*.
 3. **Jelmagyarázat.** A térkép **relatív**: nem a százalékot mutatja, hanem azt, hogy a talajtípus céljához képest mennyi hiányzik vagy van többlet. Ezért minden talajtípuson ugyanaz a jelentése a színeknek:
    - **zöld** = a célon vagy fölötte,
@@ -76,7 +76,7 @@ Az alábbi értékek **%-pont / ha, játékbeli értékek** (játékévenként a
 | Élesztővinasz | +0,0168 | 0,0028 | becslés |
 | Carbolime (cukorgyári mésziszap, a Szalók térkép saját terméke) | +0,00216 | 0,00036 | becslés |
 
-A hígtrágya OM-ben szegényebb a trágyánál. A műtrágyák (Pétisó, NPK, Kálisó stb.) **nem emelik** az OM-et. A „config-érték" oszlop a configfájl valós éves alapja; a játék ezt szorozza 6-tal (ugyanezek a termékek: [Termékek és kijuttatás](HU-Termekek-es-kijuttatas)).
+A hígtrágya OM-ben szegényebb a trágyánál. A műtrágyák (Pétisó, NPK, Kálisó stb.) **nem emelik** az OM-et. A „config-érték" oszlop a configfájl valós éves alapja; a játék ezt szorozza 6-tal (ugyanezek a termékek: [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)).
 
 **Betakarítás és növények:**
 
@@ -165,7 +165,7 @@ Ugyanazzal az évszakos eloszlással jön, nyáron a legtöbb. A PF automatikus 
 ### Időskála a szerveren
 
 > [!NOTE]
-> A configban az OM értékei valós éves értékek (VDLUFA). A 6-os `timeScale` minden változást megszoroz, így **játékévenként az OM a valós éves érték hatszorosával mozdul**. A VirtualTSZ szerver kb. 6 játékévet fut egy valós év alatt, ezért a hatás egy valós éven belül látszik. Ez VirtualTSZ-specifikus: a `timeScale` a térkép beállítása, a térképkészítők megváltoztathatják (lásd [Térképkészítőknek](HU-Terkepkeszitoknek)), más szerveren lehet más. Ez játékszabály, nem valóság.
+> A configban az OM értékei valós éves értékek (VDLUFA). A 6-os `timeScale` minden változást megszoroz, így **játékévenként az OM a valós éves érték hatszorosával mozdul**. A VirtualTSZ szerver kb. 6 játékévet fut egy valós év alatt, ezért a hatás egy valós éven belül látszik. Ez VirtualTSZ-specifikus: a `timeScale` a térkép beállítása, a térképkészítők megváltoztathatják (lásd [Térképkészítőknek](HU-07-Terkepkeszitoknek)), más szerveren lehet más. Ez játékszabály, nem valóság.
 
 A hatszoros időskálán is ugyanaz a mérleg: egy kiegyensúlyozott forgó kiegyensúlyozott marad, csak gyorsabban látszik.
 
@@ -189,7 +189,7 @@ A mod a német VDLUFA „Humusbilanzierung" (2014) módszerét használja: minde
 | Hígtrágya (7 % szárazanyag) | 9 Häq/t | 0,00034 %-pont / 1000 l |
 | Biogáz-iszap | kb. 10 Häq/t (durva) | 0,00038 %-pont / 1000 l |
 
-1 % OM = 24 t C/ha, tehát 1 Häq = 0,0000417 %-pont. A szalma értékéhez a mod a hosszú távú kísérletek 55 Häq/t értékét használja (a VDLUFA alapérték 100 lenne), ezért az aprított gabonaszalma nagyjából csak a gabona saját humuszigényét fedezi, humuszt alig épít. A kukoricaszárra nincs külön forrás, ez feltételezés. Magyar talajokra külön humuszmérleg-táblázat nem volt elérhető, a német módszert vettük át. Források: [Források](HU-Forrasok).
+1 % OM = 24 t C/ha, tehát 1 Häq = 0,0000417 %-pont. A szalma értékéhez a mod a hosszú távú kísérletek 55 Häq/t értékét használja (a VDLUFA alapérték 100 lenne), ezért az aprított gabonaszalma nagyjából csak a gabona saját humuszigényét fedezi, humuszt alig épít. A kukoricaszárra nincs külön forrás, ez feltételezés. Magyar talajokra külön humuszmérleg-táblázat nem volt elérhető, a német módszert vettük át. Források: [Források](HU-11-Forrasok).
 </details>
 
 ## A térkép határai
@@ -199,18 +199,18 @@ Az OM térkép a célérték fölött legfeljebb **+2,19 %-pontot** tárol (vál
 ## Tippek
 
 - **A trágya egyedül nem elég a silóforgóban.** A tehenészeti példa (D forgó, vályog) 6 játékév alatt 3,25 %-ról 2,84 %-ra csökken, pedig minden silókukorica után trágya megy ki: a nitrogén korlátozza, mennyi trágyát lehet kiszórni, mielőtt a túltrágyázás büntetni kezd. Ez szimuláció tipikus hozamokkal, nem játékbeli mérés.
-- **A lucerna-szünet megfordítja.** Az E forgóban a lucernás év három kaszálással nettó kb. +0,17 %-pontot ad, és a 8 év alatt az OM nagyjából szinten marad, 3,25 % → 3,24 %. Lásd [Vetésforgók](HU-Vetesforgok).
+- **A lucerna-szünet megfordítja.** Az E forgóban a lucernás év három kaszálással nettó kb. +0,17 %-pontot ad, és a 8 év alatt az OM nagyjából szinten marad, 3,25 % → 3,24 %. Lásd [Vetésforgók](HU-06-Vetesforgok).
 - **Aprítsd a szalmát, ha tudod.** Lehordott szalmánál a gabona OM-je 0, aprítva +0,067 … +0,088. Ne várj tőle csodát: nagyjából csak a gabona saját humuszigényét fedezi.
 - **A gabonát ne szecskázd ok nélkül.** Szecskázva vagy kaszával −0,035, lehordott szalmával 0, aprítva pozitív.
 - **A pillangósok és takarónövények olcsó építők.** Lóbab +0,110, olajretek vagy mustár bedolgozva +0,048, humuszaktív keverék +0,072.
 - **Nézd meg a mezőinfót aratás előtt.** Sárga „alacsony" jelzésnél már veszítesz a hozamból, de a szintet a következő forgóban visszaépítheted.
 
 > [!NOTE]
-> **Mi van tesztelve?** A réteg, a jelmagyarázat és a mezőinfó játékban működik egyjátékos módban, a takarónövények mulcsozása is (az eke, ekeszár, tárcsa, kultivátor és direktvetés általi bedolgozás kódból olvasott, játékban nem tesztelt). A jelmagyarázat sárga (kb. −0,6) és piros (kb. −1,2) jelölése játékban még nincs ellenőrizve. A termékek, a hozamtényezők, az aratási értékek, a lebomlás és a nitrogén-felszabadulás számítási szinten ellenőrzöttek (önteszt), de **játékban még nem**. Multiplayerben és dedikált szerveren még nem teszteltük. A számok becslések, lásd [Ismert korlátok](HU-Ismert-korlatok).
+> **Mi van tesztelve?** A réteg, a jelmagyarázat és a mezőinfó játékban működik egyjátékos módban, a takarónövények mulcsozása is (az eke, ekeszár, tárcsa, kultivátor és direktvetés általi bedolgozás kódból olvasott, játékban nem tesztelt). A jelmagyarázat sárga (kb. −0,6) és piros (kb. −1,2) jelölése játékban még nincs ellenőrizve. A termékek, a hozamtényezők, az aratási értékek, a lebomlás és a nitrogén-felszabadulás számítási szinten ellenőrzöttek (önteszt), de **játékban még nem**. Multiplayerben és dedikált szerveren még nem teszteltük. A számok becslések, lásd [Ismert korlátok](HU-10-Ismert-korlatok).
 
 ## Lásd még
 
-- [Termékek és kijuttatás](HU-Termekek-es-kijuttatas)
-- [Vetésforgók](HU-Vetesforgok)
-- [Technikai részletek](HU-Technikai-reszletek)
-- [Források](HU-Forrasok)
+- [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)
+- [Vetésforgók](HU-06-Vetesforgok)
+- [Technikai részletek](HU-08-Technikai-reszletek)
+- [Források](HU-11-Forrasok)

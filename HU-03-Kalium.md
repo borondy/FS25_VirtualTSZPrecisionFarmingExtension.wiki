@@ -1,4 +1,4 @@
-🇬🇧 [English version](Potassium)
+🇬🇧 [English version](EN-03-Potassium)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
@@ -11,7 +11,7 @@ A kálium a nagy tömegű, zöld növények tápanyaga: a siló, a cukorrépa é
 
 ## Mit tesz a hozammal?
 
-A hozamot a mod csak levonja, ha a talaj kevés: a Precision Farming (PF) saját hozama fölé soha nem visz. A foszfor és a kálium közül a **szűkösebb** számít (Liebig minimum-törvénye): ha mindkettő 0,95-ös tényezőt adna, az eredmény 0,95, nem 0,90. A szerves anyag külön szorzó (lásd [Szerves anyag](HU-Szerves-anyag)).
+A hozamot a mod csak levonja, ha a talaj kevés: a Precision Farming (PF) saját hozama fölé soha nem visz. A foszfor és a kálium közül a **szűkösebb** számít (Liebig minimum-törvénye): ha mindkettő 0,95-ös tényezőt adna, az eredmény 0,95, nem 0,90. A szerves anyag külön szorzó (lásd [Szerves anyag](HU-04-Szerves-anyag)).
 
 ### Célértékek talajtípusonként
 
@@ -88,10 +88,10 @@ Az értékek 1000 literenként értendők (K₂O). A kijuttatott mennyiséget a 
 
 Az alapjáték szilárd műtrágyája (FERTILIZER) alapból **csak nitrogént** ad, mint a PF-ben. A K-t a mod termékei adják. Ez a térkép `baseFertilizer` beállításával megváltoztatható.
 
-Mennyiségek hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84 kg. A Kálisó alapadagja 230 l/ha (kb. 152 kg K₂O). A többi termék ára, a kijuttatás és az automatikus mennyiség a [Termékek és kijuttatás](HU-Termekek-es-kijuttatas) oldalon van.
+Mennyiségek hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84 kg. A Kálisó alapadagja 230 l/ha (kb. 152 kg K₂O). A többi termék ára, a kijuttatás és az automatikus mennyiség a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon van.
 
 > [!NOTE]
-> A PF saját automatikus mennyisége csak a nitrogént kezeli. A mod a K-ra (és a P-re) is tud automatikus mennyiséget számolni, a [Termékek és kijuttatás](HU-Termekek-es-kijuttatas) oldal írja le. A mennyiségváltó billentyűk játékbeli tesztje még hátravan.
+> A PF saját automatikus mennyisége csak a nitrogént kezeli. A mod a K-ra (és a P-re) is tud automatikus mennyiséget számolni, a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldal írja le. A mennyiségváltó billentyűk játékbeli tesztje még hátravan.
 
 ## Mi csökkenti?
 
@@ -193,7 +193,7 @@ A K térkép legfeljebb **1240 kg K₂O/ha**-t tárol. Ami ezen felül kerülne 
 
 ## Lásd még
 
-- [Termékek és kijuttatás](HU-Termekek-es-kijuttatas)
-- [Vetésforgók](HU-Vetesforgok)
-- [Technikai részletek](HU-Technikai-reszletek)
-- [Foszfor](HU-Foszfor)
+- [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)
+- [Vetésforgók](HU-06-Vetesforgok)
+- [Technikai részletek](HU-08-Technikai-reszletek)
+- [Foszfor](HU-02-Foszfor)

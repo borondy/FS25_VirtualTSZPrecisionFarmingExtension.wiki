@@ -1,4 +1,4 @@
-🇬🇧 [English version](Sources)
+🇬🇧 [English version](EN-11-Sources)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
@@ -49,4 +49,4 @@ A források címei a mod forráselemzéséből származnak, linket csak ott adun
 - **Alapjáték `foliage/*.xml`:** `chopperType` (az aprítással +25 kg N-t kapó növények), `maps_fruitTypes.xml`.
 
 ---
-Lásd még: [Ismert korlátok](HU-Ismert-korlatok) · [Szerves anyag](HU-Szerves-anyag) · [Foszfor](HU-Foszfor) · [Kálium](HU-Kalium)
+Lásd még: [Ismert korlátok](HU-10-Ismert-korlatok) · [Szerves anyag](HU-04-Szerves-anyag) · [Foszfor](HU-02-Foszfor) · [Kálium](HU-03-Kalium)

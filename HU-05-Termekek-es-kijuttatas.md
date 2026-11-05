@@ -1,4 +1,4 @@
-🇬🇧 [English version](Products-and-Application)
+🇬🇧 [English version](EN-05-Products-and-Application)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
@@ -32,7 +32,7 @@ Az árak 1000 literenként értendők (egy big bag vagy egy IBC ára), a játék
 <details>
 <summary>Sűrűség és tápanyag kg / 1000 l</summary>
 
-A termék tápanyagtartalma 1000 literben: sűrűség × 1000 × százalék. A sűrűségek becsültek (források: [Források](HU-Forrasok)).
+A termék tápanyagtartalma 1000 literben: sűrűség × 1000 × százalék. A sűrűségek becsültek (források: [Források](HU-11-Forrasok)).
 
 | Termék | Sűrűség (t / 1000 l) | N kg | P₂O₅ kg | K₂O kg |
 |---|--:|--:|--:|--:|
@@ -48,7 +48,7 @@ A termék tápanyagtartalma 1000 literben: sűrűség × 1000 × százalék. A s
 | Nitrosol UAN (30-0-0) | 1,275 | 382,5 | – | – |
 | Élesztővinasz (3-0,5-5) | 1,26 | 22,7 | 3,78 | 37,8 |
 
-Az Élesztővinasz 1000 literenként +0,0028 %-pont szerves anyagot is ad (az OM térkép egységében, lásd [Szerves anyag](HU-Szerves-anyag)).
+Az Élesztővinasz 1000 literenként +0,0028 %-pont szerves anyagot is ad (az OM térkép egységében, lásd [Szerves anyag](HU-04-Szerves-anyag)).
 
 A nitrogén a Precision Farming saját nitrogéntérképére kerül, ezt a mod nem módosítja.
 
@@ -72,9 +72,9 @@ Két példa:
 - **25 000 l/ha hígtrágya:** +100 kg N (ezt a PF írja a nitrogéntérképre), +42 kg P₂O₅, +125 kg K₂O, és +0,0085 %-pont szerves anyag × 6 (`timeScale`) = +0,051 %-pont.
 - **20 000 l/ha trágya:** +140 kg N, +35 kg P₂O₅, +84 kg K₂O, és +0,016 %-pont szerves anyag × 6 = +0,096 %-pont.
 
-A táblázat OM-értéke a valós érték játékévenként (VDLUFA humuszértékekből számolva); a játékban a mod 6-tal szorozza (`timeScale`), mert a VirtualTSZ szerveren kb. 6 játékév telik el egy valós év alatt. Részletek: [Szerves anyag](HU-Szerves-anyag).
+A táblázat OM-értéke a valós érték játékévenként (VDLUFA humuszértékekből számolva); a játékban a mod 6-tal szorozza (`timeScale`), mert a VirtualTSZ szerveren kb. 6 játékév telik el egy valós év alatt. Részletek: [Szerves anyag](HU-04-Szerves-anyag).
 
-**Az alapjáték szilárd műtrágyája** alapból csak nitrogént ad, ugyanúgy, mint a Precision Farmingben. A P és K a mod termékeiből jön. A `baseFertilizer` beállítással a P és K is bekapcsolható (300 l/ha ekkor +36 kg P₂O₅ és +36 kg K₂O): ez térképkészítői beállítás, lásd [Térképkészítőknek](HU-Terkepkeszitoknek). Az alapjáték **folyékony műtrágyája** csak nitrogén, a P, K és OM térképet nem érinti.
+**Az alapjáték szilárd műtrágyája** alapból csak nitrogént ad, ugyanúgy, mint a Precision Farmingben. A P és K a mod termékeiből jön. A `baseFertilizer` beállítással a P és K is bekapcsolható (300 l/ha ekkor +36 kg P₂O₅ és +36 kg K₂O): ez térképkészítői beállítás, lásd [Térképkészítőknek](HU-07-Terkepkeszitoknek). Az alapjáték **folyékony műtrágyája** csak nitrogén, a P, K és OM térképet nem érinti.
 
 ## Kijuttatási mennyiség kézzel (nitrogén nélküli termékek)
 
@@ -120,7 +120,7 @@ A P vagy K alapú mennyiség sosem juttat ki több nitrogént, mint amennyit a P
 ### Pontosság és mintavétel nélküli talaj
 
 - A PF a nitrogént 5 kg N/ha-os lépcsőkben kezeli, ezért az N-t tartalmazó termékeknél a mennyiség is lépcsőzik: az NPK (15-15-15)-nél egy lépcső kb. 32 l/ha, az NPK (8-24-24)-nél kb. 60 l/ha. Az eredmény így a kívánt értéktől kb. ±16–30 l/ha-ral térhet el. A nitrogénmentes termékeknél nincs ilyen kerekítés.
-- Ahol a talajminta még nincs felfedve, a mod P/K automatája nem ad értéket, és a gép a kézi mennyiséget használja (a HUD ezt jelzi: „nincs adat, kézi”). Először mintavételezz: [Első lépések](HU-Elso-lepesek).
+- Ahol a talajminta még nincs felfedve, a mod P/K automatája nem ad értéket, és a gép a kézi mennyiséget használja (a HUD ezt jelzi: „nincs adat, kézi”). Először mintavételezz: [Első lépések](HU-01-Elso-lepesek).
 - A bekapcsolt állapot és az alap tápanyag multiplayerben szinkronizál; ezt még nem teszteltük multiplayerben.
 
 ## Termékzár
@@ -162,7 +162,7 @@ Mind átköthető a játék billentyűbeállításaiban. A mod saját akciókat 
 
 ## Lásd még
 
-- [Foszfor](HU-Foszfor) és [Kálium](HU-Kalium): mit okoz a hiány
-- [Szerves anyag](HU-Szerves-anyag): a trágyák hatása a humuszra
-- [Vetésforgók](HU-Vetesforgok): példák a termékek használatára
-- [Ismert korlátok](HU-Ismert-korlatok)
+- [Foszfor](HU-02-Foszfor) és [Kálium](HU-03-Kalium): mit okoz a hiány
+- [Szerves anyag](HU-04-Szerves-anyag): a trágyák hatása a humuszra
+- [Vetésforgók](HU-06-Vetesforgok): példák a termékek használatára
+- [Ismert korlátok](HU-10-Ismert-korlatok)

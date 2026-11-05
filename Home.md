@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Kezdolap)
+🇭🇺 [Magyar változat](HU-00-Kezdolap)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -15,7 +15,7 @@ We play fairly realistically on the VirtualTSZ server (Szalók map). Our dairy f
 
 <img src="images/om-rotation-d-en.svg" width="800" alt="Organic matter (%) over 6 game years on a dairy silage rotation on loam: it falls from 3.25 % to 2.84 %.">
 
-This is rotation D from the [Crop rotations](Crop-Rotations) page (dairy farm, silage maize twice, manure after every silage harvest), simulated with the mod's own config. Organic matter falls even with manure, because nitrogen limits how much manure you can spread. To see how to turn it around, read the [Organic matter](Organic-Matter) page and the alfalfa break in rotation E. This is a simulation with typical yields, not an in-game measurement.
+This is rotation D from the [Crop rotations](EN-06-Crop-Rotations) page (dairy farm, silage maize twice, manure after every silage harvest), simulated with the mod's own config. Organic matter falls even with manure, because nitrogen limits how much manure you can spread. To see how to turn it around, read the [Organic matter](EN-04-Organic-Matter) page and the alfalfa break in rotation E. This is a simulation with typical yields, not an in-game measurement.
 
 ## Three things the mod adds
 
@@ -27,7 +27,7 @@ Every harvest removes it, and only fertiliser and manure bring it back. Soil pH 
 
 ![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field (legend visible)](images/placeholder-home-phosphorus.svg)
 
-Details: [Phosphorus](Phosphorus)
+Details: [Phosphorus](EN-02-Phosphorus)
 
 ### Potassium (K₂O)
 
@@ -35,7 +35,7 @@ Removal follows the crop: silage, potatoes and sugar beet take a lot, grain take
 
 ![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend visible)](images/placeholder-home-potassium.svg)
 
-Details: [Potassium](Potassium)
+Details: [Potassium](EN-03-Potassium)
 
 ### Organic matter (OM)
 
@@ -43,16 +43,16 @@ It decomposes every month, fastest in summer, and releases nitrogen into the Pre
 
 ![Screenshot coming soon: Field info box with the organic matter line, next to the OM layer](images/placeholder-home-om.svg)
 
-Details: [Organic matter](Organic-Matter)
+Details: [Organic matter](EN-04-Organic-Matter)
 
 ## Also in the mod
 
-- 11 shop products with realistic NPK contents: [Products and application](Products-and-Application)
+- 11 shop products with realistic NPK contents: [Products and application](EN-05-Products-and-Application)
 - Automatic application rate for phosphorus and potassium (Precision Farming's own automatic rate only handles nitrogen).
 - A HUD that shows the N, P₂O₅ and K₂O you apply per hectare.
 - A minimap layer that follows the product in the sprayer.
 - An in-game help page with the nutrient needs of every crop.
-- Five worked example crop rotations: [Crop rotations](Crop-Rotations)
+- Five worked example crop rotations: [Crop rotations](EN-06-Crop-Rotations)
 
 ## Built for VirtualTSZ
 
@@ -62,7 +62,7 @@ The mod is made for the gameplay of the VirtualTSZ community on the Szalók map,
 
 ## Other maps
 
-In principle the mod works on any map that meets the requirements. Map makers can override targets, starting values, crop removal and products in their `map.xml`, and products that only exist on Szalók are skipped on other maps. Other maps are **not tested**. See [For map makers](For-Map-Makers).
+In principle the mod works on any map that meets the requirements. Map makers can override targets, starting values, crop removal and products in their `map.xml`, and products that only exist on Szalók are skipped on other maps. Other maps are **not tested**. See [For map makers](EN-07-For-Map-Makers).
 
 ## Requirements
 
@@ -82,10 +82,10 @@ What works and what does not:
 - **Checked at calculation level (self-test), not yet in game:** the nutrient content of the products, the yield factors, decomposition, nitrogen release.
 - **Not tested yet:** multiplayer and dedicated server, saving and loading, the shop products, the application rate keys, and the rest of the HUD and the minimap (only the minimap layer following the product and the auto N line were tried, with slurry).
 
-The full list and the limits are on [Known limitations](Known-Limitations). Report bugs here: {{REPO_URL}}/issues
+The full list and the limits are on [Known limitations](EN-10-Known-Limitations). Report bugs here: {{REPO_URL}}/issues
 
 ## Start here
 
-- [Getting started](Getting-Started)
-- [Organic matter](Organic-Matter)
-- [Crop rotations](Crop-Rotations)
+- [Getting started](EN-01-Getting-Started)
+- [Organic matter](EN-04-Organic-Matter)
+- [Crop rotations](EN-06-Crop-Rotations)

@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Konzolparancsok)
+🇭🇺 [Magyar változat](HU-09-Konzolparancsok)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -29,7 +29,7 @@ Turns on logging of application and harvest values to `log.txt`. With no paramet
 What you see in the log:
 
 - Application: `[VTSZ-NUT] spray fillType=MANURE l/ha=... P=... K=... OM=...` (the value in map units, for that pass).
-- Harvest: `[VTSZ-NUT] harvest P actual=... target=... factor=... | K ... | combined=... | pH=... | yieldScale=...`. `combined` is the overall yield factor from the P, K and OM factors, `yieldScale` is the yield scale (see [Technical details](Technical-Details)).
+- Harvest: `[VTSZ-NUT] harvest P actual=... target=... factor=... | K ... | combined=... | pH=... | yieldScale=...`. `combined` is the overall yield factor from the P, K and OM factors, `yieldScale` is the yield scale (see [Technical details](EN-08-Technical-Details)).
 
 ## vtszNutrientSet
 
@@ -56,7 +56,7 @@ A reply looks like `P of field 1 set to 300 kg/ha P2O5 (level 12)`. For a wrong 
 
 What it is good for:
 
-- Trying out the yield curves, the field info colours and the "low" / "very low" labels (the colours are described in [Technical details](Technical-Details)).
+- Trying out the yield curves, the field info colours and the "low" / "very low" labels (the colours are described in [Technical details](EN-08-Technical-Details)).
 - Trying out decomposition and leaching: set the field below or above the target, then wait for one game period change.
 
 ## vtszSelfTest
@@ -127,6 +127,6 @@ State according to `TESTS.md`: steps 1–3 are tested in game; the calculation o
 
 ## See also
 
-- [Technical details](Technical-Details)
-- [Getting started](Getting-Started)
-- [Known limitations](Known-Limitations)
+- [Technical details](EN-08-Technical-Details)
+- [Getting started](EN-01-Getting-Started)
+- [Known limitations](EN-10-Known-Limitations)

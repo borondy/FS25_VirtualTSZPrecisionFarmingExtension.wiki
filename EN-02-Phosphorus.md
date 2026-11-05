@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Foszfor)
+🇭🇺 [Magyar változat](HU-02-Foszfor)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -20,7 +20,7 @@ Every soil type has a **target value** (at this level phosphorus does not limit 
 | Loam | 600 | 450 – 675 |
 | Silty Clay | 460 | 325 – 525 |
 
-Targets and starting values are estimates, derived from Hungarian AL-P₂O₅ supply classes (1 mg/kg AL extract is about 4 kg/ha), with ±20–30 % uncertainty. Sources are on the [Sources](Sources) page.
+Targets and starting values are estimates, derived from Hungarian AL-P₂O₅ supply classes (1 mg/kg AL extract is about 4 kg/ha), with ±20–30 % uncertainty. Sources are on the [Sources](EN-11-Sources) page.
 
 The yield factor comes from the distance to the target, and the mod interpolates linearly between the points:
 
@@ -48,7 +48,7 @@ Status: the yield curve is verified at calculation level (self-test), not yet me
 
 ![Screenshot coming soon: Field info box with the phosphorus line (value / target, "low" warning)](images/placeholder-phosphorus-fieldinfo.svg)
 
-Soil sampling, the legend and the field info lines are tried in game. More in [Getting started](Getting-Started).
+Soil sampling, the legend and the field info lines are tried in game. More in [Getting started](EN-01-Getting-Started).
 
 ## What raises it
 
@@ -67,7 +67,7 @@ The mod writes phosphorus to the map from the litres of product you spread. The 
 | Slurry | 1.7 | |
 | Yeast vinasse (3-0.5-5) | 3.78 | |
 
-The base game's solid fertiliser (FERTILIZER) gives only nitrogen by default, no phosphorus. CAN 27 (Pétisó 27, calcium ammonium nitrate, 27-0-0), urea and Nitrosol UAN (30-0-0) are also nitrogen only. Products, rate keys and the automatic rate are explained on [Products and application](Products-and-Application).
+The base game's solid fertiliser (FERTILIZER) gives only nitrogen by default, no phosphorus. CAN 27 (Pétisó 27, calcium ammonium nitrate, 27-0-0), urea and Nitrosol UAN (30-0-0) are also nitrogen only. Products, rate keys and the automatic rate are explained on [Products and application](EN-05-Products-and-Application).
 
 Example: 25,000 l/ha of slurry gives +42 kg P₂O₅/ha. Manures hold little phosphorus, so you do not fix a phosphorus shortage with them.
 
@@ -94,7 +94,7 @@ Status: the phosphorus content of the products is verified at calculation level 
 <details>
 <summary>Removal for every crop</summary>
 
-Grass, alfalfa and clover are per-cut values, based on 3 cuts a year (the practice on the VirtualTSZ server). For a different number of cuts the values must be recalculated, see [For map makers](For-Map-Makers).
+Grass, alfalfa and clover are per-cut values, based on 3 cuts a year (the practice on the VirtualTSZ server). For a different number of cuts the values must be recalculated, see [For map makers](EN-07-For-Map-Makers).
 
 | Crop | Removal (kg P₂O₅/ha) | Baled straw (+) |
 |---|--:|--:|
@@ -168,13 +168,13 @@ This is a game rule. In reality phosphorus stays in the soil, and building up wi
 - **If you bale the straw, count it in.** Winter wheat takes 83 kg P₂O₅ instead of 64, barley 71 instead of 56. In example rotation B (straw baled, fertiliser only) phosphorus stayed between 600 and 634 kg/ha at year ends with phosphorus fertiliser, and the worst yield factor was 0.98 to 1.00 (a simulation, not an in-game measurement).
 - **Do not build above the cap.** On loam nothing above 775 is kept. Replacing the removal and reaching the target is enough.
 - **Manure needs phosphorus fertiliser next to it.** Manures hold little phosphorus (1.7–3 kg per 1000 litres); cover the gap with triple superphosphate, MAP or single superphosphate.
-- **The automatic rate helps.** For triple and single superphosphate the automatic rate works from the map, see [Products and application](Products-and-Application).
+- **The automatic rate helps.** For triple and single superphosphate the automatic rate works from the map, see [Products and application](EN-05-Products-and-Application).
 
-Removal numbers are estimates (±20–30 %); sources are on the [Sources](Sources) page.
+Removal numbers are estimates (±20–30 %); sources are on the [Sources](EN-11-Sources) page.
 
 ## See also
 
-- [Products and application](Products-and-Application)
-- [Crop rotations](Crop-Rotations)
-- [Potassium](Potassium)
-- [Technical details](Technical-Details)
+- [Products and application](EN-05-Products-and-Application)
+- [Crop rotations](EN-06-Crop-Rotations)
+- [Potassium](EN-03-Potassium)
+- [Technical details](EN-08-Technical-Details)

@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Forrasok)
+🇭🇺 [Magyar változat](HU-11-Forrasok)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -49,4 +49,4 @@ The titles below come from the mod's own source notes. We add a link only where 
 - **Base game `foliage/*.xml`:** `chopperType` (crops that get +25 kg N when chopped), `maps_fruitTypes.xml`.
 
 ---
-See also: [Known limitations](Known-Limitations) · [Organic matter](Organic-Matter) · [Phosphorus](Phosphorus) · [Potassium](Potassium)
+See also: [Known limitations](EN-10-Known-Limitations) · [Organic matter](EN-04-Organic-Matter) · [Phosphorus](EN-02-Phosphorus) · [Potassium](EN-03-Potassium)

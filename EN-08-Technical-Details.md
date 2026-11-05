@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Technikai-reszletek)
+🇭🇺 [Magyar változat](HU-08-Technikai-reszletek)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -24,13 +24,13 @@ The size of the three nutrient maps **always follows the size of the Precision F
 - The range is a **hard cap**. Anything above it is lost: nutrient spread above the cap is wasted. This is a game rule, not reality (in reality phosphorus stays in the soil).
 - A pixel always holds a multiple of the step. That is why a soil sample can be off by 25 kg (P) or 40 kg (K) from the "true" value.
 - The legend window only affects display. Inside the window the map colour is a smooth gradient (red, yellow, green). The 8 legend bands exist for the filter and the colour swatches. A value outside the window gets the end colour. In colour-blind mode the gradient runs orange, white, blue.
-- The OM map is relative so that the same colour means the same thing on all four soil types (green = at or above the target). Details on the [Organic matter](Organic-Matter) page.
+- The OM map is relative so that the same colour means the same thing on all four soil types (green = at or above the target). Details on the [Organic matter](EN-04-Organic-Matter) page.
 - At startup the log says: `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new`. On a loaded savegame the line ends with `loaded from savegame`.
 
 ## Application
 
 - **Only the server calculates.** Clients just see the result. In single player, your own game is the server.
-- Every spreader and sprayer that has the `sprayer` specialization writes to the maps based on the **litres** applied. The amount is: product content per 1000 litres × l/ha ÷ 1000. Product contents are on the [Products and application](Products-and-Application) page.
+- Every spreader and sprayer that has the `sprayer` specialization writes to the maps based on the **litres** applied. The amount is: product content per 1000 litres × l/ha ÷ 1000. Product contents are on the [Products and application](EN-05-Products-and-Application) page.
 - Application is **skipped below 0.5 km/h or with an empty tank**.
 
 ### The product lock
@@ -59,7 +59,7 @@ In practice: do not judge a field by one pixel in the field info box. The field 
 
 ## Harvest
 
-A harvest does three things: it removes from the map, it works out the **yield factor**, and it feeds that into the yield. The removal numbers are on the [Phosphorus](Phosphorus), [Potassium](Potassium) and [Organic matter](Organic-Matter) pages, with worked examples on [Crop rotations](Crop-Rotations).
+A harvest does three things: it removes from the map, it works out the **yield factor**, and it feeds that into the yield. The removal numbers are on the [Phosphorus](EN-02-Phosphorus), [Potassium](EN-03-Potassium) and [Organic matter](EN-04-Organic-Matter) pages, with worked examples on [Crop rotations](EN-06-Crop-Rotations).
 
 **The factor comes from the pixels under the header.** In every harvest step PF reports the harvested pixels; the mod works out the yield factor per map from them (per soil type, weighted by pixel count), using **PF's own filter**. The factor comes from the difference to the pH-adjusted, crop-dependent target.
 
@@ -85,7 +85,7 @@ A harvest does three things: it removes from the map, it works out the **yield f
 
 - **At harvest** the mod reads the pH from the PF pH map **at the machine's position** (combine, mower). It needs **no soil sampling**: the soil has a pH whether or not you have uncovered it.
 - **In the field info box** it uses the pH of the pixel under the cursor.
-- pH changes the phosphorus target: the target is divided by the availability share for that pH. The "(pH-adjusted)" note appears in the field info only when the availability is below 0.97. Numbers and examples are on the [Phosphorus](Phosphorus) page.
+- pH changes the phosphorus target: the target is divided by the availability share for that pH. The "(pH-adjusted)" note appears in the field info only when the availability is below 0.97. Numbers and examples are on the [Phosphorus](EN-02-Phosphorus) page.
 - The adjusted target is capped at the map maximum minus one step (P: 750 kg/ha), so a fully fertilised field can always reach a yield factor of 1.0. This rule applies the same way to the yield factor, the field info box and the automatic rate.
 
 ## Field info box and soil sampling
@@ -128,7 +128,7 @@ These run **once per game period (month)**, at the period change, **on the serve
 - All three use the [random rounding](#random-rounding-why-pixels-differ) rule, so the field average is exact.
 - The **nitrogen** is rounded to PF's 5 kg N state steps when it goes into the PF map, and it never pushes past PF's visible maximum. The mod does not touch PF's own nitrogen calculation: it only raises the map pixels, so PF's automatic rate sees the higher level and applies less nitrogen. If the N map size differs from the OM map size, the mod skips this step and writes a warning to the log.
 - Decomposition, leaching and nitrogen release are scaled by `balance removalScale`; decomposition is also scaled by the OM `timeScale` (default 6, because about 6 game years pass per real year on the VirtualTSZ server). Nitrogen is counted per game year and is not scaled by `timeScale`.
-- Numbers and background are on the [Organic matter](Organic-Matter) and [Potassium](Potassium) pages.
+- Numbers and background are on the [Organic matter](EN-04-Organic-Matter) and [Potassium](EN-03-Potassium) pages.
 - Log lines to look for: `OM mineralisation period N: …`, `K leaching period N: …`, `OM nitrogen release into the N map: …`.
 - Status: the self-test (`vtszSelfTest mineral`) confirms the calculation of decomposition and nitrogen release. The in-game timing (the log lines, the yearly drop, the growth of the N map) has not been fully tested yet.
 
@@ -142,7 +142,7 @@ These run **once per game period (month)**, at the period change, **on the serve
 - **Sprayer settings:** two of the mod's own messages sync. `VtszSprayerRateEvent` carries the application rate (l/ha) for products without nitrogen. `VtszSprayerAutoEvent` carries the automatic rate on/off state and the base nutrient. For a late joiner they travel with the sprayer's state.
 - **Stays on the client:** the HUD and the minimap layer.
 - **The rate is not saved:** after saving and loading, a sprayer returns to the product's default rate (deliberate).
-- The console commands only exist where a server runs: [Console commands](Console-Commands).
+- The console commands only exist where a server runs: [Console commands](EN-09-Console-Commands).
 
 ## Save files
 
@@ -155,14 +155,14 @@ In the savegame folder (the `.grle` files):
 | `vtsz_omMap8.grle` | organic matter map (the `8` is the bit depth) |
 | `vtsz_productMap.grle` | last product applied per pixel (5 bit, server only) |
 
-- Any map that is not 5 bit has its bit depth in the file name. If a map's bit depth is changed (a map maker setting), **a new map starts from the starting values** and the old file is ignored. See [For map makers](For-Map-Makers).
+- Any map that is not 5 bit has its bit depth in the file name. If a map's bit depth is changed (a map maker setting), **a new map starts from the starting values** and the old file is ignored. See [For map makers](EN-07-For-Map-Makers).
 - If the saved map has a different size from the PF soil map, the mod warns and rebuilds it from the starting values.
 - On a new savegame (or when the mod is added to an existing one) the map starts from the starting values, with 4 noise levels per soil type.
 - Removing the mod, and damaged or missing files, have not been tested yet.
 
 ## See also
 
-- [Console commands](Console-Commands)
-- [For map makers](For-Map-Makers)
-- [Organic matter](Organic-Matter)
-- [Products and application](Products-and-Application)
+- [Console commands](EN-09-Console-Commands)
+- [For map makers](EN-07-For-Map-Makers)
+- [Organic matter](EN-04-Organic-Matter)
+- [Products and application](EN-05-Products-and-Application)

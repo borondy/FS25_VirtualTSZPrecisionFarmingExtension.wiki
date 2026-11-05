@@ -1,4 +1,4 @@
-🇬🇧 [English version](Crop-Rotations)
+🇬🇧 [English version](EN-06-Crop-Rotations)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
@@ -29,7 +29,7 @@ A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves
 - **pH:** a foszfor felvehetősége 1,00, vagyis a talaj pH-ja 6,2 és 7,2 között van. Savanyúbb vagy meszesebb talajon a foszfor célja nagyobb.
 - **Térképplafonok:** P₂O₅ 775, K₂O 1240 kg/ha, az OM a céltól +2,19 %-pont. A példák ezek alatt maradnak.
 - **Nincs K-kimosódás a szimulációban.** A játékban a talajcél fölötti kálium lassan csökken, ezért a táblázatok kálium-értékei a nagyon magas végén felső becslések.
-- **Termékzár:** ugyanaz a termék ugyanarra a pixelre csak vetés, aratás vagy talajművelés után számít újra, ezért a részadagokat egy menetbe vontuk. A vegyes, nitrogént tartalmazó menetek között a példák feltételezik, hogy a trágyázási réteg törölve van (lásd [Ismert korlátok](HU-Ismert-korlatok)).
+- **Termékzár:** ugyanaz a termék ugyanarra a pixelre csak vetés, aratás vagy talajművelés után számít újra, ezért a részadagokat egy menetbe vontuk. A vegyes, nitrogént tartalmazó menetek között a példák feltételezik, hogy a trágyázási réteg törölve van (lásd [Ismert korlátok](HU-10-Ismert-korlatok)).
 
 <details>
 <summary>Hogyan olvasd a táblázatokat (teljes leírás)</summary>
@@ -419,7 +419,7 @@ Ugyanaz a tehenészet, ugyanazok a növények és a trágyázás. A különbség
 
 ![A D és az E forgó szerves anyaga egy képen: a D 2,84 %-ra esik, az E a lucerna évében +0,17 %-ponttal emelkedik, és a 8. évben 3,24 %-on áll](images/rotation-d-vs-e-hu.svg)
 
-A szerves anyag hatása nem csak a talajban számít: ahogy a szerves anyag a célérték alá megy, a hozamtényező is csökken (lásd [Szerves anyag](HU-Szerves-anyag)).
+A szerves anyag hatása nem csak a talajban számít: ahogy a szerves anyag a célérték alá megy, a hozamtényező is csökken (lásd [Szerves anyag](HU-04-Szerves-anyag)).
 
 ## Szervesanyag-változás betakarításonként
 
@@ -448,6 +448,6 @@ Mit jelent ez: egy silókukorica-betakarítás ugyanannyit visz el (−0,070), a
 
 A szimulációt újra lefuttathatod (Python 3 és a tároló kell hozzá): a `python tools/rotation_sim/gen.py --wiki` újraépíti ezeket a képeket és táblázatokat, a `python tools/rotation_sim/check_config.py` összeveti a szimulációt a configgal. Amíg a Szalók térkép nem frissül, a `check_config.py` 4 `N MISMATCH` sort ír (a repce, a napraforgó, a silókukorica és a kukorica nitrogéncélja).
 
-További részletek: [Technikai részletek](HU-Technikai-reszletek).
+További részletek: [Technikai részletek](HU-08-Technikai-reszletek).
 
-Lásd még: [Szerves anyag](HU-Szerves-anyag) · [Termékek és kijuttatás](HU-Termekek-es-kijuttatas) · [Foszfor](HU-Foszfor) · [Kálium](HU-Kalium)
+Lásd még: [Szerves anyag](HU-04-Szerves-anyag) · [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) · [Foszfor](HU-02-Foszfor) · [Kálium](HU-03-Kalium)

@@ -1,11 +1,11 @@
-🇬🇧 [English version](For-Map-Makers)
+🇬🇧 [English version](EN-07-For-Map-Makers)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
 
 # Térképkészítőknek
 
-Ez az oldal annak szól, aki a modot egy másik térképen akarja futtatni, vagy a Szalók beállításait át akarja írni. Játékosként nem kell ismerned: a hétköznapi használathoz a [Első lépések](HU-Elso-lepesek) oldal elég.
+Ez az oldal annak szól, aki a modot egy másik térképen akarja futtatni, vagy a Szalók beállításait át akarja írni. Játékosként nem kell ismerned: a hétköznapi használathoz a [Első lépések](HU-01-Elso-lepesek) oldal elég.
 
 ## Használhatom a saját térképemen?
 
@@ -136,7 +136,7 @@ Minden P és K `fruitRequirement` a főtermék elvonása kg-ban egy tipikus hoza
 </nutrientMaps>
 ```
 
-A sorok értékeit forrásból vedd (a mod forrásait a [Források](HU-Forrasok) oldalon találod). A config kommentjei megadják, melyik érték honnan jön, és hol becslés.
+A sorok értékeit forrásból vedd (a mod forrásait a [Források](HU-11-Forrasok) oldalon találod). A config kommentjei megadják, melyik érték honnan jön, és hol becslés.
 
 ### Vágásszám fűnél, lucernánál és herénél
 
@@ -180,7 +180,7 @@ Amire figyelj:
 
 - A **szilárd** új termék a töltősíkot a FERTILIZERrel osztja meg, és ehhez a `scripts/VtszNutrients.lua` fájl `SOLID_PRODUCTS` listájába is be kell írni a nevét. Ez a mod kódjának módosítása, tehát csak a mod saját termékeihez (és ha te forkolod a modot) lehetséges, egy térkép `map.xml` felől nem.
 - Ha egy N-et nem tartalmazó terméknek saját kijuttatási mennyiség kell, vedd fel a `<rateControl>` listába (`default`, `step`, `min`, `max` l/ha).
-- Termék felvétele vagy törlése eltolja a mentett termékazonosítókat; egy menetre a termékzár tévedhet. Részletek: [Technikai részletek](HU-Technikai-reszletek).
+- Termék felvétele vagy törlése eltolja a mentett termékazonosítókat; egy menetre a termékzár tévedhet. Részletek: [Technikai részletek](HU-08-Technikai-reszletek).
 
 ### Takarónövények
 
@@ -283,4 +283,4 @@ A fájlnév a bitmélységtől függ: 5 bit esetén `vtsz_<id>Map.grle`, bármel
 
 Betöltéskor a `log.txt`-ben három sort kell látnod, térképenként egyet, például `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new` (új térkép) vagy a végén `loaded from savegame` (betöltött mentés).
 
-Lásd még: [Első lépések](HU-Elso-lepesek) · [Technikai részletek](HU-Technikai-reszletek) · [Konzolparancsok](HU-Konzolparancsok) · [Ismert korlátok](HU-Ismert-korlatok)
+Lásd még: [Első lépések](HU-01-Elso-lepesek) · [Technikai részletek](HU-08-Technikai-reszletek) · [Konzolparancsok](HU-09-Konzolparancsok) · [Ismert korlátok](HU-10-Ismert-korlatok)

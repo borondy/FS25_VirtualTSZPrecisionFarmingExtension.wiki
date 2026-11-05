@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Elso-lepesek)
+🇭🇺 [Magyar változat](HU-01-Elso-lepesek)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -16,7 +16,7 @@ This page shows how to install the mod, what happens the first time you start it
    - [TR] Precision Farming Configurator (`FS25_0_TRPFConfigurator`)
 4. On a dedicated server, the zip must be installed on the server **and on every client**, the same as for Precision Farming itself.
 
-In principle the mod works on other maps, but that is not tested. See [For map makers](For-Map-Makers).
+In principle the mod works on other maps, but that is not tested. See [For map makers](EN-07-For-Map-Makers).
 
 ## First start
 
@@ -57,7 +57,7 @@ Colours run from red through yellow to green: red is low, green is high. In colo
 | Potassium | 400 – 1000 kg/ha K₂O |
 | Organic matter | −1.4 … +0.2 percentage points from the target (not yet checked in game on all four soil types) |
 
-The **organic matter map is relative**: it does not show the percentage itself, but how far the soil is from the target value of its soil type. Green means "at or above target" on every soil type, red means far below. (The yellow at about −0.6 and red at about −1.2 are not yet checked in game.) More on this on the [Organic matter](Organic-Matter) page.
+The **organic matter map is relative**: it does not show the percentage itself, but how far the soil is from the target value of its soil type. Green means "at or above target" on every soil type, red means far below. (The yellow at about −0.6 and red at about −1.2 are not yet checked in game.) More on this on the [Organic matter](EN-04-Organic-Matter) page.
 
 ### In the field info box
 
@@ -67,7 +67,7 @@ When you stand on a sampled field, the field info box shows three new lines. Exa
 Phosphorus (P2O5): 525 kg/ha P2O5 / 706 kg/ha P2O5
 ```
 
-The first number is the current value in the soil. The second is the target value for the crop on the field and the soil type. When the mod raises the target because of soil pH, the line ends with " (pH-adjusted)" (see [Phosphorus](Phosphorus)). The potassium line looks the same (`Potassium (K2O)`).
+The first number is the current value in the soil. The second is the target value for the crop on the field and the soil type. When the mod raises the target because of soil pH, the line ends with " (pH-adjusted)" (see [Phosphorus](EN-02-Phosphorus)). The potassium line looks the same (`Potassium (K2O)`).
 
 Organic matter has no "current / target" pair, only the distance from the target, for example `Organic matter (vs. target): -0.32 %`.
 
@@ -85,7 +85,7 @@ When there is no crop or soil type under the cursor, the line shows only the cur
 
 ### While spreading
 
-On a sprayer or spreader, the HUD shows the application rate and how much N, P₂O₅ and K₂O goes out per hectare. The minimap shows the layer that fits the product in the machine. All of this is described on [Products and application](Products-and-Application).
+On a sprayer or spreader, the HUD shows the application rate and how much N, P₂O₅ and K₂O goes out per hectare. The minimap shows the layer that fits the product in the machine. All of this is described on [Products and application](EN-05-Products-and-Application).
 
 ![Screenshot coming soon: Sprayer HUD with the application rate and the N / P2O5 / K2O line](images/placeholder-getting-started-hud.svg)
 
@@ -93,7 +93,7 @@ On a sprayer or spreader, the HUD shows the application rate and how much N, P�
 
 1. **Take soil samples** on the field and look at all three layers in the map menu.
 2. **Read the field info box** in the middle of the field: which line is yellow or red? The scarcer of phosphorus and potassium limits the yield, and organic matter is a separate multiplier on top.
-3. **Pick a product.** Phosphorus shortage needs a product with phosphorus, potassium shortage one with potassium. Mineral fertiliser does not raise organic matter: that takes manure, straw, legumes or catch crops. [Products and application](Products-and-Application) lists the products.
+3. **Pick a product.** Phosphorus shortage needs a product with phosphorus, potassium shortage one with potassium. Mineral fertiliser does not raise organic matter: that takes manure, straw, legumes or catch crops. [Products and application](EN-05-Products-and-Application) lists the products.
 4. **Use the automatic rate.** For P and K products the mod has its own automatic application rate (Precision Farming's own automatic rate only handles nitrogen).
 5. **Harvest**, and see how much the crop took. Harvest lowers phosphorus and potassium, and organic matter as well.
 6. **Sample again next season** and compare with the last values. That shows whether your replacement was enough.
@@ -102,6 +102,6 @@ The mod only ever lowers yield: it never raises it above what Precision Farming 
 
 ## See also
 
-- [Phosphorus](Phosphorus), [Potassium](Potassium) and [Organic matter](Organic-Matter)
-- [Products and application](Products-and-Application)
-- [Known limitations](Known-Limitations)
+- [Phosphorus](EN-02-Phosphorus), [Potassium](EN-03-Potassium) and [Organic matter](EN-04-Organic-Matter)
+- [Products and application](EN-05-Products-and-Application)
+- [Known limitations](EN-10-Known-Limitations)

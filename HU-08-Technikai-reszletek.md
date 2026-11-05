@@ -1,4 +1,4 @@
-🇬🇧 [English version](Technical-Details)
+🇬🇧 [English version](EN-08-Technical-Details)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
@@ -24,13 +24,13 @@ A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképén
 - A tartomány **kemény korlát**. Ami fölé kerülne, az elvész: a határ fölé szórt tápanyag pazarlás. Ez játékszabály, nem a valóság (a valóságban a foszfor a talajban marad).
 - Egy pixel értéke mindig a lépés többszöröse. Ezért mutathat egy talajminta 25 kg (P) vagy 40 kg (K) eltérést a „valódi" értéktől.
 - A jelmagyarázat ablaka csak a megjelenítést érinti. A térkép színe az ablakon belül folytonos átmenet (piros, sárga, zöld). A 8 jelmagyarázat-sáv a szűrő és a színminták miatt van. Az ablakon kívüli érték a szélső színt kapja. Színtévesztő módban narancs, fehér, kék az átmenet.
-- Az OM térkép azért relatív, hogy mind a négy talajtípuson ugyanaz a szín jelentse ugyanazt (zöld = a célon vagy fölötte). A részletek a [Szerves anyag](HU-Szerves-anyag) oldalon vannak.
+- Az OM térkép azért relatív, hogy mind a négy talajtípuson ugyanaz a szín jelentse ugyanazt (zöld = a célon vagy fölötte). A részletek a [Szerves anyag](HU-04-Szerves-anyag) oldalon vannak.
 - Indításkor a log ezt írja: `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new`. Betöltött mentésnél a sor vége `loaded from savegame`.
 
 ## Kijuttatás
 
 - **Csak a szerver számol.** A kliens csak látja az eredményt. Egyjátékos módban a játék a saját szervered.
-- Minden szóró és permetező, amelyen van `sprayer` specializáció, a kijuttatott **liter** alapján ír a térképekbe. A mennyiség: a termék tartalma 1000 literenként × l/ha ÷ 1000. A termékek tartalma a [Termékek és kijuttatás](HU-Termekek-es-kijuttatas) oldalon van.
+- Minden szóró és permetező, amelyen van `sprayer` specializáció, a kijuttatott **liter** alapján ír a térképekbe. A mennyiség: a termék tartalma 1000 literenként × l/ha ÷ 1000. A termékek tartalma a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon van.
 - A kijuttatás **0,5 km/h sebesség alatt vagy üres tartálynál kimarad**.
 
 ### Termékzár
@@ -59,7 +59,7 @@ Gyakorlati következmény: ne a mezőinfó egyetlen pixelének értékéből ít
 
 ## Aratás
 
-Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamtényezőt**, és beírja a hozamba. Az elvonás számait a [Foszfor](HU-Foszfor), [Kálium](HU-Kalium) és [Szerves anyag](HU-Szerves-anyag) oldalak tartalmazzák, a [Vetésforgók](HU-Vetesforgok) oldal pedig számpéldákat.
+Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamtényezőt**, és beírja a hozamba. Az elvonás számait a [Foszfor](HU-02-Foszfor), [Kálium](HU-03-Kalium) és [Szerves anyag](HU-04-Szerves-anyag) oldalak tartalmazzák, a [Vetésforgók](HU-06-Vetesforgok) oldal pedig számpéldákat.
 
 **A tényező a vágószerkezet alatti pixelekből jön.** A PF minden aratási lépésben megadja a learatott pixeleket; a mod ezekre számolja térképenként a hozamtényezőt (talajtípusonként, pixelszámmal súlyozva), a PF **saját szűrőjével**. A tényező a pH-hoz igazított és növényfüggő célértékhez viszonyított különbségből adódik.
 
@@ -85,7 +85,7 @@ Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamté
 
 - **Aratáskor** a mod a pH-t a PF pH-térképéből olvassa, **a gép (kombájn, kaszálógép) helyén**. Ehhez **nem kell talajmintavétel**: a talajnak akkor is van pH-ja, ha te még nem fedted fel.
 - **A mezőinfóban** a kurzor alatti pixel pH-ját használja.
-- A pH a foszfor célértékét változtatja: a cél osztódik a pH-hoz tartozó felvehetőségi aránnyal. A „(pH-hoz igazítva)" megjegyzés csak akkor jelenik meg a mezőinfóban, ha a felvehetőség 0,97 alatt van. A számok és a példák a [Foszfor](HU-Foszfor) oldalon vannak.
+- A pH a foszfor célértékét változtatja: a cél osztódik a pH-hoz tartozó felvehetőségi aránnyal. A „(pH-hoz igazítva)" megjegyzés csak akkor jelenik meg a mezőinfóban, ha a felvehetőség 0,97 alatt van. A számok és a példák a [Foszfor](HU-02-Foszfor) oldalon vannak.
 - Az igazított célt a mod a térkép maximuma mínusz egy lépésnél (P: 750 kg/ha) levágja, hogy a teljesen feltrágyázott tábla mindig elérhesse az 1,0 hozamtényezőt. Ez a szabály a hozamtényezőre, a mezőinfóra és az automatikus mennyiségre egyaránt érvényes.
 
 ## Mezőinfó és mintavétel
@@ -128,7 +128,7 @@ Ezek **játékidőszakonként (havonta)**, a hónapváltáskor futnak le, **csak
 - Mindhárom a [véletlen kerekítés](#véletlen-kerekítés-miért-térnek-el-a-pixelek) szabályát használja, ezért a mezőátlag pontos.
 - A **nitrogén** a PF 5 kg N-es állapotlépcsőihez kerekítve kerül a PF térképére, és a PF látható maximuma fölé nem visz. A PF saját N-számításához a mod nem nyúl: csak a térkép pixeleit növeli, ezért a PF automatája a megnövekedett szintet látja, és kevesebb nitrogént ad. Ha az N térkép mérete eltér az OM térképétől, a mod kihagyja ezt a lépést, és figyelmeztetést ír a logba.
 - A lebomlás, a kimosódás és a nitrogén-felszabadulás a `balance removalScale` értékével skálázódik; a lebomlás ezen felül az OM `timeScale` értékével (alap 6, a VirtualTSZ szerveren kb. 6 játékév telik el egy valós év alatt). A nitrogén játékévenként számol, nem skálázódik `timeScale`-lel.
-- A számok és a háttér a [Szerves anyag](HU-Szerves-anyag) és a [Kálium](HU-Kalium) oldalon vannak.
+- A számok és a háttér a [Szerves anyag](HU-04-Szerves-anyag) és a [Kálium](HU-03-Kalium) oldalon vannak.
 - A log sorai, ha figyeled őket: `OM mineralisation period N: …`, `K leaching period N: …`, `OM nitrogen release into the N map: …`.
 - Állapot: a lebomlás és a nitrogén-felszabadulás számítását az önteszt (`vtszSelfTest mineral`) igazolja. A játékbeli időzítés (a log sorai, az éves csökkenés, az N térkép növekedése) még nincs végigtesztelve.
 
@@ -142,7 +142,7 @@ Ezek **játékidőszakonként (havonta)**, a hónapváltáskor futnak le, **csak
 - **Szóróbeállítások:** két saját üzenet szinkronizál. A `VtszSprayerRateEvent` az N nélküli termékek kijuttatási mennyiségét viszi (l/ha). A `VtszSprayerAutoEvent` az automatikus mennyiség be/ki állapotát és az alap tápanyagot viszi. Késői csatlakozónál ezek a szóró állapotával együtt mennek át.
 - **Kliens oldalon marad:** a HUD és a minitérkép-réteg.
 - **A mennyiség nincs mentve:** mentés és betöltés után a szóró visszaáll a termék alapértelmezett mennyiségére (szándékos).
-- A konzolparancsok csak ott léteznek, ahol szerver fut: [Konzolparancsok](HU-Konzolparancsok).
+- A konzolparancsok csak ott léteznek, ahol szerver fut: [Konzolparancsok](HU-09-Konzolparancsok).
 
 ## Mentésfájlok
 
@@ -155,14 +155,14 @@ A mentési mappában (a `.grle` fájlok):
 | `vtsz_omMap8.grle` | szerves anyag térkép (a `8` a bitmélység) |
 | `vtsz_productMap.grle` | az utolsó kijuttatott termék pixelenként (5 bit, csak szerveren) |
 
-- A nem 5 bites térkép fájlnevében szerepel a bitmélység. Ha egy térképnél megváltoztatják a bitmélységet (térképkészítői beállítás), **új térkép indul a kezdőértékekből**, a régi fájl figyelmen kívül marad. Lásd a [Térképkészítőknek](HU-Terkepkeszitoknek) oldalt.
+- A nem 5 bites térkép fájlnevében szerepel a bitmélység. Ha egy térképnél megváltoztatják a bitmélységet (térképkészítői beállítás), **új térkép indul a kezdőértékekből**, a régi fájl figyelmen kívül marad. Lásd a [Térképkészítőknek](HU-07-Terkepkeszitoknek) oldalt.
 - Ha a mentett térkép mérete eltér a PF talajtérképétől, a mod figyelmeztet, és a kezdőértékekből újraépíti.
 - Új mentésnél (vagy ha a mod egy meglévő mentéshez kerül) a térkép a kezdőértékekből indul, talajtípusonként 4 zajszinttel.
 - A mod eltávolításának és a fájlok sérülésének kezelése még nincs tesztelve.
 
 ## Lásd még
 
-- [Konzolparancsok](HU-Konzolparancsok)
-- [Térképkészítőknek](HU-Terkepkeszitoknek)
-- [Szerves anyag](HU-Szerves-anyag)
-- [Termékek és kijuttatás](HU-Termekek-es-kijuttatas)
+- [Konzolparancsok](HU-09-Konzolparancsok)
+- [Térképkészítőknek](HU-07-Terkepkeszitoknek)
+- [Szerves anyag](HU-04-Szerves-anyag)
+- [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)

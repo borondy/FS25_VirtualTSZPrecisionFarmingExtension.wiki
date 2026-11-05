@@ -1,4 +1,4 @@
-🇬🇧 [English version](Phosphorus)
+🇬🇧 [English version](EN-02-Phosphorus)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
@@ -20,7 +20,7 @@ Minden talajtípusnak van **célértéke** (ennél a szintnél a foszfor nem kor
 | Vályog | 600 | 450 – 675 |
 | Iszapos agyag | 460 | 325 – 525 |
 
-A célértékek és a kezdőértékek becslések: magyar AL-P₂O₅ ellátottsági osztályokból számoltuk őket (1 mg/kg AL-kivonat kb. 4 kg/ha), ±20–30 % bizonytalansággal. Forrásaik a [Források](HU-Forrasok) oldalon vannak.
+A célértékek és a kezdőértékek becslések: magyar AL-P₂O₅ ellátottsági osztályokból számoltuk őket (1 mg/kg AL-kivonat kb. 4 kg/ha), ±20–30 % bizonytalansággal. Forrásaik a [Források](HU-11-Forrasok) oldalon vannak.
 
 A hozamtényező a célértéktől mért különbségből adódik, a köztes értékeket a mod lineárisan számolja:
 
@@ -48,7 +48,7 @@ A 0,65-ös alsó határ játékegyensúlyi döntés: a hosszú távú, foszfor n
 
 ![Képernyőkép hamarosan: Mezőinfó a foszfor sorral (érték / cél, „alacsony” jelzés)](images/placeholder-phosphorus-fieldinfo.svg)
 
-A mintavételezés, a jelmagyarázat és a mezőinfó sorok játékban ki vannak próbálva. Részletek: [Első lépések](HU-Elso-lepesek).
+A mintavételezés, a jelmagyarázat és a mezőinfó sorok játékban ki vannak próbálva. Részletek: [Első lépések](HU-01-Elso-lepesek).
 
 ## Mi növeli
 
@@ -67,7 +67,7 @@ A mod a kijuttatott termék literei alapján írja a foszfort a térképre. Ugya
 | Hígtrágya | 1,7 | |
 | Élesztővinasz (3-0,5-5) | 3,78 | |
 
-Az alapjáték szilárd műtrágyája (FERTILIZER) alapból csak nitrogént ad, foszfort nem. A Pétisó, Karbamid és Nitrosol szintén csak nitrogén. A termékekről, a mennyiség-billentyűkről és az automatikus mennyiségről a [Termékek és kijuttatás](HU-Termekek-es-kijuttatas) oldalon olvashatsz.
+Az alapjáték szilárd műtrágyája (FERTILIZER) alapból csak nitrogént ad, foszfort nem. A Pétisó, Karbamid és Nitrosol szintén csak nitrogén. A termékekről, a mennyiség-billentyűkről és az automatikus mennyiségről a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon olvashatsz.
 
 Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma kicsi, ezért foszforhiányt velük nem pótolsz.
 
@@ -94,7 +94,7 @@ Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma 
 <details>
 <summary>Az összes növény elvonása</summary>
 
-A fű, lucerna és here értékei vágásonkénti értékek, 3 vágással évente számolva (ez a VirtualTSZ szerver gyakorlata). Más vágásszámnál az értékeket át kell számolni, lásd [Térképkészítőknek](HU-Terkepkeszitoknek).
+A fű, lucerna és here értékei vágásonkénti értékek, 3 vágással évente számolva (ez a VirtualTSZ szerver gyakorlata). Más vágásszámnál az értékeket át kell számolni, lásd [Térképkészítőknek](HU-07-Terkepkeszitoknek).
 
 | Növény | Elvonás (kg P₂O₅/ha) | Szalma lehordva (+) |
 |---|--:|--:|
@@ -168,13 +168,13 @@ Ez játékszabály. A valóságban a foszfor a talajban marad, és a feltöltő 
 - **Ha lehordod a szalmát, számolj vele.** Az őszi búza 64 helyett 83 kg P₂O₅-t visz, az árpa 56 helyett 71-et. A példa B vetésforgóban (szalma lehordva, csak műtrágya) a foszfor a P-műtrágyával az évek végén 600 és 634 kg/ha között maradt, a legrosszabb hozamtényező 0,98 és 1,00 között volt (szimuláció, nem játékbeli mérés).
 - **Ne építs a határ fölé.** Vályogon 775 felett semmi nem marad meg. Elég a célértéket és az elvonást pótolni.
 - **Trágya mellé foszforműtrágya kell.** A trágyák foszfortartalma csekély (1,7–3 kg 1000 literenként), a hiányt tripleszuperfoszfáttal, MAP-pel vagy szuperfoszfáttal pótold.
-- **Az automatikus mennyiség segít.** A tripleszuperfoszfát és a szuperfoszfát automatikus mennyisége a térképből számol, lásd [Termékek és kijuttatás](HU-Termekek-es-kijuttatas).
+- **Az automatikus mennyiség segít.** A tripleszuperfoszfát és a szuperfoszfát automatikus mennyisége a térképből számol, lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
 
-Az elvonás számai becslések (±20–30 %), a források a [Források](HU-Forrasok) oldalon vannak.
+Az elvonás számai becslések (±20–30 %), a források a [Források](HU-11-Forrasok) oldalon vannak.
 
 ## Lásd még
 
-- [Termékek és kijuttatás](HU-Termekek-es-kijuttatas)
-- [Vetésforgók](HU-Vetesforgok)
-- [Kálium](HU-Kalium)
-- [Technikai részletek](HU-Technikai-reszletek)
+- [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)
+- [Vetésforgók](HU-06-Vetesforgok)
+- [Kálium](HU-03-Kalium)
+- [Technikai részletek](HU-08-Technikai-reszletek)

@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Kalium)
+🇭🇺 [Magyar változat](HU-03-Kalium)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -11,7 +11,7 @@ Potassium is the nutrient of big, green crops: silage, sugar beet and potatoes t
 
 ## What it does to your yield
 
-The mod only takes yield away when the soil is short. It never raises yield above what Precision Farming (PF) gives. Of phosphorus and potassium, the **scarcer** one counts (Liebig's law of the minimum): if both give a factor of 0.95, the result is 0.95, not 0.90. Organic matter is a separate multiplier (see [Organic matter](Organic-Matter)).
+The mod only takes yield away when the soil is short. It never raises yield above what Precision Farming (PF) gives. Of phosphorus and potassium, the **scarcer** one counts (Liebig's law of the minimum): if both give a factor of 0.95, the result is 0.95, not 0.90. Organic matter is a separate multiplier (see [Organic matter](EN-04-Organic-Matter)).
 
 ### Targets per soil type
 
@@ -88,10 +88,10 @@ Amounts are per 1000 l of product (K₂O). The mod calculates the nutrient from 
 
 The base-game solid fertiliser (FERTILIZER) gives **nitrogen only** by default, as in PF. The K comes from this mod's products. A map can change this with the `baseFertilizer` setting.
 
-Per hectare: 25,000 l of slurry gives about +125 kg K₂O, 20,000 l of manure about +84 kg. The default rate of potassium chloride is 230 l/ha (about 152 kg K₂O). Prices, rates and the automatic rate are on [Products and application](Products-and-Application).
+Per hectare: 25,000 l of slurry gives about +125 kg K₂O, 20,000 l of manure about +84 kg. The default rate of potassium chloride is 230 l/ha (about 152 kg K₂O). Prices, rates and the automatic rate are on [Products and application](EN-05-Products-and-Application).
 
 > [!NOTE]
-> PF's own automatic rate only handles nitrogen. The mod can calculate an automatic rate for K (and P) too, described on [Products and application](Products-and-Application). The rate keys have not been tested in game yet.
+> PF's own automatic rate only handles nitrogen. The mod can calculate an automatic rate for K (and P) too, described on [Products and application](EN-05-Products-and-Application). The rate keys have not been tested in game yet.
 
 ## What lowers it
 
@@ -193,7 +193,7 @@ The K map stores at most **1240 kg K₂O/ha**. Anything above that is lost, so b
 
 ## See also
 
-- [Products and application](Products-and-Application)
-- [Crop rotations](Crop-Rotations)
-- [Technical details](Technical-Details)
-- [Phosphorus](Phosphorus)
+- [Products and application](EN-05-Products-and-Application)
+- [Crop rotations](EN-06-Crop-Rotations)
+- [Technical details](EN-08-Technical-Details)
+- [Phosphorus](EN-02-Phosphorus)

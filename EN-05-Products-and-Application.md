@@ -1,4 +1,4 @@
-🇭🇺 [Magyar változat](HU-Termekek-es-kijuttatas)
+🇭🇺 [Magyar változat](HU-05-Termekek-es-kijuttatas)
 
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
@@ -32,7 +32,7 @@ Prices are per 1000 litres (the price of one big bag or one IBC), in the game's 
 <details>
 <summary>Density and nutrients in kg per 1000 l</summary>
 
-Nutrient content per 1000 litres: density × 1000 × percentage. The densities are estimates (sources: [Sources](Sources)).
+Nutrient content per 1000 litres: density × 1000 × percentage. The densities are estimates (sources: [Sources](EN-11-Sources)).
 
 | Product | Density (t / 1000 l) | N kg | P₂O₅ kg | K₂O kg |
 |---|--:|--:|--:|--:|
@@ -48,7 +48,7 @@ Nutrient content per 1000 litres: density × 1000 × percentage. The densities a
 | Nitrosol UAN (30-0-0) | 1.275 | 382.5 | – | – |
 | Yeast vinasse (3-0.5-5) | 1.26 | 22.7 | 3.78 | 37.8 |
 
-Yeast vinasse also adds +0.0028 percentage points of organic matter per 1000 litres (in the unit of the OM map, see [Organic matter](Organic-Matter)).
+Yeast vinasse also adds +0.0028 percentage points of organic matter per 1000 litres (in the unit of the OM map, see [Organic matter](EN-04-Organic-Matter)).
 
 Nitrogen goes onto Precision Farming's own nitrogen map; the mod does not change that.
 
@@ -72,9 +72,9 @@ Two examples:
 - **25 000 l/ha slurry:** +100 kg N (written to the nitrogen map by PF), +42 kg P₂O₅, +125 kg K₂O, and +0.0085 percentage points organic matter × 6 (`timeScale`) = +0.051 percentage points.
 - **20 000 l/ha manure:** +140 kg N, +35 kg P₂O₅, +84 kg K₂O, and +0.016 percentage points organic matter × 6 = +0.096 percentage points.
 
-The OM value in the table is the real-world value per game year (calculated from VDLUFA humus values); in game the mod multiplies it by 6 (`timeScale`), because on the VirtualTSZ server about 6 game years pass in one real year. Details: [Organic matter](Organic-Matter).
+The OM value in the table is the real-world value per game year (calculated from VDLUFA humus values); in game the mod multiplies it by 6 (`timeScale`), because on the VirtualTSZ server about 6 game years pass in one real year. Details: [Organic matter](EN-04-Organic-Matter).
 
-**Base game solid fertiliser** gives only nitrogen by default, just like in Precision Farming. P and K come from this mod's products. The `baseFertilizer` setting can switch on P and K for it (300 l/ha then gives +36 kg P₂O₅ and +36 kg K₂O): this is a map maker setting, see [For map makers](For-Map-Makers). The base game **liquid fertiliser** is nitrogen only and does not touch the P, K or OM map.
+**Base game solid fertiliser** gives only nitrogen by default, just like in Precision Farming. P and K come from this mod's products. The `baseFertilizer` setting can switch on P and K for it (300 l/ha then gives +36 kg P₂O₅ and +36 kg K₂O): this is a map maker setting, see [For map makers](EN-07-For-Map-Makers). The base game **liquid fertiliser** is nitrogen only and does not touch the P, K or OM map.
 
 ## Setting the rate by hand (products without nitrogen)
 
@@ -120,7 +120,7 @@ A P- or K-based rate never applies more nitrogen than Precision Farming's own au
 ### Precision and unsampled soil
 
 - PF handles nitrogen in steps of 5 kg N/ha, so for products with N the rate moves in steps too: about 32 l/ha per step for NPK (15-15-15), about 60 l/ha for NPK (8-24-24). The result can differ from the wanted value by about ±16–30 l/ha. Nitrogen-free products have no such rounding.
-- Where the soil sample is not revealed yet, the mod's P/K automatic gives no value and the machine uses the manual rate (the HUD says "no data, manual"). Take a soil sample first: [Getting started](Getting-Started).
+- Where the soil sample is not revealed yet, the mod's P/K automatic gives no value and the machine uses the manual rate (the HUD says "no data, manual"). Take a soil sample first: [Getting started](EN-01-Getting-Started).
 - The on/off state and the base nutrient sync in multiplayer; this has not been tested in multiplayer yet.
 
 ## Product lock
@@ -162,7 +162,7 @@ All of them can be rebound in the game's key settings. The mod uses its own acti
 
 ## See also
 
-- [Phosphorus](Phosphorus) and [Potassium](Potassium): what a shortage does
-- [Organic matter](Organic-Matter): what manure does for humus
-- [Crop rotations](Crop-Rotations): examples of using the products
-- [Known limitations](Known-Limitations)
+- [Phosphorus](EN-02-Phosphorus) and [Potassium](EN-03-Potassium): what a shortage does
+- [Organic matter](EN-04-Organic-Matter): what manure does for humus
+- [Crop rotations](EN-06-Crop-Rotations): examples of using the products
+- [Known limitations](EN-10-Known-Limitations)

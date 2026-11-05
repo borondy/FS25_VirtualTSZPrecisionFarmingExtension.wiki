@@ -1,4 +1,4 @@
-🇬🇧 [English version](Console-Commands)
+🇬🇧 [English version](EN-09-Console-Commands)
 
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
@@ -29,7 +29,7 @@ Bekapcsolja a kijuttatás és az aratás értékeinek naplózását a `log.txt`-
 Amit a logban látsz:
 
 - Kijuttatás: `[VTSZ-NUT] spray fillType=MANURE l/ha=... P=... K=... OM=...` (az érték térképegységben, az adott menetre).
-- Aratás: `[VTSZ-NUT] harvest P actual=... target=... factor=... | K ... | combined=... | pH=... | yieldScale=...`. A `combined` a P, K és OM tényezőből kapott együttes hozamtényező, a `yieldScale` a hozamskála (lásd [Technikai részletek](HU-Technikai-reszletek)).
+- Aratás: `[VTSZ-NUT] harvest P actual=... target=... factor=... | K ... | combined=... | pH=... | yieldScale=...`. A `combined` a P, K és OM tényezőből kapott együttes hozamtényező, a `yieldScale` a hozamskála (lásd [Technikai részletek](HU-08-Technikai-reszletek)).
 
 ## vtszNutrientSet
 
@@ -56,7 +56,7 @@ A válasz például: `P of field 1 set to 300 kg/ha P2O5 (level 12)`. Hibás mez
 
 Mire jó:
 
-- A hozamgörbék, a mezőinfó színei és az „alacsony" / „nagyon alacsony" jelzés kipróbálására (a mezőinfó színeit lásd [Technikai részletek](HU-Technikai-reszletek)).
+- A hozamgörbék, a mezőinfó színei és az „alacsony" / „nagyon alacsony" jelzés kipróbálására (a mezőinfó színeit lásd [Technikai részletek](HU-08-Technikai-reszletek)).
 - A lebomlás és a kimosódás kipróbálására: állítsd a mezőt a cél alá vagy fölé, majd várj egy játékidőszak-váltást.
 
 ## vtszSelfTest
@@ -127,6 +127,6 @@ Az állapot a `TESTS.md` szerint: az 1–3. lépés játékban ki van próbálva
 
 ## Lásd még
 
-- [Technikai részletek](HU-Technikai-reszletek)
-- [Első lépések](HU-Elso-lepesek)
-- [Ismert korlátok](HU-Ismert-korlatok)
+- [Technikai részletek](HU-08-Technikai-reszletek)
+- [Első lépések](HU-01-Elso-lepesek)
+- [Ismert korlátok](HU-10-Ismert-korlatok)

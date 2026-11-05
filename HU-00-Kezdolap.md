@@ -15,7 +15,7 @@ A VirtualTSZ szerveren (Szalók térkép) elég reálisan játszunk. A tehenész
 
 <img src="images/om-rotation-d-hu.svg" width="800" alt="Szerves anyag (%) 6 játékéven át egy tehenészeti silóforgóban vályogon: 3,25 %-ról 2,84 %-ra csökken.">
 
-Ez a [Vetésforgók](HU-Vetesforgok) oldal D forgója (tehenészet, silókukorica kétszer, minden silókukorica után trágya), a mod saját konfigurációjával szimulálva. A szerves anyag a trágyázás ellenére csökken, mert a nitrogén korlátozza, mennyi trágyát lehet kiszórni. Hogyan fordíthatod meg a folyamatot, azt a [Szerves anyag](HU-Szerves-anyag) oldalon és az E forgó lucernás szünetében láthatod. Ez szimuláció tipikus hozamokkal, nem játékbeli mérés.
+Ez a [Vetésforgók](HU-06-Vetesforgok) oldal D forgója (tehenészet, silókukorica kétszer, minden silókukorica után trágya), a mod saját konfigurációjával szimulálva. A szerves anyag a trágyázás ellenére csökken, mert a nitrogén korlátozza, mennyi trágyát lehet kiszórni. Hogyan fordíthatod meg a folyamatot, azt a [Szerves anyag](HU-04-Szerves-anyag) oldalon és az E forgó lucernás szünetében láthatod. Ez szimuláció tipikus hozamokkal, nem játékbeli mérés.
 
 ## A három újdonság
 
@@ -27,7 +27,7 @@ Minden betakarítás elviszi, vissza csak műtrágyával és trágyával kerül.
 
 ![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-phosphorus.svg)
 
-Részletek: [Foszfor](HU-Foszfor)
+Részletek: [Foszfor](HU-02-Foszfor)
 
 ### Kálium (K₂O)
 
@@ -35,7 +35,7 @@ Az elvonás a növényt követi: a siló, a burgonya és a cukorrépa sokat visz
 
 ![Képernyőkép hamarosan: PF térképmenü, kálium réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-potassium.svg)
 
-Részletek: [Kálium](HU-Kalium)
+Részletek: [Kálium](HU-03-Kalium)
 
 ### Szerves anyag (OM)
 
@@ -43,16 +43,16 @@ Minden hónapban lebomlik, nyáron a leggyorsabban, és nitrogént ad a Precisio
 
 ![Képernyőkép hamarosan: Mezőinfó a szerves anyag sorral, mellette az OM réteg](images/placeholder-home-om.svg)
 
-Részletek: [Szerves anyag](HU-Szerves-anyag)
+Részletek: [Szerves anyag](HU-04-Szerves-anyag)
 
 ## A modban még
 
-- 11 bolti termék realisztikus NPK-tartalommal: [Termékek és kijuttatás](HU-Termekek-es-kijuttatas)
+- 11 bolti termék realisztikus NPK-tartalommal: [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)
 - Automatikus kijuttatási mennyiség foszforra és káliumra (a Precision Farming saját automatája csak a nitrogént kezeli).
 - HUD, amely a kijuttatott N, P₂O₅ és K₂O mennyiséget mutatja hektáronként.
 - Minitérkép-réteg, amely követi a permetezőben lévő terméket.
 - Játékbeli súgóoldal minden növény tápanyagigényével.
-- Öt kidolgozott példa vetésforgó: [Vetésforgók](HU-Vetesforgok)
+- Öt kidolgozott példa vetésforgó: [Vetésforgók](HU-06-Vetesforgok)
 
 ## A VirtualTSZ közösségnek készült
 
@@ -62,7 +62,7 @@ A mod a VirtualTSZ közösség játékmenetére készült a Szalók térképen, 
 
 ## Más térképek
 
-Elvileg bármely térképen működik, amely megfelel a követelményeknek. A térképkészítők a `map.xml`-ben felülírhatják a célértékeket, a kezdőértékeket, a növények elvonását és a termékeket; a csak Szalók-specifikus termékeket más térképen a mod kihagyja. Más térképen **nem teszteltük**. Lásd: [Térképkészítőknek](HU-Terkepkeszitoknek).
+Elvileg bármely térképen működik, amely megfelel a követelményeknek. A térképkészítők a `map.xml`-ben felülírhatják a célértékeket, a kezdőértékeket, a növények elvonását és a termékeket; a csak Szalók-specifikus termékeket más térképen a mod kihagyja. Más térképen **nem teszteltük**. Lásd: [Térképkészítőknek](HU-07-Terkepkeszitoknek).
 
 ## Követelmények
 
@@ -82,10 +82,10 @@ Mi működik, és mi nem:
 - **Számítási szinten ellenőrizve (önteszt), játékban még nem:** a termékek tápanyagtartalma, a hozamtényezők, a lebomlás, a nitrogén-felszabadulás.
 - **Még nincs tesztelve:** multiplayer és dedikált szerver, mentés és betöltés, a bolti termékek, a mennyiségi billentyűk, a HUD és a minitérkép többi része (csak a terméket követő minitérkép-réteget és az auto N sort próbáltuk ki, hígtrágyával).
 
-A teljes lista és a korlátok: [Ismert korlátok](HU-Ismert-korlatok). Hibát itt jelezhetsz: {{REPO_URL}}/issues
+A teljes lista és a korlátok: [Ismert korlátok](HU-10-Ismert-korlatok). Hibát itt jelezhetsz: {{REPO_URL}}/issues
 
 ## Innen indulj
 
-- [Első lépések](HU-Elso-lepesek)
-- [Szerves anyag](HU-Szerves-anyag)
-- [Vetésforgók](HU-Vetesforgok)
+- [Első lépések](HU-01-Elso-lepesek)
+- [Szerves anyag](HU-04-Szerves-anyag)
+- [Vetésforgók](HU-06-Vetesforgok)
