@@ -5,9 +5,15 @@
 
 # Vetésforgók
 
-Öt példaforgó, amelyekből látod, hogyan mozgatják a foszfort, a káliumot és a szerves anyagot a döntéseid több év alatt.
+**Öt kiszámolt vetésforgó mutatja meg, merre viszi a foszfort, a káliumot és a szerves anyagot a gazdálkodásod, évekkel előre.**
 
-## Mit mutatnak ezek a forgók?
+- Mind az öt forgó vályogon indul, a játék átlagos kezdőértékeiről.
+- Van állattartó, állat nélküli, tejelő és két silóforgó, az egyik lucernás szünettel.
+- Látod, melyik forgóban fogy a humusz, és mi állítja meg.
+- A számok szimulációból jönnek, nem játékbeli mérésből.
+- A kijuttatási adagok példák, nem előírások.
+
+## Mit tudsz meg ezekből a forgókból?
 
 Öt forgót számoltunk végig a mod saját konfigurációjával, mind **vályogon**, a játék kezdőértékeinek átlagával indulva: **P₂O₅ 562, K₂O 700 kg/ha, szerves anyag (OM) 3,25 %**.
 
@@ -19,9 +25,14 @@
 | D | tehenészet, silóforgó, trágya minden silókukorica után | 6 év |
 | E | tehenészet, mint D, de lucernás szünettel | 8 év |
 
-Ezek **szimulációk tipikus hozamokkal**, nem játékbeli mérések. Egyetlen módját mutatják a gazdálkodásnak, nem az egyetlen jót: a konkrét adagok azt szemléltetik, mire figyelj, nem előírások. A számok mögötti szabályok (elvonás, lebomlás, hozamtényezők) számítási szinten a mod önellenőrzésével (`vtszSelfTest`) ellenőrizhetők.
+Ezek **szimulációk tipikus hozamokkal**, nem játékbeli mérések. Egy lehetséges gazdálkodást mutatnak, nem az egyetlen jót: az adagokból azt tanulod meg, mire figyelj, nem kell lemásolnod őket. A számok szabályait (elvonás, lebomlás, hozamtényező) a `vtszSelfTest` konzolparancs számítási szinten ellenőrzi.
 
-A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves anyag. A zöld háromszög kijuttatás, a narancs aratás vagy kaszálás, a piros szaggatott vonal a célérték. A számozott körök a legfontosabb pontokat jelölik, a magyarázatuk a kép alatt áll.
+A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves anyag.
+
+- Zöld háromszög: kijuttatás.
+- Narancs háromszög: aratás vagy kaszálás.
+- Piros szaggatott vonal: a célérték.
+- Számozott kör: fontos pont, a magyarázata a kép alatt áll.
 
 ## Feltételezések
 
@@ -413,15 +424,15 @@ Ugyanazok a növények és nitrogénadagok, mint a D forgóban (a Kálisó 60 si
 
 </details>
 
-## D és E egymás mellett
+## D és E egymás mellett: megéri a lucernás szünet?
 
 Ugyanaz a tehenészet, ugyanazok a növények és a trágyázás. A különbség a lucerna-szünet: a D forgó 6 játékév alatt 3,25 %-ról 2,84 %-ra veszít, az E forgó 8 játékév alatt nagyjából szinten marad, 3,25 %-ról 3,24 %-ra. A 6. játékév végén az E 3,14 %-on áll, a D 2,84 %-on.
 
 ![A D és az E forgó szerves anyaga egy képen: a D 2,84 %-ra esik, az E a lucerna évében +0,17 %-ponttal emelkedik, és a 8. évben 3,24 %-on áll](images/rotation-d-vs-e-hu.svg)
 
-A szerves anyag hatása nem csak a talajban számít: ahogy a szerves anyag a célérték alá megy, a hozamtényező is csökken (lásd [Szerves anyag](HU-04-Szerves-anyag)).
+Nem csak a talaj minősége számít: ha a szerves anyag a célérték alá megy, a hozamtényező is csökken (lásd [Szerves anyag](HU-04-Szerves-anyag)).
 
-## Szervesanyag-változás betakarításonként
+## Mennyi humuszt visz vagy ad egy betakarítás?
 
 A példák növényeinek **%-pont/ha** OM-változása egy betakarításkor, tipikus hozamnál, `timeScale` 6-tal. A folyamatos lebomlás (−0,070 %-pont/játékév vályogon) ezen felül, külön fut.
 
@@ -442,11 +453,14 @@ A példák növényeinek **%-pont/ha** OM-változása egy betakarításkor, tipi
 
 <!-- /gen:omtable -->
 
-Mit jelent ez: egy silókukorica-betakarítás ugyanannyit visz el (−0,070), amennyit egy szemes kukorica szára vagy az aprított árpaszalma visszaad (+0,068, +0,067). A szecskázás és a kasza a gabonánál mindent levisz a földről, ezért az árpánál és a búzánál itt −0,035 van az aprított szalma +0,067, illetve +0,088 értéke helyett. Ha a hozam a tipikus fölött vagy alatt van, az OM-változás a hozameltérésnek csak a felét követi. `timeScale` 1-gyel minden érték hatod akkora (a valós éves érték).
+Mit jelent ez a gyakorlatban: egy silókukorica-betakarítás ugyanannyit visz el (−0,070), amennyit egy szemes kukorica szára vagy az aprított árpaszalma visszaad (+0,068, +0,067). A szecskázás és a kasza a gabonánál mindent levisz a földről, ezért az árpánál és a búzánál itt −0,035 van az aprított szalma +0,067, illetve +0,088 értéke helyett. Ha a hozam a tipikus fölött vagy alatt van, az OM-változás a hozameltérésnek csak a felét követi. `timeScale` 1-gyel minden érték hatod akkora (a valós éves érték).
 
-## Számold ki magad
+## Számold ki te is
 
-A szimulációt újra lefuttathatod (Python 3 és a tároló kell hozzá): a `python tools/rotation_sim/gen.py --wiki` újraépíti ezeket a képeket és táblázatokat, a `python tools/rotation_sim/check_config.py` összeveti a szimulációt a configgal. Amíg a Szalók térkép nem frissül, a `check_config.py` 4 `N MISMATCH` sort ír (a repce, a napraforgó, a silókukorica és a kukorica nitrogéncélja).
+A szimulációt magad is lefuttathatod (kell hozzá a Python 3 és a tároló):
+
+- `python tools/rotation_sim/gen.py --wiki`: újraépíti a képeket és a táblázatokat.
+- `python tools/rotation_sim/check_config.py`: összeveti a szimulációt a configgal. Amíg a Szalók térkép nem frissül, 4 `N MISMATCH` sort ír (a repce, a napraforgó, a silókukorica és a kukorica nitrogéncélja).
 
 További részletek: [Technikai részletek](HU-08-Technikai-reszletek).
 

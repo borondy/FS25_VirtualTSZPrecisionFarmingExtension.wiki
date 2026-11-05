@@ -1,13 +1,15 @@
 🇬🇧 [English version](EN-11-Sources)
 
 > [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
+> **Fejlesztés alatt (v0.1, tesztelés).** A mod fejlesztés alatt áll, változások történhetnek, akár a tápanyagtérképek alaphelyzetbe állása is. Mindig legyen biztonsági másolatod a mentésedről.
 
 # Források
 
-Innen származnak a mod számai. A játékhoz egyszerűsítettünk, ezért az értékek **becslések (±20–30 %)**, ahol nincs másképp jelölve. Az **(E)** becslést jelent, forrás nélkül. A magyar trágya- és elvonási táblák (Nitrát kézikönyv, 59/2008 FVM, Műtrágyázási irányelvek) nem voltak elérhetők, ezért német értékeket használunk.
+**Ez az oldal azt mutatja meg, honnan származnak a mod számai.** Annak szól, aki ellenőrizni akarja őket.
 
-A források címei a mod forráselemzéséből származnak, linket csak ott adunk, ahol biztosan létező, stabil címünk van. Forrás-URL-eket még nem gyűjtöttünk, ezért az alábbi tételek egyelőre csak címek.
+A játékhoz egyszerűsítettünk, ezért az értékek **becslések (±20–30 %)**, ahol nincs másképp jelölve. Az **(E)** forrás nélküli becslést jelent. A magyar trágya- és elvonási táblák (Nitrát kézikönyv, 59/2008 FVM, Műtrágyázási irányelvek) nem voltak elérhetők, ezért német értékeket használunk.
+
+A források címei a mod forráselemzéséből származnak. Linket csak ott adunk, ahol biztos, stabil címünk van. URL-eket még nem gyűjtöttünk, ezért az alábbi tételek egyelőre csak címek.
 
 ## Humusz és szerves anyag
 

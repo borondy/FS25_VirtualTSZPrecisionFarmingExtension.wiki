@@ -5,7 +5,14 @@
 
 # For map makers
 
-This page is for anyone who wants to run the mod on another map, or change the Szalók settings. As a player you do not need it: [Getting started](EN-01-Getting-Started) is enough.
+**You can override the mod's settings from your map's `map.xml`, without editing the mod's own files.**
+
+- Write only what differs from the defaults; everything else comes from the mod.
+- You can change targets, starting values, crop removal and the nutrient content of products.
+- It has not been tried on other maps: Szalók is the only tested map.
+- Do not change the bit depth on a savegame that has already been played.
+
+As a player you do not need this page: [Getting started](EN-01-Getting-Started) is enough.
 
 ## Can I use it on my map?
 
@@ -24,11 +31,11 @@ What the mod **skips automatically** on other maps:
 - a crop (`fruitRequirement`) that the map does not know,
 - a catch crop in the `catchCrops` list that is not on the map.
 
-These cause no error, the mod just leaves them out. The log line only appears at the developer log level (the code uses `Logging.devInfo`), so you may not see it in a default `log.txt`: `[VTSZ-NUT] P: fill type 'CARBOLIME' does not exist on this map, ignored`, `[VTSZ-NUT] P: unknown fruit type '...' in fruitRequirements, ignored`, `[VTSZ-NUT] catch crop fruit type '...' does not exist on this map, ignored`.
+These cause no error, the mod skips them. The log line only appears at the developer log level (`Logging.devInfo`), so you may not see it in a default `log.txt`: `[VTSZ-NUT] P: fill type 'CARBOLIME' does not exist on this map, ignored`, `[VTSZ-NUT] P: unknown fruit type '...' in fruitRequirements, ignored`, `[VTSZ-NUT] catch crop fruit type '...' does not exist on this map, ignored`.
 
 **What it does not skip, but handles through the `DEFAULT` row:** if your map adds a crop that has no `fruitRequirement` row, the mod uses the default row. The default removal is 50 kg P₂O₅ for phosphorus (straw +12), 50 kg K₂O for potassium (straw +80), and 0 for organic matter. These are generic values, not measured for any particular crop: write rows for your map's own crops (see the recipes below).
 
-## How overrides work
+## How do you override the settings?
 
 The mod reads configuration twice, in this order:
 
@@ -54,7 +61,7 @@ The `id` is `P`, `K` or `OM`. The mod always reads its own config first, so you 
 > [!NOTE]
 > Do not edit the mod's `config/NutrientMaps.xml` for your map: a mod update overwrites it. Map settings belong in your `map.xml`.
 
-## Merge rules
+## What stays and what gets replaced (merge rules)
 
 Each rule was verified against the code.
 
@@ -95,7 +102,7 @@ These do not belong to one `nutrientMap`: `<balance>`, `<autoRate>`, `<baseFerti
 
 If the map's `map.xml` contains a Precision Farming `coverCropBonus` list (`<precisionFarming><subsidies><coverCropBonus><fruitType name="…"/>`), it **takes priority** over any `<catchCrops>` block, the mod's own and the one in your `vtszNutrients` block. The mod reads it when it loads the P map. If the list is empty or missing, the `catchCrops` list applies. The OM gain of a catch crop is the `destroyGain` of its `fruitRequirement`; without one, the OM map default `catchCropGain` applies (0.008 in the mod, a real-time value, multiplied by `timeScale` in game).
 
-## What you will most likely change
+## What you will most likely change (recipes)
 
 ### Targets and starting values for your soil types
 

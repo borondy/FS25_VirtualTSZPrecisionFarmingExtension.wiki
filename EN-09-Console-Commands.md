@@ -1,11 +1,13 @@
 🇭🇺 [Magyar változat](HU-09-Konzolparancsok)
 
 > [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
+> **In development (v0.1, testing).** The mod is still being built and may change, even reset the nutrient maps. Always keep a backup of your savegame.
 
 # Console commands
 
-The mod adds four console commands. They let you see what the mod calculates, set a field for testing, and check that the mod loaded correctly. Most results go to `log.txt`, and the mod's lines start with `[VTSZ-NUT]`.
+**This page lists the mod's four console commands.** It is for anyone who wants to test the mod or track down a problem. You do not need them to play.
+
+The commands let you see what the mod calculates, set a field for testing, and check that the mod loaded correctly. Most results go to `log.txt`, and the mod's lines start with `[VTSZ-NUT]`.
 
 Open the developer console and type the command. (Whether the console is available depends on your game setup; this page does not cover that.) **Use a decimal point**, not a comma: `-0.5`, not `-0,5`.
 

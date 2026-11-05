@@ -1,17 +1,24 @@
 🇬🇧 [English version](EN-04-Organic-Matter)
 
 > [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
+> **Fejlesztés alatt (v0.1, tesztelés).** A mod instabil, változások történhetnek. Mindig legyen biztonsági másolatod a mentésedről.
 
 # Szerves anyag (OM)
 
-## Egy bekezdésben
+## Dióhéjban
 
-A szerves anyag (OM, humusz) a talaj szerkezetét és vízraktározását adja, és lassan nitrogént szabadít fel a növényeknek. A Precision Farming nem követi, ez a mod harmadik rétege. Nem tápanyag, hanem **külön hozamszorzó**: ha a szerves anyag a talajtípus célértéke alatt van, a hozam csökken. Az OM minden hónapban lebomlik, a siló, a szecskázás és a gyökérnövények (burgonya, cukorrépa) tovább viszik, a trágya, az aprított szalma, a pillangósok, a lucerna és a takarónövények építik. Az OM értékei valós éves értékek; a játék minden változást megszoroz a 6-os `timeScale`-lel, így **játékévenként az OM a valós éves érték hatszorosával mozdul**. A VirtualTSZ szerver kb. 6 játékévet fut egy valós év alatt, ezért a hatását egy valós éven belül is látod.
+**A szerves anyag (humusz) lassan fogy a földedből, és ha a talajtípus célértéke alá esik, a hozam csökken.**
+
+- A talaj szerkezetét és vízraktározását adja, és lassan nitrogént szabadít fel.
+- A Precision Farming nem követi, ez a mod harmadik rétege.
+- Nem tápanyag, hanem **külön hozamszorzó**.
+- Fogyasztja: a havi lebomlás, a silókukorica, a szecskázás és a gyökérnövények (burgonya, cukorrépa).
+- Építi: a trágya, az aprított szalma, a pillangósok, a lucerna és a takarónövények.
+- A VirtualTSZ szerveren kb. 6 játékév telik egy valós év alatt, és a mod minden OM-változást megszoroz a 6-os `timeScale`-lel. Így a hatása egy valós éven belül látszik.
 
 ## Mit tesz a hozamoddal
 
-A célérték talajtípusonként más. A kezdőérték a céltól mért távolság (%-pont), mert az OM térkép relatív (lásd lejjebb).
+A célérték talajtípusonként más. A kezdőértéket a céltól mért távolságban adjuk meg (%-pont), mert az OM térkép relatív (lásd lejjebb).
 
 | Talajtípus | OM célérték | Kezdőérték a céltól (%-pont) |
 |---|--:|---|
@@ -20,7 +27,7 @@ A célérték talajtípusonként más. A kezdőérték a céltól mért távols�
 | Vályog (Loam) | 3,2 % | −0,8 … +0,8 |
 | Iszapos agyag (Silty Clay) | 4,0 % | −0,8 … +0,8 |
 
-A célértékek szakirodalmi tartományokból becsült értékek (becslés, ±20–30 %). Új mentésnél a legrosszabb kezdőszint is csak 0,92-es hozamtényezőt ad, egyik talajtípuson sem megy 0,90 alá.
+A célértékek szakirodalmi tartományokból becsült értékek (±20–30 %). Új mentésnél a legrosszabb kezdőszint is csak 0,92-es hozamtényezőt ad, egyik talajtípuson sem megy 0,90 alá.
 
 **Hozamtényező az OM-hez** (két érték között a mod lineárisan számol):
 
@@ -37,12 +44,12 @@ A célértékek szakirodalmi tartományokból becsült értékek (becslés, ±20
 | −2,0 | 0,75 |
 | −2,5 | 0,68 |
 
-A görbe a célnál lapos, lejjebb meredekebb: kis hiány alig fáj, nagy hiány sokba kerül. Hogy a tényező hogyan kerül az aratás hozamába, azt a [Technikai részletek](HU-08-Technikai-reszletek) oldal írja le.
+A görbe a célnál lapos, lejjebb meredekebb: kis hiány alig fáj, nagy hiány sokba kerül. Hogy a tényező hogyan kerül az aratás hozamába, a [Technikai részletek](HU-08-Technikai-reszletek) oldalon olvashatod.
 
-Az alapszabály:
+Két alapszabály:
 
-- **Az OM szorzó, nem a foszfor és kálium „szűk keresztmetszete".** A hozam: PF szorzó × min(P-tényező, K-tényező) × OM-tényező. A P és K közül a szűkebb számít (Liebig minimumtörvénye, 0,95 és 0,95 együtt 0,95, nem 0,90), az OM ezen felül külön szorzódik. Lásd [Foszfor](HU-02-Foszfor) és [Kálium](HU-03-Kalium).
-- **A mod csak levon, soha nem ad hozzá.** A célérték fölött az OM-tényező 1,00, a hozam nem lesz nagyobb annál, amit a Precision Farming egyébként adna.
+- **Az OM külön szorzó, nem része a foszfor és kálium „szűk keresztmetszetének".** A hozam: PF szorzó × min(P-tényező, K-tényező) × OM-tényező. A P és K közül a szűkebb számít (Liebig minimumtörvénye: 0,95 és 0,95 együtt 0,95, nem 0,90), az OM ezen felül külön szorzódik. Lásd [Foszfor](HU-02-Foszfor) és [Kálium](HU-03-Kalium).
+- **A mod csak levon, soha nem ad hozzá.** A célérték fölött az OM-tényező 1,00, így a hozam nem lesz nagyobb annál, amit a Precision Farming egyébként adna.
 
 ## Mitől csökken
 
@@ -58,7 +65,7 @@ Az alapszabály:
 <details>
 <summary>Az összes növény OM-változása aratásonként (játékbeli érték, tipikus hozamnál)</summary>
 
-Az értékek a config-értékek (valós éves alap) hatszorosai (`timeScale`). A havi lebomlás ezeken felül, külön fut.
+Az értékek a config-értékek (valós éves alap) hatszorosai (`timeScale`). A havi lebomlás ezeken felül, külön megy.
 
 | Növény | Szalma lehordva | Szalma aprítva | Szecskázás / kasza |
 |---|--:|--:|--:|
@@ -83,7 +90,7 @@ További: sárgarépa és paszternák −0,070, zöldbab és cékla 0 (gabonaszi
 
 ## Hogyan javíthatom
 
-Az alábbi értékek **%-pont / ha, játékbeli értékek** (játékévenként a valós éves érték hatszorosa, `timeScale` 6). Az alapjuk a német VDLUFA humuszmérleg (becslés, ±20–30 %), a részleteket a lap végén találod.
+Az alábbi értékek **%-pont / ha, játékbeli értékek** (játékévenként a valós éves érték hatszorosa, `timeScale` 6). Alapjuk a német VDLUFA humuszmérleg (becslés, ±20–30 %), a részleteket a lap végén találod.
 
 **Szerves trágyák és termékek** (1000 literenként, az N-tartalomtól függetlenül):
 
@@ -95,7 +102,7 @@ Az alábbi értékek **%-pont / ha, játékbeli értékek** (játékévenként a
 | Élesztővinasz | +0,0168 | 0,0028 | becslés |
 | Carbolime (cukorgyári mésziszap, a Szalók térkép saját terméke) | +0,00216 | 0,00036 | becslés |
 
-A hígtrágya OM-ben szegényebb a trágyánál. A műtrágyák (Pétisó, NPK, Kálisó stb.) **nem emelik** az OM-et. A „config-érték" oszlop a configfájl valós éves alapja; a játék ezt szorozza 6-tal (ugyanezek a termékek: [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas)).
+A hígtrágya kevesebb OM-et ad a trágyánál. A műtrágyák (Pétisó, NPK, Kálisó stb.) **nem emelik** az OM-et. A „config-érték" oszlop a configfájl valós éves alapja, a játék ezt szorozza 6-tal. Ugyanezek a termékek a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon is szerepelnek.
 
 **Betakarítás és növények:**
 
@@ -109,25 +116,26 @@ A hígtrágya OM-ben szegényebb a trágyánál. A műtrágyák (Pétisó, NPK, 
 | Aprított szalma: őszi búza | +0,088 |
 | Aprított szalma: őszi árpa | +0,067 |
 
-**Takarónövények bedolgozása vagy mulcsozása** (olajretek és mustár +0,048, virágos keverék +0,042, humuszaktív keverék +0,072 mezőnként, egyszer). A takarónövény akkor számít, ha megsemmisíted:
+**Takarónövények bedolgozása vagy mulcsozása** (olajretek és mustár +0,048, virágos keverék +0,042, humuszaktív keverék +0,072 mezőnként, egyszer). A takarónövény akkor számít, ha megsemmisíted. Ezekkel megy:
 - *játékban kipróbálva:* a mulcsozó (a mulcsozás ugyanannyit ad, mint a bedolgozás),
 - *kódból olvasva, játékban még nem tesztelve:* eke, ekeszár (subsoiler), tárcsa, kultivátor és direktvetés.
-- Egy pixel csak egyszer számít: a már mulcsozott maradvány a második mulcsozó menetnél és egy későbbi szántásnál sem ad újra. Henger, gyomirtó borona, kőszedő és a betakarítás nem ad OM-et (kódból olvasva).
+- Egy pixel csak egyszer számít: a már mulcsozott maradvány a második mulcsozó menetnél és egy későbbi szántásnál sem ad újra.
+- Henger, gyomirtó borona, kőszedő és a betakarítás nem ad OM-et (kódból olvasva).
 
-Az aratási értékek a hozamot csak félig követik: gyenge terméssel kevesebbet ad vagy vesz el, de nem arányosan.
+Az aratási értékek a hozamot csak félig követik: gyenge terméssel kevesebbet adnak vagy vesznek el, de nem arányosan.
 
 ## Hogyan látod
 
-1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, az OM sem látszik, amíg a mezőt nem mintavételezted. Lásd [Első lépések](HU-01-Elso-lepesek).
+1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, az OM sem látszik, amíg nem mintáztad le a mezőt. Lásd [Első lépések](HU-01-Elso-lepesek).
 2. **Térképréteg.** ESC > Térkép > a PF rétegválasztóban: *Szerves anyag*.
-3. **Jelmagyarázat.** A térkép **relatív**: nem a százalékot mutatja, hanem azt, hogy a talajtípus céljához képest mennyi hiányzik vagy van többlet. Ezért minden talajtípuson ugyanaz a jelentése a színeknek:
+3. **Jelmagyarázat.** A térkép **relatív**: nem a százalékot mutatja, hanem azt, mennyi hiányzik a talajtípus céljához képest, vagy mennyi a többlet. Ezért a színek minden talajtípuson ugyanazt jelentik:
    - **zöld** = a célon vagy fölötte,
    - **sárga** ≈ −0,6 %-pont,
    - **piros** ≈ −1,2 %-pont és alatta.
 
-   (A sárga és piros jelölés játékban még nincs ellenőrizve, lásd a lap végi megjegyzést.)
+   (A sárga és a piros jelölést játékban még nem ellenőriztük, lásd a lap végi megjegyzést.)
 
-   A jelmagyarázat −1,4 és +0,2 között fut. Egy agyagos homok 1,8 %-a és egy iszapos agyag 4,0 %-a is zöld, ha a célon van. A tényleges százalékot a célértékből és a távolságból számolhatod ki (vályogon −0,5 = 2,7 %).
+   A jelmagyarázat −1,4 és +0,2 között fut. Az agyagos homok 1,8 %-a és az iszapos agyag 4,0 %-a is zöld, ha a célon van. A tényleges százalékot a célértékből és a távolságból számolhatod ki (vályogon −0,5 = 2,7 %).
 4. **Mezőinfó.** A „Szerves anyag (a céltól)" sor csak a távolságot mutatja, például `−0,32 %`. A szín a hozamtényezőtől függ: zöld 0,99 vagy több (kb. −0,2-ig), sárga „alacsony" 0,90 és 0,99 között, piros „nagyon alacsony" 0,90 alatt (színtévesztő módban saját színekkel).
 
 ![Képernyőkép hamarosan: PF térképmenü, szerves anyag réteg egy mintavételezett mezőn, a relatív jelmagyarázattal](images/placeholder-organic-matter-map-layer.svg)
@@ -138,7 +146,7 @@ Az aratási értékek a hozamot csak félig követik: gyenge terméssel kevesebb
 
 ### Havi lebomlás
 
-A talaj szerves anyaga folyamatosan fogy: a mod minden játékhónap váltásakor levon az OM térképből. Az éves veszteség a talajtípus célértékének 0,365 %-a (a VDLUFA gabonára számolt humuszigénye), a játékban játékévenként ennek hatszorosa (`timeScale` 6):
+A talaj szerves anyaga folyamatosan fogy: a mod minden játékhónap váltásakor levon az OM térképből. Az éves veszteség a talajtípus célértékének 0,365 %-a (a VDLUFA gabonára számolt humuszigénye). A játékban játékévenként ennek hatszorosa jön le (`timeScale` 6):
 
 | Talajtípus | Lebomlás / játékév |
 |---|--:|
@@ -147,11 +155,11 @@ A talaj szerves anyaga folyamatosan fogy: a mod minden játékhónap váltásako
 | Vályog | −0,070 %-pont |
 | Iszapos agyag | −0,088 %-pont |
 
-A veszteség az évszakot követi: hűvös hónapokban alig, nyáron a legtöbb (június–augusztus az éves veszteség 43 %-a, december–február 6 %-a). Talajművelés nem gyorsítja (nincs benne a modban).
+A veszteség követi az évszakot: hűvös hónapokban alig, nyáron a legtöbb (június–augusztus az éves veszteség 43 %-a, december–február 6 %-a). A talajművelés nem gyorsítja, a mod ezt nem modellezi.
 
 ### A lebomlás nitrogént ad
 
-A lebomló szerves anyag nitrogént szabadít fel, amit a mod hozzáad a Precision Farming nitrogéntérképéhez. Az érték évente 8 kg N/ha az OM-készlet (a talajtípus célja) minden %-ára:
+A lebomló szerves anyag nitrogént szabadít fel, és a mod ezt hozzáadja a Precision Farming nitrogéntérképéhez. Évente 8 kg N/ha jut az OM-készlet (a talajtípus célja) minden %-ára:
 
 | Talajtípus | N-felszabadulás évente |
 |---|--:|
@@ -160,18 +168,20 @@ A lebomló szerves anyag nitrogént szabadít fel, amit a mod hozzáad a Precisi
 | Vályog | kb. 26 kg N/ha |
 | Iszapos agyag | kb. 32 kg N/ha |
 
-Ugyanazzal az évszakos eloszlással jön, nyáron a legtöbb. A PF automatikus adagolója a megnövekedett nitrogénszintet látja, ezért **kevesebb nitrogént ad ki**. Ez egy nettó becslés (a bruttó mineralizáció nagyobb, de nagy részét a maradványok újra megkötik), ezért ne várj tőle nagy nitrogénforrást.
+Ugyanúgy az évszak szerint oszlik el, nyáron a legtöbb. A PF automatikus adagolója a megnövekedett nitrogénszintet látja, ezért **kevesebb nitrogént ad ki**. Ez nettó becslés (a bruttó mineralizáció nagyobb, de nagy részét a maradványok újra megkötik), ezért ne várj tőle nagy nitrogénforrást.
 
 ### Időskála a szerveren
 
 > [!NOTE]
-> A configban az OM értékei valós éves értékek (VDLUFA). A 6-os `timeScale` minden változást megszoroz, így **játékévenként az OM a valós éves érték hatszorosával mozdul**. A VirtualTSZ szerver kb. 6 játékévet fut egy valós év alatt, ezért a hatás egy valós éven belül látszik. Ez VirtualTSZ-specifikus: a `timeScale` a térkép beállítása, a térképkészítők megváltoztathatják (lásd [Térképkészítőknek](HU-07-Terkepkeszitoknek)), más szerveren lehet más. Ez játékszabály, nem valóság.
+> A configban az OM értékei valós éves értékek (VDLUFA). A szerver gyorsan pörgeti az időt: kb. 6 játékév telik egy valós év alatt. Hogy a talaj ehhez igazodjon, a 6-os `timeScale` minden OM-változást megszoroz, így **játékévenként az OM a valós éves érték hatszorosával mozdul**. A hatás egy valós éven belül látszik.
+>
+> Ez a VirtualTSZ szerverre jellemző: a `timeScale` a térkép beállítása, a térképkészítők megváltoztathatják (lásd [Térképkészítőknek](HU-07-Terkepkeszitoknek)), más szerveren lehet más. Ez játékszabály, nem a valóság.
 
-A hatszoros időskálán is ugyanaz a mérleg: egy kiegyensúlyozott forgó kiegyensúlyozott marad, csak gyorsabban látszik.
+A hatszoros időskálán is ugyanaz a mérleg: a kiegyensúlyozott forgó kiegyensúlyozott marad, csak hamarabb látod.
 
 ### Humuszmérleg (VDLUFA) két mondatban
 
-A mod a német VDLUFA „Humusbilanzierung" (2014) módszerét használja: minden növény és minden szerves anyag humuszegyenértéket (Häq, 1 Häq = 1 kg humusz-C/ha) visz vagy hoz, a mod ezt %-pontra váltja át. A mérleg a gabona alapigényénél indul (ez a havi lebomlás), a többi növény a különbséget aratáskor viszi el vagy adja vissza.
+A mod a német VDLUFA „Humusbilanzierung" (2014) módszerét használja: minden növény és minden szerves anyag humuszegyenértéket (Häq, 1 Häq = 1 kg humusz-C/ha) visz el vagy hoz, és a mod ezt %-pontra váltja át. A mérleg a gabona alapigényénél indul (ez a havi lebomlás), a többi növény a különbséget aratáskor viszi el vagy adja vissza.
 
 <details>
 <summary>A humuszegyenértékek táblázata (valós éves értékek)</summary>
@@ -194,19 +204,23 @@ A mod a német VDLUFA „Humusbilanzierung" (2014) módszerét használja: minde
 
 ## A térkép határai
 
-Az OM térkép a célérték fölött legfeljebb **+2,19 %-pontot** tárol (vályogon kb. 5,4 %-ig), a cél alatt −4,01-ig. Ami ennél több lenne, az **elvész**: a határ fölé szórt trágya pazarlás. Ez játékszabály, a valóságban a talaj humuszkészlete tovább is építhető, csak lassan. Tehát nem érdemes a célérték fölé messze felépíteni, a kis többlet viszont belefér, és védelmet ad a következő silóéveknek.
+Az OM térkép a célérték fölött legfeljebb **+2,19 %-pontot** tárol (vályogon kb. 5,4 %-ig), a cél alatt −4,01-ig. Ami ennél több lenne, az **elvész**, vagyis a határ fölé szórt trágya pazarlás.
+
+Ez játékszabály: a valóságban a talaj humuszkészlete tovább is építhető, csak lassan. Nem érdemes tehát messze a célérték fölé építeni. A kis többlet viszont belefér, és védelmet ad a következő silóéveknek.
 
 ## Tippek
 
-- **A trágya egyedül nem elég a silóforgóban.** A tehenészeti példa (D forgó, vályog) 6 játékév alatt 3,25 %-ról 2,84 %-ra csökken, pedig minden silókukorica után trágya megy ki: a nitrogén korlátozza, mennyi trágyát lehet kiszórni, mielőtt a túltrágyázás büntetni kezd. Ez szimuláció tipikus hozamokkal, nem játékbeli mérés.
-- **A lucerna-szünet megfordítja.** Az E forgóban a lucernás év három kaszálással nettó kb. +0,17 %-pontot ad, és a 8 év alatt az OM nagyjából szinten marad, 3,25 % → 3,24 %. Lásd [Vetésforgók](HU-06-Vetesforgok).
-- **Aprítsd a szalmát, ha tudod.** Lehordott szalmánál a gabona OM-je 0, aprítva +0,067 … +0,088. Ne várj tőle csodát: nagyjából csak a gabona saját humuszigényét fedezi.
+- **A trágya egyedül nem elég a silóforgóban.** A tehenészeti példa (D forgó, vályog) 6 játékév alatt 3,25 %-ról 2,84 %-ra csökken, pedig minden silókukorica után trágya megy ki. A nitrogén korlátozza, mennyi trágyát szórhatsz ki, mielőtt a túltrágyázás büntetni kezd. Ez szimuláció tipikus hozamokkal, nem játékbeli mérés.
+- **A lucerna-szünet megfordítja.** Az E forgóban a lucernás év három kaszálással nettó kb. +0,17 %-pontot ad, és 8 év alatt az OM nagyjából szinten marad (3,25 % → 3,24 %). Lásd [Vetésforgók](HU-06-Vetesforgok).
+- **Aprítsd a szalmát, ha tudod.** Lehordott szalmánál a gabona OM-je 0, aprítva +0,067 … +0,088. Csodát ne várj tőle: nagyjából csak a gabona saját humuszigényét fedezi.
 - **A gabonát ne szecskázd ok nélkül.** Szecskázva vagy kaszával −0,035, lehordott szalmával 0, aprítva pozitív.
 - **A pillangósok és takarónövények olcsó építők.** Lóbab +0,110, olajretek vagy mustár bedolgozva +0,048, humuszaktív keverék +0,072.
 - **Nézd meg a mezőinfót aratás előtt.** Sárga „alacsony" jelzésnél már veszítesz a hozamból, de a szintet a következő forgóban visszaépítheted.
 
 > [!NOTE]
-> **Mi van tesztelve?** A réteg, a jelmagyarázat és a mezőinfó játékban működik egyjátékos módban, a takarónövények mulcsozása is (az eke, ekeszár, tárcsa, kultivátor és direktvetés általi bedolgozás kódból olvasott, játékban nem tesztelt). A jelmagyarázat sárga (kb. −0,6) és piros (kb. −1,2) jelölése játékban még nincs ellenőrizve. A termékek, a hozamtényezők, az aratási értékek, a lebomlás és a nitrogén-felszabadulás számítási szinten ellenőrzöttek (önteszt), de **játékban még nem**. Multiplayerben és dedikált szerveren még nem teszteltük. A számok becslések, lásd [Ismert korlátok](HU-10-Ismert-korlatok).
+> **Mi van tesztelve?** Egyjátékos módban a réteg, a jelmagyarázat és a mezőinfó játékban működik, a takarónövények mulcsozása is. Az eke, ekeszár, tárcsa, kultivátor és direktvetés általi bedolgozást kódból olvastuk, játékban nem teszteltük. A jelmagyarázat sárga (kb. −0,6) és piros (kb. −1,2) jelölését játékban még nem ellenőriztük.
+>
+> A termékeket, a hozamtényezőket, az aratási értékeket, a lebomlást és a nitrogén-felszabadulást számítási szinten ellenőrizte az önteszt, de **játékban még nem**. Multiplayerben és dedikált szerveren még nem teszteltük. A számok becslések, lásd [Ismert korlátok](HU-10-Ismert-korlatok).
 
 ## Lásd még
 

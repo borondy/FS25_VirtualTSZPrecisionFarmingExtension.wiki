@@ -1,13 +1,15 @@
 🇬🇧 [English version](EN-09-Console-Commands)
 
 > [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
+> **Fejlesztés alatt (v0.1, tesztelés).** A mod fejlesztés alatt áll, változások történhetnek, akár a tápanyagtérképek alaphelyzetbe állása is. Mindig legyen biztonsági másolatod a mentésedről.
 
 # Konzolparancsok
 
-A mod négy konzolparancsot ad. Ezekkel megnézheted, mit számol a mod, beállíthatsz egy mezőt tesztelés céljára, és ellenőrizheted, hogy a mod rendben betöltött. Az eredmény többnyire a `log.txt`-be kerül, a mod sorainak előtagja `[VTSZ-NUT]`.
+**Ez az oldal a mod négy konzolparancsát sorolja fel.** Annak szól, aki tesztelni vagy hibát keresni akar. Játszani nem kell hozzájuk.
 
-Nyisd meg a fejlesztői konzolt, és írd be a parancsot. (A konzol engedélyezése a játék beállításától függ, ezt itt nem tárgyaljuk.) **Tizedespontot használj**, tizedesvesszőt ne, a magyar játékban is: `-0.5`, nem `-0,5`.
+A parancsokkal megnézheted, mit számol a mod, beállíthatsz egy mezőt tesztelésre, és ellenőrizheted, hogy a mod rendben betöltött. Az eredmény többnyire a `log.txt`-be kerül, a mod sorai `[VTSZ-NUT]` előtaggal kezdődnek.
+
+Nyisd meg a fejlesztői konzolt, és írd be a parancsot. (Hogy a konzol elérhető-e, a játék beállításától függ. Ezt itt nem tárgyaljuk.) **Tizedespontot használj**, tizedesvesszőt ne, a magyar játékban is: `-0.5`, nem `-0,5`.
 
 > [!WARNING]
 > A `vtszNutrientSet` és a `vtszSelfTest world … confirm` **térképadatot ír**, és ezzel a hozamot is megváltoztatja. Éles mentésen csak akkor használd, ha tudod, mit csinálsz. A `vtszSelfTest world … confirm` kifejezetten **tesztmentésre való**.

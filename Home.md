@@ -1,32 +1,45 @@
 🇭🇺 [Magyar változat](HU-00-Kezdolap)
 
 > [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
+> **In development (v0.1, testing).** The mod is in development and things may change. Always keep a backup of your savegame.
 
 > [!NOTE]
-> **AI disclaimer.** Both the mod and this documentation were made with heavy involvement of AI (Claude). The numbers are agronomic estimates; mistakes are possible, so double-check them and report any discrepancy.
+> **AI disclaimer.** The mod and this documentation were made largely with Claude. The numbers are agronomic estimates, so double-check them and report any mistake you find.
 
 # VirtualTSZ Precision Farming Extension
 
-Precision Farming tracks nitrogen and pH. This mod adds the rest of the soil: phosphorus, potassium and organic matter.
+**Your soil no longer lasts forever.** Precision Farming tracks nitrogen and pH, but not the phosphorus, potassium and humus that leave the field with every harvest. This mod adds that missing part.
 
-## Why this mod?
+## What you get: the short version
 
-We play fairly realistically on the VirtualTSZ server (Szalók map). Our dairy farm harvests organic-rich material, silage, from the same fields twice a year, every year. With Precision Farming alone, nothing punished that: the soil never got poorer, however much biomass left the field. Real fields do not work that way. Silage takes most of the plant, and phosphorus, potassium and humus leave with it. So we built the part that was missing, using real agronomy data (German VDLUFA humus balance, LfL Bavaria tables, Hungarian soil data), simplified for the game.
+- **Three new soil maps:** phosphorus (P₂O₅), potassium (K₂O) and organic matter (OM). You reveal them by soil sampling, and they show in the Precision Farming map menu and the field info box.
+- **The soil runs down if you do not replace what you take.** Silage, potatoes and sugar beet remove a lot of nutrients, and the yield drops with them.
+- **Many ways to put it back:** fertiliser, manure, chopped straw, legumes, alfalfa and catch crops.
+- **Never extra yield:** the mod only takes yield away from what Precision Farming gives when the soil is short of something.
+- **11 shop products** with realistic NPK contents, **automatic application rate** for phosphorus and potassium, an application HUD and a minimap layer.
+- **In-game help page** with the nutrient needs of every crop, and **five worked example crop rotations**.
 
-## Organic matter on a dairy rotation
+## Why was it made?
+
+We play fairly realistically on the VirtualTSZ server (Szalók map). Our dairy farm takes silage from the same fields twice a year. With Precision Farming alone, nothing punished that: the soil never got poorer, however many tonnes of biomass left the field.
+
+In real life silage takes most of the plant, and phosphorus, potassium and humus leave with it. We built that. We used real agronomy data (German VDLUFA humus balance, LfL Bavaria tables, Hungarian soil data), simplified for the game.
+
+## How humus runs down on a dairy rotation
 
 <img src="images/om-rotation-d-en.svg" width="800" alt="Organic matter (%) over 6 game years on a dairy silage rotation on loam: it falls from 3.25 % to 2.84 %.">
 
-This is rotation D from the [Crop rotations](EN-06-Crop-Rotations) page (dairy farm, silage maize twice, manure after every silage harvest), simulated with the mod's own config. Organic matter falls even with manure, because nitrogen limits how much manure you can spread. To see how to turn it around, read the [Organic matter](EN-04-Organic-Matter) page and the alfalfa break in rotation E. This is a simulation with typical yields, not an in-game measurement.
+This is rotation D from the [Crop rotations](EN-06-Crop-Rotations) page: dairy farm, silage maize twice, manure after every silage maize. Over six game years organic matter falls from 3.25 % to 2.84 %, **even though we spread manure**. The reason is that nitrogen limits how much manure you may spread.
 
-## Three things the mod adds
+How do you turn it around? See the [Organic matter](EN-04-Organic-Matter) page and the alfalfa break in rotation E. The chart is a simulation with typical yields, not an in-game measurement.
 
-You reveal all three layers by soil sampling. They show up in the Precision Farming map menu and the field info box, and they are part of the yield. The mod never raises yield above what Precision Farming would give: it only takes yield away when the soil is short of something.
+## The three maps
+
+All three count towards the yield, and you reveal all three by soil sampling.
 
 ### Phosphorus (P₂O₅)
 
-Every harvest removes it, and only fertiliser and manure bring it back. Soil pH decides how much of it the crop can use. Below the target value, the yield drops.
+Every harvest removes it, and it only comes back with fertiliser and manure. Soil pH decides how much of it the crop can take up. Below the target value, the yield drops.
 
 ![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field (legend visible)](images/placeholder-home-phosphorus.svg)
 
@@ -34,7 +47,7 @@ Details: [Phosphorus](EN-02-Phosphorus)
 
 ### Potassium (K₂O)
 
-Removal follows the crop: silage, potatoes and sugar beet take a lot, grain takes little. Each crop has its own target. Above the soil type's target, potassium slowly leaches out, especially on light soils.
+Removal depends on the crop: silage, potatoes and sugar beet take a lot, grain takes little. Each crop has its own target. Above the soil type's target, potassium slowly leaches out, especially on light soils.
 
 ![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend visible)](images/placeholder-home-potassium.svg)
 
@@ -42,7 +55,11 @@ Details: [Potassium](EN-03-Potassium)
 
 ### Organic matter (OM)
 
-It decomposes every month, fastest in summer, and releases nitrogen into the Precision Farming nitrogen map. Whole-crop harvesting and baling straw lower it. Chopped straw, manure, legumes, alfalfa and catch crops raise it. Low organic matter lowers the yield.
+It decomposes every month, fastest in summer, and releases nitrogen into the Precision Farming nitrogen map.
+
+- **Lowers it:** whole-crop harvesting and baled (removed) straw.
+- **Raises it:** chopped straw, manure, legumes, alfalfa and catch crops.
+- If it gets too low, the yield drops.
 
 ![Screenshot coming soon: Field info box with the organic matter line, next to the OM layer](images/placeholder-home-om.svg)
 
@@ -57,17 +74,7 @@ Details: [Organic matter](EN-04-Organic-Matter)
 - An in-game help page with the nutrient needs of every crop.
 - Five worked example crop rotations: [Crop rotations](EN-06-Crop-Rotations)
 
-## Built for VirtualTSZ
-
-The mod is made for the gameplay of the VirtualTSZ community on the Szalók map, and that is where it is tested and balanced. Rules that are specific to the VirtualTSZ server are labelled as such on the pages.
-
-[![YouTube](https://img.shields.io/badge/YouTube-VirtualTSZ-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTSZ-f3g)
-
-## Other maps
-
-In principle the mod works on any map that meets the requirements. Map makers can override targets, starting values, crop removal and products in their `map.xml`, and products that only exist on Szalók are skipped on other maps. Other maps are **not tested**. See [For map makers](EN-07-For-Map-Makers).
-
-## Requirements
+## What do you need?
 
 | What you need | Note |
 |---|---|
@@ -76,16 +83,23 @@ In principle the mod works on any map that meets the requirements. Map makers ca
 
 On a dedicated server the mod must be installed on the server and on every client.
 
-## Download and status
+**Download (GitHub releases):** {{RELEASES_URL}}
 
-Download (GitHub releases): {{RELEASES_URL}}
+## Where does it stand? (honest status)
 
-What works and what does not:
-- **Tried in game, in single player:** the mod loads, the three layers appear in the PF map selector, soil sampling and the legends, the field info lines, the console commands, the spreading rules (once per product and pass), mulching catch crops, and, with slurry, the minimap layer following the product and the auto N line of the HUD. Incorporating catch crops with plough, subsoiler, disc harrow, cultivator or direct seeding is read from code, not tested in game.
-- **Checked at calculation level (self-test), not yet in game:** the nutrient content of the products, the yield factors, decomposition, nitrogen release.
-- **Not tested yet:** multiplayer and dedicated server, saving and loading, the shop products, the application rate keys, and the rest of the HUD and the minimap (only the minimap layer following the product and the auto N line were tried, with slurry).
+- **Tried in game, in single player:** the mod loads, the three layers appear in the PF map selector, soil sampling and the legends, the field info lines, the console commands, the spreading rules (once per product and pass), mulching catch crops, and, with slurry, the minimap layer following the product and the auto N line of the HUD.
+- **Checked at calculation level (self-test), not yet in game:** the nutrient content of the products, the yield factors, decomposition, nitrogen release. Incorporating catch crops with plough, subsoiler, disc harrow, cultivator or direct seeding is read from code, not tested in game.
+- **Not tested yet:** multiplayer and dedicated server, saving and loading, the shop products, the application rate keys, and the rest of the HUD and the minimap.
 
 The full list and the limits are on [Known limitations](EN-10-Known-Limitations). Report bugs here: {{REPO_URL}}/issues
+
+## Built for the VirtualTSZ community
+
+The mod is made for the gameplay of the VirtualTSZ community on the Szalók map, and that is where it is tested and balanced. Rules that are specific to the VirtualTSZ server are labelled as such on the pages.
+
+[![YouTube](https://img.shields.io/badge/YouTube-VirtualTSZ-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@VirtualTSZ-f3g)
+
+**Other maps?** In principle the mod works on any map that meets the requirements, but other maps are **not tested**. Map makers can override targets, starting values, crop removal and products in their `map.xml`. See [For map makers](EN-07-For-Map-Makers).
 
 ## Start here
 

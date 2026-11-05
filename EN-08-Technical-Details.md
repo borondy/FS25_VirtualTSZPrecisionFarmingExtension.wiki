@@ -1,17 +1,19 @@
 🇭🇺 [Magyar változat](HU-08-Technikai-reszletek)
 
 > [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
+> **In development (v0.1, testing).** The mod is still being built and may change, even reset the nutrient maps. Always keep a backup of your savegame.
 
 # Technical details
 
-This page explains **why the mod behaves the way you see it**: why neighbouring pixels differ, why a spread sometimes seems to do nothing, when a harvest factor counts, when organic matter disappears. You do not need it to play. It helps map makers and anyone reading the log.
+**This page explains why the mod behaves the way you see it.** It is for map makers and anyone reading the log. You do not need it to play.
+
+Why do neighbouring pixels differ? Why does a spread sometimes do nothing? When does a harvest factor count? When does organic matter drop? This page answers that.
 
 Developer internals (hooks, function names) appear only where a player or map maker can act on them.
 
 ## Map size, bit depth, value range
 
-The size of the three nutrient maps **always follows the size of the Precision Farming soil map**; it is not hard-coded. On Szalók (with `FS25_0_TRPFConfigurator`) that is 2048 × 2048 pixels. If the soil map has a different size, the mod writes a warning to the log and follows it.
+The size of the three nutrient maps **always follows the size of the Precision Farming soil map**; it is not hard-coded. On Szalók (with `FS25_0_TRPFConfigurator`) that is 2048 × 2048 pixels. If the soil map has a different size, the mod writes a warning to the log and adapts.
 
 | | Phosphorus (P₂O₅) | Potassium (K₂O) | Organic matter (OM) |
 |---|---|---|---|
@@ -21,7 +23,7 @@ The size of the three nutrient maps **always follows the size of the Precision F
 | Legend window | 300 – 700 | 400 – 1000 | −1.4 … +0.2 |
 | Save file | `vtsz_pMap.grle` | `vtsz_kMap.grle` | `vtsz_omMap8.grle` |
 
-- The range is a **hard cap**. Anything above it is lost: nutrient spread above the cap is wasted. This is a game rule, not reality (in reality phosphorus stays in the soil).
+- The range is a **hard cap**. Anything above it is lost, so nutrient spread above the cap is wasted. This is a game rule, not reality (in reality phosphorus stays in the soil).
 - A pixel always holds a multiple of the step. That is why a soil sample can be off by 25 kg (P) or 40 kg (K) from the "true" value.
 - The legend window only affects display. Inside the window the map colour is a smooth gradient (red, yellow, green). The 8 legend bands exist for the filter and the colour swatches. A value outside the window gets the end colour. In colour-blind mode the gradient runs orange, white, blue.
 - The OM map is relative so that the same colour means the same thing on all four soil types (green = at or above the target). Details on the [Organic matter](EN-04-Organic-Matter) page.

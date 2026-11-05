@@ -1,11 +1,19 @@
 🇬🇧 [English version](EN-05-Products-and-Application)
 
 > [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
+> **Fejlesztés alatt (v0.1).** Változások történhetnek, és a tápanyagtérképek alaphelyzetbe állhatnak. Mindig legyen biztonsági másolatod a mentésedről.
 
 # Termékek és kijuttatás
 
-Ez az oldal arról szól, mit vehetsz a boltban, mennyi tápanyagot tesz a talajba 1000 liter, hogyan állítod be a szórt mennyiséget, és mit mutat a HUD meg a minitérkép. A kézi és az automatikus mennyiségbeállítás még nincs végig tesztelve játékban: ahol ez számít, jelezzük.
+**A boltban 11 új műtrágyát találsz, és te döntöd el, mennyit szórjon a gép: kézzel, vagy a térkép alapján automatikusan.**
+
+- 9 szilárd és 2 folyékony termék, nitrogénnel, foszforral és káliummal.
+- A nitrogén nélküli termékeknél a mennyiséget te állítod be (`Bal Ctrl + .` és `Bal Ctrl + ,`).
+- A foszfor és a kálium automatikus mennyiségét a mod számolja a felfedett térképből.
+- Ugyanaz a termék ugyanarra a pixelre egy menetben számít, ezért egyben szórd ki a teljes mennyiséget.
+- A HUD, a minitérkép és a súgó megmutatja, mi kerül a talajba.
+- A kézi és az automatikus mennyiség még nincs végig tesztelve játékban: ahol ez számít, jelezzük.
+- Ha még nem vettél talajmintát: [Első lépések](HU-01-Elso-lepesek)
 
 ## Mit vehetsz
 
@@ -125,7 +133,7 @@ A P vagy K alapú mennyiség sosem juttat ki több nitrogént, mint amennyit a P
 
 ## Termékzár
 
-Egy pixel termékenként csak egyszer változik, amíg talajművelés, vetés vagy betakarítás nem oldja a zárat (ezt játékban teszteltük). Ugyanaz a termék ugyanarra a pixelre ezért második menetben nem számít: ha többet akarsz kijuttatni, egy menetben állítsd be a teljes mennyiséget.
+Egy pixel termékenként csak egyszer változik, amíg talajművelés, vetés vagy betakarítás nem oldja a zárat (ezt játékban teszteltük). Ugyanaz a termék ugyanarra a pixelre tehát második menetben nem számít. Ha többet akarsz kijuttatni, egy menetben állítsd be a teljes mennyiséget.
 
 Két *különböző* termék egymás után a mod saját térképein (P, K, OM) mindkettő számít. A Precision Farming nitrogéntérképe viszont a talaj permetezési típusa szerint zár, és a mod termékei mind ugyanazt a típust használják. Egy második termék nitrogénje ezért ugyanarra a pixelre művelés nélkül várhatóan nem kerül a PF nitrogéntérképére. Ez **ismert korlát, és nem tervezzük megoldani**: külön talajtípus minden termékhez sokat rontana a futásteljesítményen.
 

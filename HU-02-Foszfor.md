@@ -1,17 +1,23 @@
 🇬🇧 [English version](EN-02-Phosphorus)
 
 > [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
+> **Fejlesztés alatt (v0.1).** A mod fejlesztés alatt áll, változások történhetnek. Mindig legyen biztonsági másolatod a mentésedről.
 
 # Foszfor (P₂O₅)
 
-## Egy bekezdésben
+**Minden aratás elviszi a meződ foszforját, és ha a szint a célérték alá esik, kevesebb lesz a termés.**
 
-A foszfor a talaj egyik fő tápanyaga a nitrogén és a kálium mellett. A mod minden mezőhöz egy foszfortérképet ad, kg P₂O₅/ha értékekkel. Minden betakarítás elvisz belőle, és vissza csak foszfortartalmú műtrágya vagy trágya juttatja. Ha a talaj a célérték alatt van, a hozam csökken. Fölötte nem történik semmi: a foszfor nem mosódik ki, és nem is büntet.
+## Röviden
 
-## Mit tesz a hozamoddal
+- Minden mezőhöz tartozik egy **foszfortérkép** kg P₂O₅/ha értékekkel.
+- **Minden aratás elvisz** belőle. Vissza csak foszfortartalmú műtrágyával vagy trágyával juttathatod.
+- Ha a talaj foszforszintje a **célérték alatt** van, a hozam csökken.
+- A célérték fölött nincs büntetés, de haszon sincs. A foszfor nem mosódik ki, és nem is árt.
+- Foszforhiányt műtrágyával pótolj. A trágyákban alig van foszfor.
 
-Minden talajtípusnak van **célértéke** (ennél a szintnél a foszfor nem korlátozza a hozamot) és **kezdőértéke** (az új térkép indulása, mezőn belül négy szinttel, mert a talaj nem egyenletes). A foszfor célja minden növényre ugyanaz, mert a kritikus foszforszintek növények között alig térnek el.
+## Mennyit veszítesz, ha kevés a foszfor
+
+Minden talajtípusnak van **célértéke**: ennél a szintnél a foszfor már nem korlátozza a hozamot. Van **kezdőértéke** is, innen indul az új térkép. A kezdőérték mezőn belül négy szinten szór, mert a talaj nem egyenletes. A célérték minden növénynél ugyanaz, mert a kritikus foszforszintek a növények között alig térnek el.
 
 | Talajtípus | Célérték (kg P₂O₅/ha) | Kezdőérték (kg P₂O₅/ha) |
 |---|--:|--:|
@@ -20,9 +26,9 @@ Minden talajtípusnak van **célértéke** (ennél a szintnél a foszfor nem kor
 | Vályog | 600 | 450 – 675 |
 | Iszapos agyag | 460 | 325 – 525 |
 
-A célértékek és a kezdőértékek becslések: magyar AL-P₂O₅ ellátottsági osztályokból számoltuk őket (1 mg/kg AL-kivonat kb. 4 kg/ha), ±20–30 % bizonytalansággal. Forrásaik a [Források](HU-11-Forrasok) oldalon vannak.
+A célértékek és a kezdőértékek becslések. Magyar AL-P₂O₅ ellátottsági osztályokból számoltuk őket (1 mg/kg AL-kivonat kb. 4 kg/ha), ±20–30 % bizonytalansággal. A forrásokat a [Források](HU-11-Forrasok) oldalon találod.
 
-A hozamtényező a célértéktől mért különbségből adódik, a köztes értékeket a mod lineárisan számolja:
+Minél messzebb vagy a céltól, annál kisebb a hozamtényező. A köztes értékeket a mod lineárisan számolja:
 
 | Különbség a céltól | Hozamtényező |
 |--:|--:|
@@ -32,15 +38,17 @@ A hozamtényező a célértéktől mért különbségből adódik, a köztes ér
 | −300 kg | 0,80 |
 | −600 kg és alatta | 0,65 |
 
-A 0,65-ös alsó határ játékegyensúlyi döntés: a hosszú távú, foszfor nélküli kísérletek 20–40 % veszteséget mutatnak, és a szerveren a folyamatok a valóságnál gyorsabban mennek.
+A 0,65-ös alsó határ játékegyensúlyi döntés. A hosszú távú, foszfor nélküli kísérletek 20–40 % veszteséget mutatnak, a szerveren viszont a folyamatok a valóságnál gyorsabban mennek.
 
-**A kulcsszabály:** a foszfor és a kálium közül **a szűkösebb korlátozza a hozamot** (Liebig minimumtörvénye). Ha mindkettő 0,95-ös tényezőt ad, az eredmény 0,95, nem 0,90. A szerves anyag külön szorzó. A mod csak levon a hozamból, ha a talajban valami hiányzik: **soha nem növeli a hozamot** a Precision Farming (PF) saját értéke fölé.
+**A kulcsszabály:** a foszfor és a kálium közül **a szűkösebb korlátozza a hozamot** (Liebig minimumtörvénye). Ha mindkettő 0,95-ös tényezőt ad, az eredmény 0,95, nem 0,90. A szerves anyag külön szorzó. A mod csak levonni tud a hozamból, ha valami hiányzik. A Precision Farming (PF) saját hozamértéke fölé **soha nem emeli** a hozamot.
 
-Állapot: a hozamgörbét önteszt (számítási szint) igazolja, játékban még nincs végigmérve.
+Állapot: a hozamgörbét önteszt igazolja (számítási szinten), játékban még nincs végigmérve.
 
-## Mitől csökken
+## Mi viszi el a foszfort
 
-**Betakarítás.** Minden aratás (kaszálás vágásonként) elvon foszfort. A táblázatok **tipikus hozamra** vonatkoznak, és a mod a tényleges hozamhoz igazítja őket: jobb hozamnál több, gyengénél kevesebb megy el.
+### Betakarítás
+
+Minden aratás foszfort visz el, a kaszálás vágásonként. Az alábbi számok **tipikus hozamra** vonatkoznak. A mod a tényleges hozamhoz igazítja őket: jobb termésnél több, gyengénél kevesebb megy el.
 
 | Növény | Elvonás (kg P₂O₅/ha) | Ha a szalmát lehordják |
 |---|--:|--:|
@@ -59,7 +67,7 @@ A 0,65-ös alsó határ játékegyensúlyi döntés: a hosszú távú, foszfor n
 <details>
 <summary>Az összes növény elvonása</summary>
 
-A fű, lucerna és here értékei vágásonkénti értékek, 3 vágással évente számolva (ez a VirtualTSZ szerver gyakorlata). Más vágásszámnál az értékeket át kell számolni, lásd [Térképkészítőknek](HU-07-Terkepkeszitoknek).
+A fű, a lucerna és a here értéke vágásonkénti, évi 3 vágással számolva (ez a VirtualTSZ szerver gyakorlata). Más vágásszámnál át kell számolni az értékeket, lásd [Térképkészítőknek](HU-07-Terkepkeszitoknek).
 
 | Növény | Elvonás (kg P₂O₅/ha) | Szalma lehordva (+) |
 |---|--:|--:|
@@ -88,17 +96,23 @@ A fű, lucerna és here értékei vágásonkénti értékek, 3 vágással évent
 
 </details>
 
-**Lehordott szalma.** A gabonáknál a lehordott (bálázott) szalma extra foszfort visz el, az aprított szalma nem. A repce szalmáját a játékban nem lehet bálázni, az mindig a földön marad.
+### Szalma lehordása
 
-**Szecskázás és kasza.** A gabona egész növényes betakarítása a szalmát is leviszi, ezért a foszforvesztés a lehordott szalmás aratással egyezik. Ezt játékban még nem ellenőriztük.
+A gabonánál a lehordott (bálázott) szalma külön foszfort visz el. Az aprított szalma nem. A repce szalmáját a játékban nem lehet bálázni, az mindig a földön marad.
 
-**Kimosódás nincs.** A foszfor nem mosódik ki, és nem bomlik le: a szintje csak kijuttatással és betakarítással változik. Ha egy mezőt nem használsz, a foszforszintje nem csökken.
+### Szecskázás és kaszálás
 
-Állapot: a kaszálás és a kombájn elvonása a logban rendben van; a legtöbb növény értékét játékban még nem mértük végig.
+Ha a gabonát egész növényként takarítod be, a szalma is lekerül a földről. A foszforvesztés ilyenkor ugyanannyi, mintha lehordott szalmával aratnál. Ezt játékban még nem ellenőriztük.
 
-## Hogyan javíthatom
+### Kimosódás nincs
 
-A mod a kijuttatott termék literei alapján írja a foszfort a térképre. Ugyanazt a terméket pixelenként egyszer számolja egy menetben (zárolás), amíg talajművelés, vetés vagy aratás fel nem oldja.
+A foszfor nem mosódik ki, és nem bomlik le. A szintje csak kijuttatástól és betakarítástól változik. Ha egy mezőt nem használsz, a foszforszintje nem csökken.
+
+Állapot: a kaszálás és a kombájn elvonása a logban rendben van. A legtöbb növény értékét játékban még nem mértük végig.
+
+## Így pótolhatod
+
+A mod a kijuttatott termék literei alapján írja a foszfort a térképre. Egy menetben ugyanazt a terméket pixelenként csak egyszer számolja (termékzár). A zárat a talajművelés, a vetés vagy az aratás oldja fel.
 
 | Termék | kg P₂O₅ / 1000 l | Megjegyzés |
 |---|--:|---|
@@ -113,61 +127,64 @@ A mod a kijuttatott termék literei alapján írja a foszfort a térképre. Ugya
 | Hígtrágya | 1,7 | |
 | Élesztővinasz (3-0,5-5) | 3,78 | |
 
-Az alapjáték szilárd műtrágyája (FERTILIZER) alapból csak nitrogént ad, foszfort nem. A Pétisó, Karbamid és Nitrosol szintén csak nitrogén. A termékekről, a mennyiség-billentyűkről és az automatikus mennyiségről a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon olvashatsz.
+Az alapjáték szilárd műtrágyája (FERTILIZER) alapból csak nitrogént ad, foszfort nem. A Pétisó, a Karbamid és a Nitrosol szintén csak nitrogén. A termékekről, a mennyiség-billentyűkről és az automatikus mennyiségről a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon olvashatsz.
 
 Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma kicsi, ezért foszforhiányt velük nem pótolsz.
 
-Állapot: a termékek P-tartalmát önteszt igazolja; a kijuttatás szabályai (termékenként és menetenként egyszer) játékban működnek. A bolti termékeket játékban még nem próbáltuk ki.
+Állapot: a termékek foszfortartalmát önteszt igazolja. A kijuttatás szabályai (termékenként és menetenként egyszer) játékban működnek. A bolti termékeket játékban még nem próbáltuk ki.
 
-## Hogyan látod
+## Így nézheted meg
 
-1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, a foszforréteg is rejtett, amíg meg nem mintavételezed a mezőt. Mintavétel nélkül a térkép üres.
-2. **Térképréteg.** ESC › Térkép › PF választó › **Foszfor**. A jelmagyarázat piros-sárga-zöld, 300 és 700 kg P₂O₅/ha között (színtévesztő módban a PF saját színei).
-3. **Mezőinfó.** A mező fölött állva: `Foszfor (P₂O₅): X kg/ha / <cél>`. A sor színe a hozamtényezőtől függ: 0,99 vagy több zöld, 0,90 és 0,99 között sárga „alacsony”, 0,90 alatt piros „nagyon alacsony”.
+1. **Talajmintavétel.** A PF nitrogén- és pH-rétegéhez hasonlóan a foszforréteg is rejtett, amíg nem mintavételezed a mezőt. Mintavétel nélkül a térkép üres.
+2. **Térképréteg.** ESC › Térkép › PF választó › **Foszfor**. A jelmagyarázat piros-sárga-zöld, 300 és 700 kg P₂O₅/ha között. Színtévesztő módban a PF saját színei látszanak.
+3. **Mezőinfó.** Állj a mezőre, és ezt látod: `Foszfor (P₂O₅): X kg/ha / <cél>`. A sor színe a hozamtényezőtől függ:
+   - 0,99 vagy több: zöld
+   - 0,90 és 0,99 között: sárga, „alacsony”
+   - 0,90 alatt: piros, „nagyon alacsony”
 
 ![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn, jelmagyarázattal](images/placeholder-phosphorus-map-layer.svg)
 
 ![Képernyőkép hamarosan: Mezőinfó a foszfor sorral (érték / cél, „alacsony” jelzés)](images/placeholder-phosphorus-fieldinfo.svg)
 
-A mintavételezés, a jelmagyarázat és a mezőinfó sorok játékban ki vannak próbálva. Részletek: [Első lépések](HU-01-Elso-lepesek).
+A mintavételezés, a jelmagyarázat és a mezőinfó sorai játékban ki vannak próbálva. Részletek: [Első lépések](HU-01-Elso-lepesek).
 
 ## A foszfor különleges szabályai
 
 ### pH és felvehetőség
 
-A foszfor felvehetősége a talaj pH-jától függ. Savanyú talajon az alumínium és a vas köti meg, meszes (pH 7 fölötti) talajon kalcium-foszfát formájában tapad meg. A mod a PF pH-térképéből olvassa a talaj pH-ját, és a célértéket elosztja a pH-hoz tartozó **felvehetőségi aránnyal**: az optimumtól távol ugyanannyi hozamhoz nagyobb foszforkészlet kell.
+A foszfor felvehetősége a talaj pH-jától függ. Savanyú talajon az alumínium és a vas köti meg. Meszes (pH 7 fölötti) talajon kalcium-foszfátként tapad meg. A mod a PF pH-térképéből olvassa a talaj pH-ját, és a célértéket elosztja a pH-hoz tartozó **felvehetőségi aránnyal**. Az optimumtól távol tehát ugyanahhoz a hozamhoz nagyobb foszforkészlet kell.
 
 | pH | 5,0 és alatta | 5,5 | 6,2 – 7,2 | 7,8 | 8,2 és fölötte |
 |---|--:|--:|--:|--:|--:|
 | Felvehetőség | 70 % | 85 % | 100 % | 90 % | 80 % |
 
-A köztes pH-értékeket a mod lineárisan számolja. **Ezek a százalékok becslések**, nem forrásból átvett adatok; az irány (savanyú és meszes talajon rosszabb) viszont forrásokkal alátámasztott.
+A köztes pH-értékeket a mod lineárisan számolja. **Ezek a százalékok becslések**, nem forrásból átvett adatok. Az irány viszont (savanyú és meszes talajon rosszabb) forrásokkal alátámasztott.
 
-Példa: vályogon a cél 600 kg/ha. pH 5,5-nél a hozamhoz 600 / 0,85 = 706 kg/ha kell. A mezőinfó ezt írja: `525 / 706 (pH-hoz igazítva)`. Az „(pH-hoz igazítva)” megjegyzés csak akkor jelenik meg, ha a hatás számottevő (a felvehetőség 97 % alatt van).
+Példa: vályogon a cél 600 kg/ha. pH 5,5-nél a hozamhoz 600 / 0,85 = 706 kg/ha kell. A mezőinfó ezt írja: `525 / 706 (pH-hoz igazítva)`. A „(pH-hoz igazítva)” megjegyzés csak akkor jelenik meg, ha a hatás számottevő, vagyis a felvehetőség 97 % alatt van.
 
 ![Képernyőkép hamarosan: Mezőinfó savanyú mezőn, foszfor sor „(pH-hoz igazítva)” megjegyzéssel](images/placeholder-phosphorus-ph-adjusted.svg)
 
-**Korlát.** A pH-hoz igazított célt a mod legfeljebb 750 kg/ha-ra vágja le (a térkép maximuma 775 mínusz egy lépés, 25 kg). Enélkül egy nagyon savanyú vályogon a cél 857 kg/ha lenne, amit a térkép nem tud tárolni, és a mező sosem érné el az 1,0-s tényezőt. Így a teljesen feltrágyázott mező mindig elérheti. A korlát pH 5,0-nál a vályogon számít; ugyanitt az igazított cél: agyagos homok 600, homokos vályog 714, iszapos agyag 657, vályog 750.
+**Korlát.** A pH-hoz igazított célt a mod legfeljebb 750 kg/ha-ra vágja le (a térkép maximuma 775, mínusz egy 25 kg-os lépés). Enélkül egy nagyon savanyú vályogon a cél 857 kg/ha lenne. Ezt a térkép nem tudja tárolni, így a mező soha nem érné el az 1,0-s tényezőt. A korláttal a teljesen feltrágyázott mező mindig elérheti a célt. A korlát pH 5,0-nál számít. Az igazított célok itt: agyagos homok 600, homokos vályog 714, iszapos agyag 657, vályog 750.
 
-Aratáskor a mod a gép alatti pixel pH-ját használja, ehhez nem kell talajmintavétel. A PF saját pH-hozamtényezője (a mész hatása) külön marad, a két hatás mérsékelt, hogy ne számoljon kétszer.
+Aratáskor a mod a gép alatti pixel pH-ját használja, ehhez nem kell talajmintavétel. A PF saját pH-hozamtényezője (a mész hatása) külön marad. A két hatást a mod mérsékli, hogy ne számoljon kétszer.
 
 Állapot: a pH-szabály számítási szinten ellenőrzött (önteszt), játékban még nem.
 
 > [!TIP]
 > Mielőtt a foszfort hibáztatod egy gyenge mezőért, nézd meg a pH-t. Savanyú vagy meszes talajon a mezőinfó nagyobb célt mutat, és ugyanaz a foszforszint kevesebb hozamot ad.
 
-## A térkép felső határa
+## Meddig tölthető fel a térkép
 
-A foszfortérkép legfeljebb **775 kg P₂O₅/ha** értéket tárol (25 kg-os lépésekben). Ami ennél többet kerülne a talajba, elvész, tehát a határ fölé szórt foszfor pazarlás. Vályogon a célhoz (600) képest 175 kg tartalék van, ez kis feltöltésre elég, de a tartós, nagy túlfeltöltésre nem.
+A foszfortérkép legfeljebb **775 kg P₂O₅/ha** értéket tárol, 25 kg-os lépésekben. Ami ennél többet kerülne a talajba, elvész, vagyis a határ fölé szórt foszfor pazarlás. Vályogon a célhoz (600) képest 175 kg a tartalék. Ez kisebb feltöltésre elég, tartós, nagy túlfeltöltésre nem.
 
 Ez játékszabály. A valóságban a foszfor a talajban marad, és a feltöltő trágyázás szokásos gyakorlat.
 
 ## Tippek
 
 - **Először a pH-t és a mintát nézd.** Savanyú talajon a cél magasabb, tehát ugyanahhoz a hozamhoz több foszfor kell.
-- **Ha lehordod a szalmát, számolj vele.** Az őszi búza 64 helyett 83 kg P₂O₅-t visz, az árpa 56 helyett 71-et. A példa B vetésforgóban (szalma lehordva, csak műtrágya) a foszfor a P-műtrágyával az évek végén 600 és 634 kg/ha között maradt, a legrosszabb hozamtényező 0,98 és 1,00 között volt (szimuláció, nem játékbeli mérés).
+- **Ha lehordod a szalmát, számolj vele.** Az őszi búza 64 helyett 83 kg P₂O₅-t visz, az árpa 56 helyett 71-et. A B példa vetésforgóban (szalma lehordva, csak műtrágya) a foszfor az évek végén P-műtrágyával 600 és 634 kg/ha között maradt, a legrosszabb hozamtényező 0,98 és 1,00 között volt. Ez szimuláció, nem játékbeli mérés.
 - **Ne építs a határ fölé.** Vályogon 775 felett semmi nem marad meg. Elég a célértéket és az elvonást pótolni.
-- **Trágya mellé foszforműtrágya kell.** A trágyák foszfortartalma csekély (1,7–3 kg 1000 literenként), a hiányt tripleszuperfoszfáttal, MAP-pel vagy szuperfoszfáttal pótold.
+- **Trágya mellé foszforműtrágya kell.** A trágyák foszfortartalma csekély (1,7–3 kg 1000 literenként). A hiányt tripleszuperfoszfáttal, MAP-pel vagy szuperfoszfáttal pótold.
 - **Az automatikus mennyiség segít.** A tripleszuperfoszfát és a szuperfoszfát automatikus mennyisége a térképből számol, lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
 
 Az elvonás számai becslések (±20–30 %), a források a [Források](HU-11-Forrasok) oldalon vannak.

@@ -5,9 +5,15 @@
 
 # Crop rotations
 
-Five example rotations that show how your choices move phosphorus, potassium and organic matter over several years.
+**Five worked crop rotations show where your farming takes phosphorus, potassium and organic matter over the years.**
 
-## What do these rotations show?
+- All five start on loam, from the game's average starting values.
+- You get a livestock, an arable-only, a dairy and two silage rotations, one of them with an alfalfa break.
+- You see which rotation burns through humus and what stops it.
+- The numbers come from a simulation, not from in-game measurements.
+- The doses are examples, not instructions.
+
+## What can you learn from these rotations?
 
 We ran five rotations through the mod's own config, all on **loam**, starting from the average of the game's starting values: **P₂O₅ 562, K₂O 700 kg/ha, organic matter (OM) 3.25 %**.
 
@@ -19,9 +25,14 @@ We ran five rotations through the mod's own config, all on **loam**, starting fr
 | D | dairy farm, silage rotation, manure after every silage maize | 6 years |
 | E | dairy farm, like D but with an alfalfa break | 8 years |
 
-These are **simulations with typical yields**, not in-game measurements. They show one way to farm, not the only way: the doses are there to show you what to watch, not to be copied. The rules behind the numbers (removal, decomposition, yield factors) can be checked at calculation level with the mod's self-test (`vtszSelfTest`).
+These are **simulations with typical yields**, not in-game measurements. They show one way to farm, not the only way: use the doses to see what to watch for, do not copy them. The `vtszSelfTest` console command checks the rules behind the numbers (removal, decomposition, yield factors) at calculation level.
 
-Each chart has four strips: nitrogen, phosphorus, potassium and organic matter. A green triangle is an application, an orange one a harvest or cut, the red dashed line is the target value. The numbered circles mark the most important points, and the key under the chart explains them.
+Each chart has four strips: nitrogen, phosphorus, potassium and organic matter.
+
+- Green triangle: an application.
+- Orange triangle: a harvest or cut.
+- Red dashed line: the target value.
+- Numbered circle: an important point, explained under the chart.
 
 ## Assumptions
 
@@ -413,15 +424,15 @@ Yearly balance (kg/ha, OM percentage points):
 
 </details>
 
-## D and E side by side
+## D and E side by side: is the alfalfa break worth it?
 
 The same dairy farm, the same crops and the same manuring. The difference is the alfalfa break: rotation D loses organic matter from 3.25 % to 2.84 % in 6 game years, while rotation E stays about level, 3.25 % to 3.24 % in 8 game years. At the end of game year 6, E is at 3.14 % and D at 2.84 %.
 
 ![Organic matter of rotations D and E in one chart: D falls to 2.84 %, E gains +0.17 percentage points in its alfalfa year and ends at 3.24 % in year 8](images/rotation-d-vs-e-en.svg)
 
-Organic matter does not only matter for the soil: once it falls below the target value, the yield factor drops too (see [Organic matter](EN-04-Organic-Matter)).
+Organic matter is not just about soil quality: once it falls below the target value, the yield factor drops too (see [Organic matter](EN-04-Organic-Matter)).
 
-## Organic matter change per harvest
+## How much humus does a harvest take or give?
 
 The OM change of the example crops at one harvest, in **percentage points per ha**, at typical yield, with `timeScale` 6. The continuous decomposition (−0.070 percentage points per game year on loam) runs on top of this, separately.
 
@@ -442,11 +453,14 @@ The OM change of the example crops at one harvest, in **percentage points per ha
 
 <!-- /gen:omtable -->
 
-What it means: one silage maize harvest takes about as much (−0.070) as the stalks of a corn harvest or chopped barley straw give back (+0.068, +0.067). Forage harvesting and mowing take everything off the field for cereals, so barley and wheat show −0.035 here instead of +0.067 and +0.088 for chopped straw. When the yield is above or below typical, the OM change follows only half of the yield difference. With `timeScale` 1 every value is one sixth (the real-world annual value).
+What this means in practice: one silage maize harvest takes about as much (−0.070) as the stalks of a corn harvest or chopped barley straw give back (+0.068, +0.067). Forage harvesting and mowing take everything off the field for cereals, so barley and wheat show −0.035 here instead of +0.067 and +0.088 for chopped straw. When the yield is above or below typical, the OM change follows only half of the yield difference. With `timeScale` 1 every value is one sixth (the real-world annual value).
 
-## Reproduce it yourself
+## Run the numbers yourself
 
-You can rerun the simulation (Python 3 and the repository needed): `python tools/rotation_sim/gen.py --wiki` rebuilds these charts and tables, and `python tools/rotation_sim/check_config.py` compares the simulation with the config. Until the Szalók map is updated, `check_config.py` prints 4 `N MISMATCH` lines (nitrogen targets of canola, sunflowers, silage maize and corn).
+You can rerun the simulation yourself (you need Python 3 and the repository):
+
+- `python tools/rotation_sim/gen.py --wiki`: rebuilds the charts and tables.
+- `python tools/rotation_sim/check_config.py`: compares the simulation with the config. Until the Szalók map is updated it prints 4 `N MISMATCH` lines (nitrogen targets of canola, sunflowers, silage maize and corn).
 
 More in [Technical details](EN-08-Technical-Details).
 

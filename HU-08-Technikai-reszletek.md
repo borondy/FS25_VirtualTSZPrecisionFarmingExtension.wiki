@@ -1,17 +1,19 @@
 🇬🇧 [English version](EN-08-Technical-Details)
 
 > [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
+> **Fejlesztés alatt (v0.1, tesztelés).** A mod fejlesztés alatt áll, változások történhetnek, akár a tápanyagtérképek alaphelyzetbe állása is. Mindig legyen biztonsági másolatod a mentésedről.
 
 # Technikai részletek
 
-Ez az oldal azt magyarázza el, **miért viselkedik úgy a mod, ahogy látod**: miért térnek el egymástól a szomszédos pixelek, miért marad el egy kijuttatás, mikor számít az aratás tényezője, mikor fogy a szerves anyag. A játékhoz nem kell elolvasnod. Térképkészítőknek és annak, aki a logot olvassa, hasznos.
+**Ez az oldal azt magyarázza, miért viselkedik úgy a mod, ahogy látod.** Térképkészítőknek és a logot olvasóknak szól. Játszani nem kell hozzá.
 
-A fejlesztői belsőségeket (hookok, függvénynevek) csak ott említjük, ahol a játékos vagy a térképkészítő tehet is valamit.
+Miért térnek el a szomszédos pixelek? Miért marad el egy kijuttatás? Mikor számít az aratás tényezője? Mikor fogy a szerves anyag? Erre válaszol az oldal.
+
+Fejlesztői belsőségeket (hookok, függvénynevek) csak ott írunk, ahol a játékos vagy a térképkészítő tehet is valamit.
 
 ## Térképméret, bitmélység, értéktartomány
 
-A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképének mérete**, a mod nem köti fix számhoz. A Szalókon (a `FS25_0_TRPFConfigurator` mellett) ez 2048 × 2048 pixel. Ha a talajtérkép más méretű, a mod figyelmeztetést ír a logba, és ahhoz igazodik.
+A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképének mérete**, a mod nem köti fix számhoz. A Szalókon (a `FS25_0_TRPFConfigurator` mellett) ez 2048 × 2048 pixel. Ha a talajtérkép más méretű, a mod figyelmeztetést ír a logba, és igazodik hozzá.
 
 | | Foszfor (P₂O₅) | Kálium (K₂O) | Szerves anyag (OM) |
 |---|---|---|---|
@@ -21,7 +23,7 @@ A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképén
 | Jelmagyarázat ablaka | 300 – 700 | 400 – 1000 | −1,4 … +0,2 |
 | Mentésfájl | `vtsz_pMap.grle` | `vtsz_kMap.grle` | `vtsz_omMap8.grle` |
 
-- A tartomány **kemény korlát**. Ami fölé kerülne, az elvész: a határ fölé szórt tápanyag pazarlás. Ez játékszabály, nem a valóság (a valóságban a foszfor a talajban marad).
+- A tartomány **kemény korlát**. Ami fölé kerülne, elvész: a határ fölé szórt tápanyag pazarlás. Ez játékszabály, nem a valóság (a valóságban a foszfor a talajban marad).
 - Egy pixel értéke mindig a lépés többszöröse. Ezért mutathat egy talajminta 25 kg (P) vagy 40 kg (K) eltérést a „valódi" értéktől.
 - A jelmagyarázat ablaka csak a megjelenítést érinti. A térkép színe az ablakon belül folytonos átmenet (piros, sárga, zöld). A 8 jelmagyarázat-sáv a szűrő és a színminták miatt van. Az ablakon kívüli érték a szélső színt kapja. Színtévesztő módban narancs, fehér, kék az átmenet.
 - Az OM térkép azért relatív, hogy mind a négy talajtípuson ugyanaz a szín jelentse ugyanazt (zöld = a célon vagy fölötte). A részletek a [Szerves anyag](HU-04-Szerves-anyag) oldalon vannak.

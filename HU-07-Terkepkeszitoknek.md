@@ -5,7 +5,14 @@
 
 # Térképkészítőknek
 
-Ez az oldal annak szól, aki a modot egy másik térképen akarja futtatni, vagy a Szalók beállításait át akarja írni. Játékosként nem kell ismerned: a hétköznapi használathoz a [Első lépések](HU-01-Elso-lepesek) oldal elég.
+**A mod beállításait a térkép `map.xml` fájljából írhatod felül, a mod fájljainak szerkesztése nélkül.**
+
+- Csak azt kell beleírned, ami eltér az alapértéktől; a többi a modból jön.
+- Átírhatod a célértékeket, a kezdőértékeket, a növények elvonását és a termékek tápanyagtartalmát.
+- Más térképen még nem próbáltuk, a Szalók az egyetlen tesztelt térkép.
+- A mentésfájlok és a bitmélység nem módosíthatók már játszott mentésen.
+
+Játékosként nem kell ismerned ezt az oldalt: a hétköznapi használathoz az [Első lépések](HU-01-Elso-lepesek) elég.
 
 ## Használhatom a saját térképemen?
 
@@ -24,11 +31,11 @@ Amit a mod más térképen **automatikusan átugrik**:
 - olyan növény (`fruitRequirement`), amelyet a térkép nem ismer,
 - olyan takarónövény a `catchCrops` listában, amely nincs a térképen.
 
-Ezek nem okoznak hibát, a mod egyszerűen kihagyja őket. A naplósor a fejlesztői naplózási szinten jelenik meg (a kód `Logging.devInfo` hívása), ezért egy alapbeállítású `log.txt`-ben nem biztos, hogy látod: `[VTSZ-NUT] P: fill type 'CARBOLIME' does not exist on this map, ignored`, `[VTSZ-NUT] P: unknown fruit type '...' in fruitRequirements, ignored`, `[VTSZ-NUT] catch crop fruit type '...' does not exist on this map, ignored`.
+Ezek nem okoznak hibát, a mod kihagyja őket. A naplósor csak fejlesztői naplózási szinten jelenik meg (`Logging.devInfo`), ezért egy alapbeállítású `log.txt`-ben nem biztos, hogy látod: `[VTSZ-NUT] P: fill type 'CARBOLIME' does not exist on this map, ignored`, `[VTSZ-NUT] P: unknown fruit type '...' in fruitRequirements, ignored`, `[VTSZ-NUT] catch crop fruit type '...' does not exist on this map, ignored`.
 
 **Amit nem ugrik át, hanem a `DEFAULT` sorból számol:** ha a térképed olyan növényt ad hozzá, amelynek nincs `fruitRequirement` sora, a mod az alapsort használja. Az alap elvonás P-nél 50 kg P₂O₅ (szalma +12), K-nál 50 kg K₂O (szalma +80), az OM-nál 0. Ezek általános értékek, nem egy adott növényre mértek: a térképed saját növényeihez írj sort (lásd a recepteknél).
 
-## Hogyan működik a felülírás?
+## Hogyan írod felül a beállításokat?
 
 A mod kétszer olvas konfigurációt, ebben a sorrendben:
 
@@ -54,7 +61,7 @@ Az `id` értéke `P`, `K` vagy `OM`. A mod mindig a `config/NutrientMaps.xml` me
 > [!NOTE]
 > A mod `config/NutrientMaps.xml` fájlját ne szerkeszd a saját térképedhez: a mod frissítése felülírja. A térkép saját beállításai a `map.xml`-be valók.
 
-## Összefésülési szabályok
+## Mi marad meg, és mi cserélődik le? (összefésülési szabályok)
 
 Mindegyik szabályt ellenőriztük a kód alapján.
 
@@ -95,7 +102,7 @@ Ezek nem egy `nutrientMap`-hoz tartoznak: `<balance>`, `<autoRate>`, `<baseFerti
 
 Ha a térkép `map.xml` fájlja tartalmaz PF `coverCropBonus` listát (`<precisionFarming><subsidies><coverCropBonus><fruitType name="…"/>`), az **elsőbbséget élvez** a mod `catchCrops` listájával szemben, bármelyik `<catchCrops>` blokkal szemben (a mod sajátjával és a térkép `vtszNutrients` blokkjával is). A mod ezt a P térkép betöltésekor olvassa. Ha a lista üres vagy nincs, a `catchCrops` lista érvényes. Egy takarónövény OM-nyereségét a `fruitRequirement` `destroyGain` értéke adja, nélküle az OM térkép `catchCropGain` alapértéke (0,008 a modban, a valós idejű érték a játékban `timeScale`-lel szorozva).
 
-## Amit valószínűleg módosítani fogsz
+## Amit valószínűleg módosítani fogsz (receptek)
 
 ### Célértékek és kezdőértékek a saját talajtípusaidhoz
 

@@ -1,15 +1,21 @@
 🇭🇺 [Magyar változat](HU-02-Foszfor)
 
 > [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
+> **In development (v0.1).** The mod is in development and things may change. Always keep a backup of your savegame.
 
 # Phosphorus (P₂O₅)
 
-## In one paragraph
+**Every harvest takes phosphorus out of your field, and when the level falls below the target, your yield drops.**
 
-Phosphorus is one of the main soil nutrients, next to nitrogen and potassium. The mod gives every field a phosphorus map in kg P₂O₅/ha. Every harvest takes some out, and only phosphorus fertiliser or manure puts it back. When the soil is below its target value, yield drops. Above the target nothing happens: phosphorus does not leach, and too much does not hurt.
+## In short
 
-## What it does to your yield
+- Every field gets a **phosphorus map** in kg P₂O₅/ha.
+- **Every harvest takes some out.** You can only put it back with phosphorus fertiliser or manure.
+- If the soil is **below its target value**, yield drops.
+- Above the target there is no penalty and no bonus. Phosphorus does not leach, and too much does not hurt.
+- Fix a phosphorus shortage with fertiliser. Manures hold very little phosphorus.
+
+## How much yield you lose when phosphorus is short
 
 Every soil type has a **target value** (at this level phosphorus does not limit yield) and a **starting value** (what a new map begins with, in four levels within a field because soil is not uniform). The phosphorus target is the same for every crop, because critical phosphorus levels hardly differ between crops.
 
@@ -38,9 +44,11 @@ The 0.65 floor is a game balance decision: long-term trials without phosphorus l
 
 Status: the yield curve is verified at calculation level (self-test), not yet measured in game.
 
-## What lowers it
+## What takes phosphorus out
 
-**Harvest.** Every harvest (every cut, for grass) takes phosphorus. The table values are for a **typical yield**, and the mod scales them to the real yield: a better harvest removes more, a poor one less.
+### Harvest
+
+Every harvest (every cut, for grass) takes phosphorus. The table values are for a **typical yield**, and the mod scales them to the real yield: a better harvest removes more, a poor one less.
 
 | Crop | Removal (kg P₂O₅/ha) | If straw is baled and removed |
 |---|--:|--:|
@@ -88,15 +96,21 @@ Grass, alfalfa and clover are per-cut values, based on 3 cuts a year (the practi
 
 </details>
 
-**Baled straw.** For cereals, baled (removed) straw takes extra phosphorus, chopped straw does not. Canola straw cannot be baled in the game, so it always stays on the field.
+### Baled straw
 
-**Forage harvesting and mowing.** Whole-crop cereal harvest takes the straw as well, so the phosphorus loss equals a harvest with baled straw. This has not been checked in game yet.
+For cereals, baled (removed) straw takes extra phosphorus, chopped straw does not. Canola straw cannot be baled in the game, so it always stays on the field.
 
-**No leaching.** Phosphorus does not leach and does not decompose: its level changes only with application and harvest. A field you leave alone keeps its phosphorus.
+### Forage harvesting and mowing
+
+Whole-crop cereal harvest takes the straw as well, so the phosphorus loss equals a harvest with baled straw. This has not been checked in game yet.
+
+### No leaching
+
+Phosphorus does not leach and does not decompose: its level changes only with application and harvest. A field you leave alone keeps its phosphorus.
 
 Status: the mower and combine removal looks right in the log; most crop values are not measured in game yet.
 
-## How can I improve it
+## How to put it back
 
 The mod writes phosphorus to the map from the litres of product you spread. The same product counts once per pixel and pass (a lock), until tillage, sowing or harvest releases it.
 
@@ -119,7 +133,7 @@ Example: 25,000 l/ha of slurry gives +42 kg P₂O₅/ha. Manures hold little pho
 
 Status: the phosphorus content of the products is verified at calculation level (self-test), and the spreading rules (once per product and pass) work in game. The shop products have not been tried in game yet.
 
-## How to see it
+## How to check it
 
 1. **Soil sampling.** Like PF's nitrogen and pH layers, the phosphorus layer is hidden until you sample the field. Without a sample the map is empty.
 2. **Map layer.** ESC › Map › PF selector › **Phosphorus**. The legend runs red-yellow-green between 300 and 700 kg P₂O₅/ha (in colour-blind mode PF's own colours).
@@ -156,7 +170,7 @@ Status: the pH rule is verified at calculation level (self-test), not yet in gam
 > [!TIP]
 > Before you blame phosphorus for a weak field, look at its pH. On acid or calcareous soil the field info box shows a higher target, and the same phosphorus level gives less yield.
 
-## Map limit
+## How far the map can be filled up
 
 The phosphorus map stores at most **775 kg P₂O₅/ha** (in steps of 25 kg). Anything above that is lost, so phosphorus spread beyond the cap is wasted. On loam there are 175 kg of headroom above the target (600), enough for a small build-up but not for a large, lasting surplus.
 

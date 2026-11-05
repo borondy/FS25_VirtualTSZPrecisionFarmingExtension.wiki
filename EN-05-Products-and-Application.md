@@ -1,11 +1,19 @@
 🇭🇺 [Magyar változat](HU-05-Termekek-es-kijuttatas)
 
 > [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
+> **In development (v0.1).** Things may change, and the nutrient maps in your save may reset. Always keep a backup of your savegame.
 
 # Products and application
 
-This page covers what you can buy, how much nutrient 1000 litres put into the soil, how to set the rate you spread, and what the HUD and the minimap show. Manual and automatic rate setting are not fully tested in game yet: where it matters, we say so.
+**The shop has 11 new fertilisers, and you decide how much the machine spreads: by hand, or automatically from the map.**
+
+- 9 solid and 2 liquid products, with nitrogen, phosphorus and potassium.
+- For nitrogen-free products you set the rate yourself (`Left Ctrl + .` and `Left Ctrl + ,`).
+- The mod calculates the automatic phosphorus and potassium rate from the revealed map.
+- The same product counts only once per pixel in a pass, so spread the full amount in one go.
+- The HUD, the minimap and the help page show what goes into the soil.
+- Manual and automatic rates are not fully tested in game yet: where it matters, we say so.
+- No soil sample yet? Start with [Getting started](EN-01-Getting-Started).
 
 ## What you can buy
 
@@ -125,7 +133,7 @@ A P- or K-based rate never applies more nitrogen than Precision Farming's own au
 
 ## Product lock
 
-A pixel changes only once per product until tillage, sowing or harvest releases the lock (tested in game). So the same product does not count a second time on the same pixel: if you want to apply more, set the full amount in one pass.
+A pixel changes only once per product until tillage, sowing or harvest releases the lock (tested in game). So the same product does not count a second time on the same pixel. If you want to apply more, set the full amount in one pass.
 
 Two *different* products spread one after another both count on the mod's own maps (P, K, OM). Precision Farming's nitrogen map, however, locks by the soil's spray type, and all of the mod's products use the same type. So the nitrogen of a second product is expected not to reach the PF nitrogen map on the same pixel without tillage in between. This is a **known limitation and not planned to be fixed**: a separate soil type for each product would cost too much performance.
 

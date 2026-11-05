@@ -1,11 +1,18 @@
 🇭🇺 [Magyar változat](HU-01-Elso-lepesek)
 
 > [!WARNING]
-> **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
+> **In development (v0.1).** Things may change, and the nutrient maps in your save may reset. Always keep a backup of your savegame.
 
 # Getting started
 
-This page shows how to install the mod, what happens the first time you start it, and how to read phosphorus, potassium and organic matter on your own fields.
+**The mod adds three new layers to Precision Farming (phosphorus, potassium, organic matter) and shows you which nutrient is holding your crops back.**
+
+- You need the Precision Farming DLC and the [TR] Precision Farming Configurator.
+- On a new savegame the maps start from the starting values of each soil type.
+- You see the layers in the map menu and the field info box after soil sampling.
+- The colour in the field info box tells you how much that nutrient costs you in yield.
+- Saving and loading is not yet tested in game.
+- Next: [Products and application](EN-05-Products-and-Application)
 
 ## Install
 
@@ -18,21 +25,21 @@ This page shows how to install the mod, what happens the first time you start it
 
 In principle the mod works on other maps, but that is not tested. See [For map makers](EN-07-For-Map-Makers).
 
-## First start
+## What happens on first start
 
-The mod creates three new maps (phosphorus, potassium, organic matter) at the size of Precision Farming's soil map. The starting values come from the soil type: each soil type has a small range of values, spread over the pixels of a field like noise, so even within one field some spots are a little better or poorer.
+The mod creates three new maps (phosphorus, potassium, organic matter) at the size of Precision Farming's soil map. The soil type sets the starting value: each soil type has a small range of values, spread over the pixels of a field like noise. So even within one field, some spots are a little better or poorer.
 
 - **On a new savegame**, the three maps start from the starting values.
 - **On an existing savegame the mod has never been in**, the same happens: the mod finds no saved maps, so it builds them from the starting values. The earlier history of your save (past harvests, manure) does not count. The field starts as if the mod began now.
 - **On a savegame that already used the mod**, the mod loads the saved maps (`vtsz_pMap.grle`, `vtsz_kMap.grle`, `vtsz_omMap8.grle`). Saving and loading is **not yet tested** in game (neither in single player nor in multiplayer).
 
-How do you know the mod loaded? Look for `[VTSZ-NUT]` lines in `log.txt` (in the game's user folder):
+To check that the mod loaded, look for `[VTSZ-NUT]` lines in `log.txt` (in the game's user folder):
 
 ```
 [VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new
 ```
 
-`new` at the end means a fresh map, `loaded from savegame` means it was read from the save. All three maps (P, K, OM) write a line like this. If there is no `[VTSZ-NUT]` line, or an `Error` next to it, the mod did not load properly: check that both requirements are enabled.
+`new` at the end means a fresh map, `loaded from savegame` means it was read from the save. All three maps (P, K, OM) write a line like this. If there is no `[VTSZ-NUT]` line, or an `Error` next to it, the mod did not load properly. Check that both requirements are enabled.
 
 ## Soil sampling
 
@@ -41,7 +48,7 @@ The three layers stay hidden until you take soil samples, the same as the Precis
 > [!NOTE]
 > Sampling only unlocks the **display**. Application, harvest and the yield factor always use the real value, even when you have not sampled yet. A field without a sample is not "protected": you just cannot see what is in its soil. On an unsampled field the mod's own automatic P/K rate also gives no value, and the machine uses the rate you set by hand.
 
-## Reading the layers
+## How to read the layers
 
 ### In the map menu
 
@@ -57,7 +64,7 @@ Colours run from red through yellow to green: red is low, green is high. In colo
 | Potassium | 400 – 1000 kg/ha K₂O |
 | Organic matter | −1.4 … +0.2 percentage points from the target (not yet checked in game on all four soil types) |
 
-The **organic matter map is relative**: it does not show the percentage itself, but how far the soil is from the target value of its soil type. Green means "at or above target" on every soil type, red means far below. (The yellow at about −0.6 and red at about −1.2 are not yet checked in game.) More on this on the [Organic matter](EN-04-Organic-Matter) page.
+The **organic matter map is relative**: it does not show the percentage itself, but how far the soil is from the target value of its soil type. Green means "at or above target" on every soil type, red means far below. (The yellow at about −0.6 and red at about −1.2 are not yet checked in game.) More on the [Organic matter](EN-04-Organic-Matter) page.
 
 ### In the field info box
 
@@ -85,7 +92,7 @@ When there is no crop or soil type under the cursor, the line shows only the cur
 
 ### While spreading
 
-On a sprayer or spreader, the HUD shows the application rate and how much N, P₂O₅ and K₂O goes out per hectare. The minimap shows the layer that fits the product in the machine. All of this is described on [Products and application](EN-05-Products-and-Application).
+On a sprayer or spreader, the HUD shows the application rate and how much N, P₂O₅ and K₂O goes out per hectare. The minimap shows the layer that fits the product in the machine. Every detail is on [Products and application](EN-05-Products-and-Application).
 
 ![Screenshot coming soon: Sprayer HUD with the application rate and the N / P2O5 / K2O line](images/placeholder-getting-started-hud.svg)
 

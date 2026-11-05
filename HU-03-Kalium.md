@@ -1,21 +1,28 @@
 🇬🇧 [English version](EN-03-Potassium)
 
 > [!WARNING]
-> **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
+> **Fejlesztés alatt (v0.1, tesztelés).** A mod instabil, változások történhetnek. Mindig legyen biztonsági másolatod a mentésedről.
 
 # Kálium (K₂O)
 
 ## Dióhéjban
 
-A kálium a nagy tömegű, zöld növények tápanyaga: a siló, a cukorrépa és a burgonya sokat visz el belőle, a gabona keveset. A mod egy külön K₂O térképet vezet a mezőidről (kg K₂O/ha). Minden aratás levon belőle, a trágya és a kálitartalmú műtrágya visszaadja, és a cél fölötti rész lassan kimosódik. Ha a talaj kevés káliumot tartalmaz az adott növényhez, a hozam csökken. Ezért érdemes a térképet nézni: a silókukorica után a kálium fogy a leggyorsabban.
+**Silókukorica, cukorrépa és burgonya után a kálium fogy a leggyorsabban, és ha elfogy, a hozam esik.**
+
+- Minden mezőnek külön kálium (K₂O) térképe van, kg K₂O/ha értékkel.
+- Minden aratás elvisz belőle: a gabona keveset, a siló, a cukorrépa és a burgonya sokat.
+- Trágya és kálitartalmú műtrágya pótolja.
+- A célérték fölötti rész lassan kimosódik.
+- Ha a talaj kevés káliumot ad az adott növénynek, a hozam csökken.
+- A mod csak levon a hozamból, a Precision Farming (PF) értéke fölé nem visz.
 
 ## Mit tesz a hozamoddal
 
-A hozamot a mod csak levonja, ha a talaj kevés: a Precision Farming (PF) saját hozama fölé soha nem visz. A foszfor és a kálium közül a **szűkösebb** számít (Liebig minimum-törvénye): ha mindkettő 0,95-ös tényezőt adna, az eredmény 0,95, nem 0,90. A szerves anyag külön szorzó (lásd [Szerves anyag](HU-04-Szerves-anyag)).
+A mod csak akkor von le a hozamból, ha a talaj kevés káliumot ad. A PF saját hozama fölé soha nem visz. A foszfor és a kálium közül a **szűkösebb** számít (Liebig minimum-törvénye): ha mindkettő 0,95-ös tényezőt adna, az eredmény 0,95, nem 0,90. A szerves anyag külön szorzó, lásd [Szerves anyag](HU-04-Szerves-anyag).
 
 ### Célértékek talajtípusonként
 
-A táblázat a talajtípus **alapcélját** és a kezdőértékek tartományát mutatja (kg K₂O/ha). Új mentésnél a mezőn belül négy zajérték szerint szór a kezdőérték.
+A táblázat a talajtípus **alapcélját** és a kezdőértékek tartományát mutatja (kg K₂O/ha). Új mentésnél a kezdőérték a mezőn belül négy lépcsőben szór.
 
 | Talajtípus | K₂O cél | Kezdőérték |
 |---|--:|---|
@@ -26,7 +33,7 @@ A táblázat a talajtípus **alapcélját** és a kezdőértékek tartományát 
 
 ### A cél növényfüggő
 
-A K-igényes növénynek magasabb talajszint kell, mint a gabonának. A mod ezért a talajtípus céljához hozzáadja **az adott növény K-elvonásának felét**. Néhány példa (kg K₂O/ha):
+A káliumigényes növénynek magasabb talajszint kell, mint a gabonának. Ezért a mod a talajtípus céljához hozzáadja **az adott növény K-elvonásának felét**. Néhány példa (kg K₂O/ha):
 
 | Növény | Agyagos homok | Homokos vályog | Vályog | Iszapos agyag |
 |---|--:|--:|--:|--:|
@@ -37,11 +44,11 @@ A K-igényes növénynek magasabb talajszint kell, mint a gabonának. A mod ezé
 | Silókukorica | 595 | 795 | 835 | 915 |
 | Burgonya | 620 | 820 | 860 | 940 |
 
-A hozamszámítás ezt a növényhez tartozó célt használja: ugyanaz a K-szint a búzának elég lehet, a burgonyának már kevés.
+A hozamot ehhez a növényhez tartozó célhoz méri a mod. Ugyanaz a K-szint a búzának elég lehet, a burgonyának már kevés.
 
 ### A hozamtényező
 
-A tényező a tényleges K és a növény célja közti különbségtől függ. A közbenső értékeket a mod lineárisan számolja.
+A tényező attól függ, mennyivel van a tényleges K a növény célja alatt vagy fölött. A köztes értékeket a mod lineárisan számolja.
 
 | Különbség a céltól | Hozamtényező |
 |---|--:|
@@ -56,13 +63,15 @@ A tényező a tényleges K és a növény célja közti különbségtől függ. 
 
 Példa: vályogon silókukorica alatt a cél 835, a térkép 700. A különbség −135 kg, a tényező kb. 0,93.
 
-A cél fölötti enyhe büntetés (a +400 kg-nál 0,97, a +600 kg-nál 0,95) játékegyensúlyi szabály, kis valós alappal (a sok K akadályozza a magnézium felvételét). A mérték becslés, nincs rá mért adat. A tényezők számítás szinten ellenőrzöttek (`vtszSelfTest`), játékban az aratási hozamtényezőt még nem próbáltuk ki.
+A cél fölötti enyhe büntetés (+400 kg-nál 0,97, +600 kg-nál 0,95) játékegyensúlyi szabály, kis valós alappal: a sok K akadályozza a magnézium felvételét. A mértéke becslés, mért adat nincs rá.
+
+Állapot: a tényezőket számítás szintjén ellenőrzi a `vtszSelfTest`. Az aratási hozamtényezőt játékban még nem próbáltuk ki.
 
 ## Mitől csökken
 
 ### Aratás
 
-Az aratás (vagy kaszálás, vágásonként) levonja a K-t, és az elvonás **követi a tényleges hozamot**: a tipikus hozamhoz tartozó értéket a mod a PF hozamszorzójával arányosan skálázza (gyenge hozamnál kevesebb, kiváló hozamnál több megy el). Az alábbi értékek tipikus hozamra vonatkoznak.
+Minden aratás (kaszálásnál vágásonként) levon K-t. Az elvonás **követi a tényleges hozamot**: gyenge hozamnál kevesebb, kiváló hozamnál több megy el. Az alábbi értékek tipikus hozamra vonatkoznak.
 
 | Növény | K₂O elvonás (kg/ha) | + lehordott szalma |
 |---|--:|--:|
@@ -79,7 +88,7 @@ Az aratás (vagy kaszálás, vágásonként) levonja a K-t, és az elvonás **k�
 | Fű (vágásonként) | 87 | |
 | Lucerna (vágásonként) | 93 | |
 
-A fű és a lucerna értéke **vágásonként** van megadva, a szerveren évente 3 vágással számolva (az éves elvonás kb. 260–280 kg).
+A fű és a lucerna értéke **vágásonként** értendő. A VirtualTSZ szerveren évente 3 vágás van, így az éves elvonás kb. 260–280 kg.
 
 A teljes lista a gabonákkal, a hüvelyesekkel és a többi növénnyel:
 
@@ -113,15 +122,15 @@ A teljes lista a gabonákkal, a hüvelyesekkel és a többi növénnyel:
 
 </details>
 
-A források és a pontosság: LfL Bayern Basisdaten (2025), IPNI és Ohio State (szója), Embrapa (cirok), a lucerna és here szénaértékekből számolva. A számok becslések, kb. ±20–30 %.
+Források: LfL Bayern Basisdaten (2025), IPNI és Ohio State (szója), Embrapa (cirok); a lucerna és a here szénaértékekből számolva. A számok becslések, kb. ±20–30 % pontossággal.
 
 ### Szalma
 
-A gabonánál a "+ lehordott szalma" érték csak akkor vonódik le, ha a szalmát lehordod (nincs aprítás). Ha a kombájn **aprít**, a szalma káliuma a földön marad, vagyis a búzánál 90, az árpánál 120 kg K₂O/ha megspórolható. A szecskázó fejjel vagy kaszával vágott gabonánál a termény és a szalma is lekerül, ott a szalmatag is levonódik.
+A gabonánál a "+ lehordott szalma" érték csak akkor jön le, ha lehordod a szalmát. Ha a kombájn **aprít**, a szalma káliuma a földön marad: búzánál 90, árpánál 120 kg K₂O/ha megspórolható. Szecskázó fejjel vagy kaszával vágott gabonánál a termény és a szalma is lekerül, ott a szalmatag is levonódik.
 
 ### Kimosódás
 
-A **talajtípus célja fölötti** K lassan kimosódik, a könnyű talajon többet. Ami a cél alatt van, nem mosódik ki. A veszteség évi értéke (becslés):
+A **talajtípus célja fölötti** K lassan kimosódik, a könnyű talajon többet. Ami a cél alatt van, az megmarad. Az éves veszteség (becslés):
 
 | Talajtípus | Évi veszteség (kg K₂O/ha) |
 |---|--:|
@@ -130,13 +139,13 @@ A **talajtípus célja fölötti** K lassan kimosódik, a könnyű talajon több
 | Vályog | 15 |
 | Iszapos agyag | 10 |
 
-A veszteség az évszakokon szétosztva jelentkezik, a nedves, hűvös hónapokban (tavasz elején, késő ősszel, télen) több, nyáron (július–augusztus) a legkevesebb. Az évi érték játékévre vonatkozik, a `timeScale` nem szorozza (az csak a szerves anyagra hat). A VirtualTSZ szerveren egy valós évre kb. 6 játékév jut, ezért a talaj valós évenként 6-szor olyan gyorsan veszíti a K-t.
+A veszteség szétoszlik az év során: a nedves, hűvös hónapokban (tavasz elején, késő ősszel, télen) több, nyáron (július–augusztus) a legkevesebb. Az érték játékévre szól, a `timeScale` nem szorozza (az csak a szerves anyagra hat). A VirtualTSZ szerveren egy valós évre kb. 6 játékév jut, ezért a talaj valós évenként 6-szor ennyi K-t veszít.
 
-A kimosódás számítása ellenőrzött (`vtszSelfTest`), játékban még nem próbáltuk ki. A P nem mosódik ki.
+Állapot: a kimosódás számítását ellenőrzi a `vtszSelfTest`, játékban még nem próbáltuk ki. A foszfor nem mosódik ki.
 
 ## Hogyan javíthatom
 
-Az értékek 1000 literenként értendők (K₂O). A kijuttatott mennyiséget a mod a kijuttatott literek alapján számolja.
+Az értékek 1000 literenként értendők (K₂O). A mod a kijuttatott literekből számolja, mennyi K kerül a talajba.
 
 | Termék | K₂O kg / 1000 l | Megjegyzés |
 |---|--:|---|
@@ -150,46 +159,50 @@ Az értékek 1000 literenként értendők (K₂O). A kijuttatott mennyiséget a 
 | Trágya | 4,2 | |
 | Carbolime (cukorgyári mésziszap, a Szalók saját terméke) | 1,2 | gyakorlatilag nulla |
 
-Az alapjáték szilárd műtrágyája (FERTILIZER) alapból **csak nitrogént** ad, mint a PF-ben. A K-t a mod termékei adják. Ez a térkép `baseFertilizer` beállításával megváltoztatható.
+Az alapjáték szilárd műtrágyája (FERTILIZER) alapból **csak nitrogént** ad, mint a PF-ben. A káliumot a mod termékei adják. A térkép a `baseFertilizer` beállítással ezt megváltoztathatja.
 
-Mennyiségek hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84 kg. A Kálisó alapadagja 230 l/ha (kb. 152 kg K₂O). A többi termék ára, a kijuttatás és az automatikus mennyiség a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon van.
+Hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84 kg. A Kálisó alapadagja 230 l/ha (kb. 152 kg K₂O). A termékek árát, a kijuttatást és az automatikus mennyiséget a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldal írja le.
 
 > [!NOTE]
-> A PF saját automatikus mennyisége csak a nitrogént kezeli. A mod a K-ra (és a P-re) is tud automatikus mennyiséget számolni, a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldal írja le. A mennyiségváltó billentyűk játékbeli tesztje még hátravan.
+> A PF saját automatikus mennyisége csak a nitrogént kezeli. A mod a káliumra (és a foszforra) is számol automatikus mennyiséget, lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas). A mennyiségváltó billentyűket játékban még nem teszteltük.
 
 ## Hogyan látod?
 
-1. **Talajmintavétel.** Mint a PF nitrogén és pH rétege, a K réteg is rejtett, amíg a mezőt le nem mintázod. Mintavétel nélkül a réteg üres.
+1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, a K réteg is rejtett, amíg le nem mintázod a mezőt. Mintavétel nélkül a réteg üres.
 2. **Térképréteg.** ESC › Térkép › PF választó › **Kálium**. Piros-sárga-zöld jelmagyarázat, 400-tól 1000 kg K₂O/ha-ig.
-3. **Mezőinfó.** A mezőn állva: `Kálium (K2O): X kg/ha K2O / cél`, és ha kevés, mellette "alacsony" vagy "nagyon alacsony".
+3. **Mezőinfó.** A mezőn állva ezt látod: `Kálium (K2O): X kg/ha K2O / cél`. Ha kevés a K, mellette "alacsony" vagy "nagyon alacsony" áll.
 
 ![Képernyőkép hamarosan: PF térképmenü, a kálium réteg egy mintavételezett mezőn (a 400-1000 jelmagyarázattal)](images/placeholder-potassium-map-layer.svg)
 
 ![Képernyőkép hamarosan: mezőinfó a Kálium (K2O) sorral](images/placeholder-potassium-fieldinfo.svg)
 
-Játékban (egyjátékos módban) kipróbáltuk: a réteg a PF választóban, a mintavétel, a jelmagyarázat és a mezőinfó sorok. A mezőinfó "várható hozam" sorába kerülő K-hatás ellenőrzése még hátravan.
+Egyjátékos módban játékban kipróbáltuk: a réteg a PF választóban, a mintavétel, a jelmagyarázat és a mezőinfó sorok. A K hatását a mezőinfó "várható hozam" sorában még nem ellenőriztük.
 
 ## Különleges szabályok
 
 ### Növényfüggő cél
 
-Lásd fent. Gyakorlatban: silókukorica vagy burgonya előtt nézd meg a növény célját, nem a talajtípusét, mert a hozam ahhoz viszonyítódik. A mod súgója is kiírja (ESC › Súgó › VirtualTSZ tápanyagok › Növények tápanyagigénye; a súgóoldal játékbeli ellenőrzése még hátravan).
+Lásd fent. Gyakorlatban: silókukorica vagy burgonya előtt a növény célját nézd, ne a talajtípusét, mert a hozamot ahhoz méri a mod. A mod súgója is kiírja (ESC › Súgó › VirtualTSZ tápanyagok › Növények tápanyagigénye). A súgóoldalt játékban még nem ellenőriztük.
 
 ### A Kálisó klórtartalma
 
-A Kálisó 60 kálium-klorid, tehát klórt visz a talajba. A klórra érzékeny növények (burgonya, zöldségek) kb. 675 kg Cl/ha-t viselnek el szezononként, a szokásos növények kb. 140 kg Cl/ha-ig nem mutatnak kárt (APNI, K+S). Ezért a mod a Kálisót **legfeljebb 450 l/ha-ig** engedi menetenként (kb. 495 kg termék, 297 kg K₂O, kb. 230 kg klorid). Egyetlen forrás sem ad kemény egyszeri határt, ezért a korlát engedékeny becslés, nem szabály a valóságból. Nagyobb igényt két menetben, vagy Patentkalival (szulfát) adj ki. A mod növényenkénti kloridérzékenységet nem modellez. A korlát az automatikus mennyiségre is érvényes.
+A Kálisó 60 kálium-klorid, tehát klórt is visz a talajba. A klórra érzékeny növények (burgonya, zöldségek) kb. 675 kg Cl/ha-t viselnek el szezononként, a szokásos növények kb. 140 kg Cl/ha-ig nem mutatnak kárt (APNI, K+S). Ezért a mod a Kálisót **legfeljebb 450 l/ha-ig** engedi menetenként (kb. 495 kg termék, 297 kg K₂O, kb. 230 kg klorid).
+
+Egyetlen forrás sem ad kemény egyszeri határt, ezért a korlát engedékeny becslés, nem valós szabály. Ha többre van szükséged, két menetben szórd ki, vagy használj Patentkalit (szulfát). A mod a klórérzékenységet növényenként nem modellezi. A korlát az automatikus mennyiségre is érvényes.
 
 ## Térképkorlát
 
-A K térkép legfeljebb **1240 kg K₂O/ha**-t tárol. Ami ezen felül kerülne a talajba, elvész, tehát a nagy feltöltés pazarlás: a korlát vályogon 500 kg-ra van a talajtípus céljától, a burgonya célja (860) fölött csak 380 kg a tartalék. Ez játékszabály. A valóságban a feltöltő trágyázás szokásos, és a K nem tűnik el így. A cél fölé szórt K ráadásul lassan kimosódik, és nagyon magas szintnél a hozam is enyhén csökken.
+A K térkép legfeljebb **1240 kg K₂O/ha**-t tárol. Ami ezen felül kerülne a talajba, elvész, tehát a nagy feltöltés pazarlás. Vályogon a határ 500 kg-ra van a talajtípus céljától, a burgonya célja (860) fölött csak 380 kg a tartalék.
+
+Ez játékszabály: a valóságban a feltöltő trágyázás szokásos, és a K nem tűnik el így. A cél fölé szórt K ráadásul lassan kimosódik, és nagyon magas szintnél a hozam is enyhén csökken.
 
 ## Tippek
 
-- Silókukorica után számolj: a tipikus szecskázás 190 kg K₂O-t visz el, ez kb. 290 l/ha Kálisó. A hígtrágya csak kb. 125 kg-ot ad vissza 25 000 l/ha-nál.
-- Ha a szalmát nem kell lehordani, aprítsd: a búzánál 90, az árpánál 120 kg K₂O/ha marad a földön.
-- Könnyű talajon (agyagos homok, homokos vályog) ne építs a cél fölé: ott mosódik ki a legtöbb.
-- K-igényes növény (burgonya, cukorrépa, silókukorica) előtt emeld a szintet a növény céljára, nem csak a talajtípuséra.
-- Ha a Kálisó 450 l/ha-s korlátja szűk, osszd két menetre, vagy használj Patentkalit.
+- Silókukorica után számolj: a tipikus szecskázás 190 kg K₂O-t visz el, ezt kb. 290 l/ha Kálisó pótolja. A hígtrágya 25 000 l/ha-nál csak kb. 125 kg-ot ad vissza.
+- Ha nem kell a szalma, aprítsd: búzánál 90, árpánál 120 kg K₂O/ha marad a földön.
+- Könnyű talajon (agyagos homok, homokos vályog) ne építs a cél fölé, mert ott mosódik ki a legtöbb.
+- Káliumigényes növény (burgonya, cukorrépa, silókukorica) előtt emeld a szintet a növény céljára, ne csak a talajtípuséra.
+- Ha szűk a Kálisó 450 l/ha-s korlátja, szórd két menetben, vagy használj Patentkalit.
 
 ## Lásd még
 
