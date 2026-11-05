@@ -65,7 +65,9 @@ Each chart has four strips: nitrogen, phosphorus, potassium and organic matter. 
 
 A livestock farm with a lot of silage: green rye + silage maize, vetch rye + corn, winter barley, canola. Solid manure goes on after both silage maize harvests, and the winter barley straw is chopped. Year 1 repeats as year 5, so you can see whether the rotation closes.
 
-![Rotation A: nitrogen, phosphorus, potassium and organic matter over 5 game years, with 4 highlights](images/rotation-a-en.svg)
+![Rotation A: nitrogen, phosphorus and potassium over 5 game years, with 3 highlights](images/rotation-a-en.svg)
+
+![Rotation A: yield potential per harvest, organic matter over 5 game years (start 3.25 %, end 3.11 %) and every fertilizer application](images/om-rotation-a-en.svg)
 
 **What to note**
 
@@ -86,7 +88,7 @@ A livestock farm with a lot of silage: green rye + silage maize, vetch rye + cor
 | Y1 Apr 30 | Slurry 25,000 l/ha | +100 | +42 | +125 | +0.051 | · | · | 112 | 565 | 675 | 3.22 |  |
 | Y1 May 5 | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0.008 | +3 | 132 | 615 | 725 | 3.21 |  |
 | Y1 Jun 10 | CAN 27 (27-0-0) 300 l/ha | +81 | · | · | · | −0.009 | +3 | 216 | 615 | 725 | 3.20 |  |
-| Y1 Sep 20 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 550 | 535 | 3.10 | 0.94 |
+| Y1 Sep 20 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 550 | 535 | 3.10 | 0.94 |
 | Y1 Oct 1 | Manure 14,000 l/ha | +98 | +24 | +59 | +0.067 | −0.006 | +2 | 100 | 575 | 594 | 3.16 |  |
 | Y1 Oct 2 | Potassium chloride 60 MOP (0-0-60) 300 l/ha | · | · | +198 | · | · | · | 100 | 575 | 792 | 3.16 |  |
 | Y2 May 10 | **Harvest:** vetch rye | −80 | −45 | −155 | −0.070 | −0.026 | +9 | 30 | 530 | 637 | 3.07 | 0.97 |
@@ -107,7 +109,7 @@ A livestock farm with a lot of silage: green rye + silage maize, vetch rye + cor
 | Y5 Apr 30 | Slurry 25,000 l/ha | +100 | +42 | +125 | +0.051 | · | · | 110 | 611 | 874 | 3.17 |  |
 | Y5 May 5 | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0.008 | +3 | 129 | 661 | 924 | 3.16 |  |
 | Y5 Jun 10 | CAN 27 (27-0-0) 350 l/ha | +94 | · | · | · | −0.009 | +3 | 220 | 661 | 924 | 3.15 |  |
-| Y5 Sep 20 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 596 | 734 | 3.05 | 1.00 |
+| Y5 Sep 20 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 596 | 734 | 3.05 | 1.00 |
 | Y5 Oct 1 | Manure 14,000 l/ha | +98 | +24 | +59 | +0.067 | −0.006 | +2 | 100 | 621 | 793 | 3.11 |  |
 | Y5 Oct 2 | Potassium chloride 60 MOP (0-0-60) 100 l/ha | · | · | +66 | · | · | · | 100 | 621 | 859 | 3.11 |  |
 
@@ -133,7 +135,9 @@ Yearly balance (kg/ha, OM percentage points):
 
 An arable farm with no animals: there is no organic manure and the straw is sold (baled). The combine chops the corn and sunflower stalks, so Precision Farming gives back +25 kg nitrogen. Every nutrient comes from fertiliser.
 
-![Rotation B: nitrogen, phosphorus, potassium and organic matter over 4 game years, with 4 highlights](images/rotation-b-en.svg)
+![Rotation B: nitrogen, phosphorus and potassium over 4 game years, with 3 highlights](images/rotation-b-en.svg)
+
+![Rotation B: yield potential per harvest, organic matter over 4 game years (start 3.25 %, end 3.15 %) and every fertilizer application](images/om-rotation-b-en.svg)
 
 **What to note**
 
@@ -190,7 +194,9 @@ Yearly balance (kg/ha, OM percentage points):
 
 A manure-rich dairy farm: after the silage maize, 25,000 l/ha of manure and 10,000 l/ha of slurry go on (sized to the winter wheat's nitrogen target), and the cereal straw is baled for bedding. The summer protein crop, faba beans, leaves nitrogen behind. The silage maize's nitrogen cannot go on in one pass, so in summer of year 1 two products go on: 400 l/ha CAN 27 and 210 l/ha Nitrosol UAN.
 
-![Rotation C: nitrogen, phosphorus, potassium and organic matter over 4 game years, with 4 highlights](images/rotation-c-en.svg)
+![Rotation C: nitrogen, phosphorus and potassium over 4 game years, with 3 highlights](images/rotation-c-en.svg)
+
+![Rotation C: yield potential per harvest, organic matter over 4 game years (start 3.25 %, end 3.28 %) and every fertilizer application](images/om-rotation-c-en.svg)
 
 **What to note**
 
@@ -209,7 +215,7 @@ A manure-rich dairy farm: after the silage maize, 25,000 l/ha of manure and 10,0
 | Y1 May 5 | NPK (8-24-24) 150 l/ha | +13 | +38 | +38 | · | −0.021 | +8 | 60 | 600 | 738 | 3.23 |  |
 | Y1 Jun 10 | CAN 27 (27-0-0) 400 l/ha | +108 | · | · | · | −0.009 | +3 | 172 | 600 | 738 | 3.22 |  |
 | Y1 Jun 20 | Nitrosol UAN (30-0-0) 210 l/ha | +80 | · | · | · | · | · | 220 | 600 | 738 | 3.22 |  |
-| Y1 Sep 25 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 535 | 548 | 3.12 | 0.95 |
+| Y1 Sep 25 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 535 | 548 | 3.12 | 0.95 |
 | Y1 Oct 5 | Manure 25,000 l/ha | +175 | +44 | +105 | +0.120 | −0.006 | +2 | 177 | 579 | 653 | 3.23 |  |
 | Y1 Oct 6 | Slurry 10,000 l/ha | +40 | +17 | +50 | +0.020 | · | · | 217 | 596 | 703 | 3.26 |  |
 | Y1 Oct 7 | Potassium chloride 60 MOP (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 217 | 596 | 835 | 3.26 |  |
@@ -243,7 +249,9 @@ Yearly balance (kg/ha, OM percentage points):
 
 A dairy farm with a lot of silage: green rye + silage maize, vetch rye + silage maize, whole-crop barley (forage harvested). The cycle runs twice, which is **6 game years, about 1 real year** on the server. Manure from the farm is unlimited, but because of nitrogen the dose is sized to the nitrogen target of the next crop. There is no catch crop and no alfalfa break. The straw of the whole-crop barley leaves the field too, so there is no straw credit and no manure after it.
 
-![Rotation D: nitrogen, phosphorus, potassium and organic matter over 6 game years, with 4 highlights](images/rotation-d-en.svg)
+![Rotation D: nitrogen, phosphorus and potassium over 6 game years, with 3 highlights](images/rotation-d-en.svg)
+
+![Rotation D: yield potential per harvest, organic matter over 6 game years (start 3.25 %, end 2.84 %) and every fertilizer application](images/om-rotation-d-en.svg)
 
 **What to note**
 
@@ -265,14 +273,14 @@ A dairy farm with a lot of silage: green rye + silage maize, vetch rye + silage 
 | Y1 May 5 | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0.008 | +3 | 32 | 573 | 600 | 3.16 |  |
 | Y1 May 6 | Slurry 30,000 l/ha | +120 | +51 | +150 | +0.061 | · | · | 152 | 624 | 750 | 3.22 |  |
 | Y1 Jun 10 | CAN 27 (27-0-0) 215 l/ha | +58 | · | · | · | −0.009 | +3 | 213 | 624 | 750 | 3.21 |  |
-| Y1 Sep 20 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 559 | 560 | 3.11 | 0.96 |
+| Y1 Sep 20 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 559 | 560 | 3.11 | 0.96 |
 | Y1 Oct 1 | Manure 14,000 l/ha | +98 | +24 | +59 | +0.067 | −0.006 | +2 | 100 | 583 | 619 | 3.17 |  |
 | Y1 Oct 3 | Potassium chloride 60 MOP (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 100 | 583 | 751 | 3.17 |  |
 | Y2 May 10 | **Harvest:** vetch rye | −80 | −45 | −155 | −0.070 | −0.026 | +9 | 30 | 538 | 596 | 3.08 | 0.96 |
 | Y2 May 12 | Slurry 30,000 l/ha | +120 | +51 | +150 | +0.061 | · | · | 150 | 589 | 746 | 3.14 |  |
 | Y2 May 15 | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 689 | 746 | 3.14 |  |
 | Y2 Jun 5 | Urea (46-0-0) 100 l/ha | +34 | · | · | · | −0.009 | +3 | 208 | 689 | 746 | 3.13 |  |
-| Y2 Oct 5 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.035 | +13 | 0 | 624 | 556 | 3.02 | 0.95 |
+| Y2 Oct 5 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.035 | +13 | 0 | 624 | 556 | 3.02 | 0.95 |
 | Y2 Oct 17 | Manure 25,000 l/ha | +175 | +44 | +105 | +0.120 | · | · | 175 | 668 | 661 | 3.14 |  |
 | Y2 Oct 19 | Potassium chloride 60 MOP (0-0-60) 300 l/ha | · | · | +198 | · | · | · | 175 | 668 | 859 | 3.14 |  |
 | Y3 Jun 25 | **Harvest:** winter barley, whole crop (forage harvesting / mowing) | −160 | −71 | −162 | −0.035 | −0.035 | +13 | 28 | 597 | 697 | 3.07 | 0.99 |
@@ -282,14 +290,14 @@ A dairy farm with a lot of silage: green rye + silage maize, vetch rye + silage 
 | Y4 May 5 | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0.008 | +3 | 21 | 607 | 796 | 2.94 |  |
 | Y4 May 6 | Slurry 30,000 l/ha | +120 | +51 | +150 | +0.061 | · | · | 141 | 658 | 946 | 3.00 |  |
 | Y4 Jun 10 | CAN 27 (27-0-0) 215 l/ha | +58 | · | · | · | −0.009 | +3 | 202 | 658 | 946 | 3.00 |  |
-| Y4 Sep 20 | **Harvest:** silage maize | −213 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 593 | 756 | 2.90 | 0.95 |
+| Y4 Sep 20 | **Chopping:** silage maize | −213 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 593 | 756 | 2.90 | 0.95 |
 | Y4 Oct 1 | Manure 14,000 l/ha | +98 | +24 | +59 | +0.067 | −0.006 | +2 | 100 | 618 | 814 | 2.96 |  |
 | Y4 Oct 3 | Potassium chloride 60 MOP (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 100 | 618 | 946 | 2.96 |  |
 | Y5 May 10 | **Harvest:** vetch rye | −80 | −45 | −155 | −0.070 | −0.026 | +9 | 30 | 573 | 791 | 2.86 | 0.97 |
 | Y5 May 12 | Slurry 30,000 l/ha | +120 | +51 | +150 | +0.061 | · | · | 150 | 624 | 941 | 2.92 |  |
 | Y5 May 15 | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 724 | 941 | 2.92 |  |
 | Y5 Jun 5 | Urea (46-0-0) 100 l/ha | +34 | · | · | · | −0.009 | +3 | 208 | 724 | 941 | 2.91 |  |
-| Y5 Oct 5 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.035 | +13 | 0 | 659 | 751 | 2.81 | 0.98 |
+| Y5 Oct 5 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.035 | +13 | 0 | 659 | 751 | 2.81 | 0.98 |
 | Y5 Oct 17 | Manure 25,000 l/ha | +175 | +44 | +105 | +0.120 | · | · | 175 | 702 | 856 | 2.93 |  |
 | Y5 Oct 19 | Potassium chloride 60 MOP (0-0-60) 300 l/ha | · | · | +198 | · | · | · | 175 | 702 | 1054 | 2.93 |  |
 | Y6 Jun 25 | **Harvest:** winter barley, whole crop (forage harvesting / mowing) | −160 | −71 | −162 | −0.035 | −0.035 | +13 | 28 | 631 | 892 | 2.86 | 0.96 |
@@ -318,7 +326,9 @@ Yearly balance (kg/ha, OM percentage points):
 
 The same crops and nitrogen doses as rotation D (potassium chloride 60 MOP after silage maize is 200 l/ha), but year 4 is alfalfa with 3 cuts on assumed cut dates (April 25, July 10, October 10). Precision Farming also gives alfalfa a nitrogen target (60 kg N, 60 kg removal per cut) but does not model nitrogen fixation. So the field gets 5,000 l/ha of slurry in spring, then 13,000, 13,000 and 22,000 l/ha after the cuts (the last one sized to the nitrogen target of the next green rye), and 300 l/ha of potassium chloride 60 MOP in spring. The cycle is 4 years, the example runs 8.
 
-![Rotation E: nitrogen, phosphorus, potassium and organic matter over 8 game years, with 4 highlights](images/rotation-e-en.svg)
+![Rotation E: nitrogen, phosphorus and potassium over 8 game years, with 3 highlights](images/rotation-e-en.svg)
+
+![Rotation E: yield potential per harvest, organic matter over 8 game years (start 3.25 %, end 3.24 %) and every fertilizer application](images/om-rotation-e-en.svg)
 
 **What to note**
 
@@ -339,14 +349,14 @@ The same crops and nitrogen doses as rotation D (potassium chloride 60 MOP after
 | Y1 May 5 | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0.008 | +3 | 32 | 573 | 600 | 3.16 |  |
 | Y1 May 6 | Slurry 30,000 l/ha | +120 | +51 | +150 | +0.061 | · | · | 152 | 624 | 750 | 3.22 |  |
 | Y1 Jun 10 | CAN 27 (27-0-0) 215 l/ha | +58 | · | · | · | −0.009 | +3 | 213 | 624 | 750 | 3.21 |  |
-| Y1 Sep 20 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 559 | 560 | 3.11 | 0.96 |
+| Y1 Sep 20 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 559 | 560 | 3.11 | 0.96 |
 | Y1 Oct 1 | Manure 14,000 l/ha | +98 | +24 | +59 | +0.067 | −0.006 | +2 | 100 | 583 | 619 | 3.17 |  |
 | Y1 Oct 3 | Potassium chloride 60 MOP (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 100 | 583 | 751 | 3.17 |  |
 | Y2 May 10 | **Harvest:** vetch rye | −80 | −45 | −155 | −0.070 | −0.026 | +9 | 30 | 538 | 596 | 3.08 | 0.96 |
 | Y2 May 12 | Slurry 30,000 l/ha | +120 | +51 | +150 | +0.061 | · | · | 150 | 589 | 746 | 3.14 |  |
 | Y2 May 15 | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 689 | 746 | 3.14 |  |
 | Y2 Jun 5 | Urea (46-0-0) 100 l/ha | +34 | · | · | · | −0.009 | +3 | 208 | 689 | 746 | 3.13 |  |
-| Y2 Oct 5 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.035 | +13 | 0 | 624 | 556 | 3.02 | 0.95 |
+| Y2 Oct 5 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.035 | +13 | 0 | 624 | 556 | 3.02 | 0.95 |
 | Y2 Oct 17 | Manure 25,000 l/ha | +175 | +44 | +105 | +0.120 | · | · | 175 | 668 | 661 | 3.14 |  |
 | Y2 Oct 19 | Potassium chloride 60 MOP (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 175 | 668 | 793 | 3.14 |  |
 | Y3 Jun 25 | **Harvest:** winter barley, whole crop (forage harvesting / mowing) | −160 | −71 | −162 | −0.035 | −0.035 | +13 | 28 | 597 | 631 | 3.07 | 0.99 |
@@ -362,14 +372,14 @@ The same crops and nitrogen doses as rotation D (potassium chloride 60 MOP after
 | Y5 May 5 | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0.008 | +3 | 24 | 637 | 716 | 3.15 |  |
 | Y5 May 6 | Slurry 30,000 l/ha | +120 | +51 | +150 | +0.061 | · | · | 144 | 688 | 866 | 3.21 |  |
 | Y5 Jun 10 | CAN 27 (27-0-0) 215 l/ha | +58 | · | · | · | −0.009 | +3 | 206 | 688 | 866 | 3.20 |  |
-| Y5 Sep 20 | **Harvest:** silage maize | −217 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 623 | 676 | 3.10 | 0.98 |
+| Y5 Sep 20 | **Chopping:** silage maize | −217 | −65 | −190 | −0.070 | −0.029 | +11 | 0 | 623 | 676 | 3.10 | 0.98 |
 | Y5 Oct 1 | Manure 14,000 l/ha | +98 | +24 | +59 | +0.067 | −0.006 | +2 | 100 | 648 | 734 | 3.17 |  |
 | Y5 Oct 3 | Potassium chloride 60 MOP (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 100 | 648 | 866 | 3.17 |  |
 | Y6 May 10 | **Harvest:** vetch rye | −80 | −45 | −155 | −0.070 | −0.026 | +9 | 30 | 603 | 711 | 3.07 | 0.99 |
 | Y6 May 12 | Slurry 30,000 l/ha | +120 | +51 | +150 | +0.061 | · | · | 150 | 654 | 861 | 3.13 |  |
 | Y6 May 15 | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 754 | 861 | 3.13 |  |
 | Y6 Jun 5 | Urea (46-0-0) 100 l/ha | +34 | · | · | · | −0.009 | +3 | 208 | 754 | 861 | 3.12 |  |
-| Y6 Oct 5 | **Harvest:** silage maize | −220 | −65 | −190 | −0.070 | −0.035 | +13 | 0 | 689 | 671 | 3.02 | 0.99 |
+| Y6 Oct 5 | **Chopping:** silage maize | −220 | −65 | −190 | −0.070 | −0.035 | +13 | 0 | 689 | 671 | 3.02 | 0.99 |
 | Y6 Oct 17 | Manure 25,000 l/ha | +175 | +44 | +105 | +0.120 | · | · | 175 | 733 | 776 | 3.14 |  |
 | Y6 Oct 19 | Potassium chloride 60 MOP (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 175 | 733 | 908 | 3.14 |  |
 | Y7 Jun 25 | **Harvest:** winter barley, whole crop (forage harvesting / mowing) | −160 | −71 | −162 | −0.035 | −0.035 | +13 | 28 | 662 | 746 | 3.07 | 0.99 |

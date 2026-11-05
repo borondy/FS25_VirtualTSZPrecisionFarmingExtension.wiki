@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1219" width="1200" height="1219" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="1219" rx="18" ry="18" fill="#ffffff" stroke="#d8d2c8" stroke-width="2"/>
+<text x="56" y="52" font-size="30" font-weight="700" fill="#2b2b2b">Organic matter on a dairy rotation with an alfalfa break</text>
+<text x="56" y="84" font-size="21" fill="#555555">Rotation E on loam: as D, plus manure after the barley and an alfalfa year</text>
+<text x="246.2" y="859.0" font-size="20" fill="#555555" text-anchor="middle">1</text>
+<rect x="302.5" y="145.0" width="112.5" height="986.0" fill="#f6f3ee"/>
+<text x="358.8" y="859.0" font-size="20" fill="#555555" text-anchor="middle">2</text>
+<text x="471.2" y="859.0" font-size="20" fill="#555555" text-anchor="middle">3</text>
+<rect x="527.5" y="145.0" width="112.5" height="986.0" fill="#f6f3ee"/>
+<text x="583.8" y="859.0" font-size="20" fill="#555555" text-anchor="middle">4</text>
+<text x="696.2" y="859.0" font-size="20" fill="#555555" text-anchor="middle">5</text>
+<rect x="752.5" y="145.0" width="112.5" height="986.0" fill="#f6f3ee"/>
+<text x="808.8" y="859.0" font-size="20" fill="#555555" text-anchor="middle">6</text>
+<text x="921.2" y="859.0" font-size="20" fill="#555555" text-anchor="middle">7</text>
+<rect x="977.5" y="145.0" width="112.5" height="986.0" fill="#f6f3ee"/>
+<text x="1033.8" y="859.0" font-size="20" fill="#555555" text-anchor="middle">8</text>
+<text x="640.0" y="885.0" font-size="19" fill="#777777" text-anchor="middle">game year</text>
+<text x="56" y="131" font-size="19" font-weight="700" fill="#2b2b2b">Yield potential at harvest, %</text>
+<circle cx="910.4" cy="125" r="6" fill="#9a9a9a"/>
+<text x="921.4" y="131" font-size="16" fill="#555555">no limit (≥ 99.5 %)</text>
+<circle cx="766.8" cy="125" r="6" fill="#2f8f5b"/>
+<text x="777.8" y="131" font-size="16" fill="#555555">organic matter</text>
+<circle cx="665.2" cy="125" r="6" fill="#d98a1f"/>
+<text x="676.2" y="131" font-size="16" fill="#555555">potassium</text>
+<circle cx="555.2" cy="125" r="6" fill="#8e5ab0"/>
+<text x="566.2" y="131" font-size="16" fill="#555555">phosphorus</text>
+<circle cx="462.0" cy="125" r="6" fill="#3b7dd8"/>
+<text x="473.0" y="131" font-size="16" fill="#555555">nitrogen</text>
+<line x1="190" x2="1090" y1="265.0" y2="265.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="271.0" font-size="18" fill="#555555" text-anchor="end">90</text>
+<line x1="190" x2="1090" y1="220.6" y2="220.6" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="226.6" font-size="18" fill="#555555" text-anchor="end">95</text>
+<line x1="190" x2="1090" y1="176.1" y2="176.1" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="182.1" font-size="18" fill="#555555" text-anchor="end">100</text>
+<line x1="190" x2="1090" y1="265" y2="265" stroke="#999999" stroke-width="2"/>
+<line x1="226.6" x2="226.6" y1="265" y2="237.1" stroke="#d98a1f" stroke-width="3"/>
+<circle cx="226.6" cy="237.1" r="7" fill="#ffffff" stroke="#d98a1f" stroke-width="4"/>
+<text x="226.6" y="224.1" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">93.1</text>
+<line x1="271.0" x2="271.0" y1="265" y2="214.5" stroke="#d98a1f" stroke-width="3"/>
+<circle cx="271.0" cy="214.5" r="7" fill="#ffffff" stroke="#d98a1f" stroke-width="4"/>
+<text x="271.0" y="201.5" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">95.7</text>
+<line x1="343.0" x2="343.0" y1="265" y2="216.0" stroke="#d98a1f" stroke-width="3"/>
+<circle cx="343.0" cy="216.0" r="7" fill="#ffffff" stroke="#d98a1f" stroke-width="4"/>
+<text x="343.0" y="203.0" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">95.5</text>
+<line x1="388.4" x2="388.4" y1="265" y2="220.1" stroke="#d98a1f" stroke-width="3"/>
+<circle cx="388.4" cy="220.1" r="7" fill="#ffffff" stroke="#d98a1f" stroke-width="4"/>
+<text x="388.4" y="207.1" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">95.1</text>
+<line x1="469.4" x2="469.4" y1="265" y2="187.0" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="469.4" cy="187.0" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="469.4" y="174.0" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.8</text>
+<line x1="563.2" x2="563.2" y1="265" y2="190.0" stroke="#2f8f5b" stroke-width="3"/>
+<circle cx="563.2" cy="190.0" r="7" fill="#ffffff" stroke="#2f8f5b" stroke-width="4"/>
+<text x="563.2" y="177.0" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.4</text>
+<line x1="586.8" x2="586.8" y1="265" y2="189.3" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="586.8" cy="189.3" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="586.8" y="157.3" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.5</text>
+<line x1="614.9" x2="614.9" y1="265" y2="187.6" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="614.9" cy="187.6" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="614.9" y="174.6" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.7</text>
+<line x1="676.6" x2="676.6" y1="265" y2="180.4" stroke="#9a9a9a" stroke-width="3"/>
+<circle cx="676.6" cy="180.4" r="7" fill="#ffffff" stroke="#9a9a9a" stroke-width="4"/>
+<text x="676.6" y="167.4" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">99.5</text>
+<line x1="721.0" x2="721.0" y1="265" y2="192.4" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="721.0" cy="192.4" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="721.0" y="179.4" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.2</text>
+<line x1="793.0" x2="793.0" y1="265" y2="187.2" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="793.0" cy="187.2" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="793.0" y="174.2" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.7</text>
+<line x1="838.4" x2="838.4" y1="265" y2="181.2" stroke="#2f8f5b" stroke-width="3"/>
+<circle cx="838.4" cy="181.2" r="7" fill="#ffffff" stroke="#2f8f5b" stroke-width="4"/>
+<text x="838.4" y="168.2" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">99.4</text>
+<line x1="919.4" x2="919.4" y1="265" y2="187.4" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="919.4" cy="187.4" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="919.4" y="174.4" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.7</text>
+<line x1="1013.2" x2="1013.2" y1="265" y2="190.4" stroke="#2f8f5b" stroke-width="3"/>
+<circle cx="1013.2" cy="190.4" r="7" fill="#ffffff" stroke="#2f8f5b" stroke-width="4"/>
+<text x="1013.2" y="177.4" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.4</text>
+<line x1="1036.8" x2="1036.8" y1="265" y2="189.6" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="1036.8" cy="189.6" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="1036.8" y="157.6" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.5</text>
+<line x1="1064.9" x2="1064.9" y1="265" y2="187.9" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="1064.9" cy="187.9" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="1064.9" y="174.9" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.7</text>
+<line x1="190" x2="1090" y1="486.0" y2="486.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="492.0" font-size="19" fill="#555555" text-anchor="end">3.0</text>
+<line x1="190" x2="1090" y1="426.0" y2="426.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="432.0" font-size="19" fill="#555555" text-anchor="end">3.2</text>
+<line x1="190" x2="1090" y1="366.0" y2="366.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="372.0" font-size="19" fill="#555555" text-anchor="end">3.4</text>
+<text transform="translate(128,573.0) rotate(-90)" font-size="19" fill="#777777" text-anchor="middle">organic matter, %</text>
+<line x1="190" x2="1090" y1="831.0" y2="831.0" stroke="#999999" stroke-width="2"/>
+<line x1="190" x2="1090" y1="426.0" y2="426.0" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="1098" y="424.0" font-size="17" fill="#666666">target</text>
+<text x="1098" y="443.0" font-size="17" fill="#666666">3.2 %</text>
+<polyline points="190.0,411.0 190.0,411.0 190.0,411.4 199.4,411.4 199.4,411.8 208.8,411.8 208.8,413.1 211.8,413.1 211.8,413.1 218.1,413.1 218.1,415.0 226.6,415.0 226.6,436.0 227.5,436.0 227.5,438.3 229.0,438.3 229.0,438.3 229.3,438.3 229.3,420.0 236.9,420.0 236.9,422.7 239.9,422.7 239.9,422.7 246.2,422.7 246.2,425.8 255.6,425.8 255.6,429.0 265.0,429.0 265.0,431.5 271.0,431.5 271.0,452.5 274.4,452.5 274.4,454.2 274.7,454.2 274.7,434.0 275.3,434.0 275.3,434.0 283.8,434.0 283.8,435.1 293.1,435.1 293.1,435.5 302.5,435.5 302.5,435.9 311.9,435.9 311.9,436.4 321.2,436.4 321.2,437.6 330.6,437.6 330.6,439.5 340.0,439.5 340.0,441.8 343.0,441.8 343.0,462.8 343.6,462.8 343.6,444.5 344.5,444.5 344.5,444.5 349.4,444.5 349.4,447.2 350.9,447.2 350.9,447.2 358.8,447.2 358.8,450.4 368.1,450.4 368.1,453.5 377.5,453.5 377.5,456.0 386.9,456.0 386.9,457.7 388.4,457.7 388.4,478.7 392.0,478.7 392.0,442.7 392.6,442.7 392.6,442.7 396.2,442.7 396.2,443.8 405.6,443.8 405.6,444.2 415.0,444.2 415.0,444.6 424.4,444.6 424.4,445.0 433.8,445.0 433.8,446.3 443.1,446.3 443.1,448.2 452.5,448.2 452.5,450.5 461.9,450.5 461.9,453.2 469.4,453.2 469.4,463.7 471.2,463.7 471.2,466.9 480.6,466.9 480.6,470.0 490.0,470.0 490.0,472.6 499.4,472.6 499.4,474.2 508.8,474.2 508.8,475.3 518.1,475.3 518.1,475.7 527.5,475.7 527.5,476.1 536.9,476.1 536.9,476.6 546.2,476.6 546.2,477.8 552.3,477.8 552.3,477.8 553.8,477.8 553.8,474.8 555.6,474.8 555.6,476.6 563.2,476.6 563.2,459.7 563.8,459.7 563.8,451.7 565.0,451.7 565.0,454.0 574.4,454.0 574.4,456.7 583.8,456.7 583.8,459.9 586.8,459.9 586.8,442.9 587.4,442.9 587.4,434.9 593.1,434.9 593.1,438.1 602.5,438.1 602.5,440.6 611.9,440.6 611.9,442.3 614.9,442.3 614.9,425.3 615.5,425.3 615.5,411.9 621.2,411.9 621.2,412.9 630.6,412.9 630.6,413.3 640.0,413.3 640.0,413.7 649.4,413.7 649.4,414.2 658.8,414.2 658.8,415.4 668.1,415.4 668.1,417.3 676.6,417.3 676.6,438.3 677.5,438.3 677.5,440.6 679.0,440.6 679.0,440.6 679.3,440.6 679.3,422.3 686.9,422.3 686.9,425.0 689.9,425.0 689.9,425.0 696.2,425.0 696.2,428.2 705.6,428.2 705.6,431.3 715.0,431.3 715.0,433.8 721.0,433.8 721.0,454.8 724.4,454.8 724.4,456.5 724.7,456.5 724.7,436.4 725.3,436.4 725.3,436.4 733.8,436.4 733.8,437.4 743.1,437.4 743.1,437.8 752.5,437.8 752.5,438.3 761.9,438.3 761.9,438.7 771.2,438.7 771.2,439.9 780.6,439.9 780.6,441.8 790.0,441.8 790.0,444.1 793.0,444.1 793.0,465.2 793.6,465.2 793.6,446.8 794.5,446.8 794.5,446.8 799.4,446.8 799.4,449.5 800.9,449.5 800.9,449.5 808.8,449.5 808.8,452.7 818.1,452.7 818.1,455.8 827.5,455.8 827.5,458.4 836.9,458.4 836.9,460.0 838.4,460.0 838.4,481.0 842.0,481.0 842.0,445.0 842.6,445.0 842.6,445.0 846.2,445.0 846.2,446.1 855.6,446.1 855.6,446.5 865.0,446.5 865.0,446.9 874.4,446.9 874.4,447.4 883.8,447.4 883.8,448.6 893.1,448.6 893.1,450.5 902.5,450.5 902.5,452.8 911.9,452.8 911.9,455.6 919.4,455.6 919.4,466.0 921.2,466.0 921.2,469.2 930.6,469.2 930.6,472.4 940.0,472.4 940.0,474.9 949.4,474.9 949.4,476.6 958.8,476.6 958.8,477.6 968.1,477.6 968.1,478.0 977.5,478.0 977.5,478.5 986.9,478.5 986.9,478.9 996.2,478.9 996.2,480.1 1002.3,480.1 1002.3,480.1 1003.8,480.1 1003.8,477.1 1005.6,477.1 1005.6,479.0 1013.2,479.0 1013.2,462.0 1013.8,462.0 1013.8,454.0 1015.0,454.0 1015.0,456.3 1024.4,456.3 1024.4,459.1 1033.8,459.1 1033.8,462.2 1036.8,462.2 1036.8,445.2 1037.4,445.2 1037.4,437.3 1043.1,437.3 1043.1,440.4 1052.5,440.4 1052.5,442.9 1061.9,442.9 1061.9,444.6 1064.9,444.6 1064.9,427.6 1065.5,427.6 1065.5,414.2" fill="none" stroke="#a8641a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="226.6" y1="444.0" x2="226.6" y2="753.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="271.0" y1="460.5" x2="271.0" y2="691.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="343.0" y1="470.8" x2="343.0" y2="629.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="388.4" y1="486.7" x2="388.4" y2="567.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="469.4" y1="471.7" x2="469.4" y2="505.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="563.2" y1="467.7" x2="563.2" y2="629.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="586.8" y1="450.9" x2="586.8" y2="691.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="614.9" y1="433.3" x2="614.9" y2="753.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="676.6" y1="446.3" x2="676.6" y2="753.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="721.0" y1="462.8" x2="721.0" y2="691.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="793.0" y1="473.2" x2="793.0" y2="629.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="838.4" y1="489.0" x2="838.4" y2="567.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="919.4" y1="474.0" x2="919.4" y2="505.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="1013.2" y1="470.0" x2="1013.2" y2="629.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="1036.8" y1="453.2" x2="1036.8" y2="567.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="1064.9" y1="435.6" x2="1064.9" y2="505.0" stroke="#7a7a7a" stroke-width="1.8"/>
+<rect x="214.6" y="753.0" width="120.7" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="274.9" y="775.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">green rye</text>
+<text x="274.9" y="799.0" font-size="16" fill="#2b2b2b" text-anchor="middle">harvest −0.07</text>
+<rect x="259.0" y="691.0" width="128.6" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="323.3" y="713.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">silage maize</text>
+<text x="323.3" y="737.0" font-size="16" fill="#2b2b2b" text-anchor="middle">chopping −0.07</text>
+<rect x="282.7" y="629.0" width="120.7" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="343.0" y="651.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">vetch rye</text>
+<text x="343.0" y="675.0" font-size="16" fill="#2b2b2b" text-anchor="middle">harvest −0.07</text>
+<rect x="376.4" y="567.0" width="128.6" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="440.7" y="589.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">silage maize</text>
+<text x="440.7" y="613.0" font-size="16" fill="#2b2b2b" text-anchor="middle">chopping −0.07</text>
+<rect x="393.3" y="505.0" width="152.3" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="469.4" y="527.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">whole-crop barley</text>
+<text x="469.4" y="551.0" font-size="16" fill="#2b2b2b" text-anchor="middle">chopping −0.03</text>
+<rect x="501.9" y="629.0" width="73.3" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="538.5" y="651.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">alfalfa</text>
+<text x="538.5" y="675.0" font-size="16" fill="#2b2b2b" text-anchor="middle">+0.06</text>
+<rect x="525.5" y="691.0" width="73.3" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="562.1" y="713.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">alfalfa</text>
+<text x="562.1" y="737.0" font-size="16" fill="#2b2b2b" text-anchor="middle">+0.06</text>
+<rect x="578.2" y="753.0" width="73.3" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="614.9" y="775.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">alfalfa</text>
+<text x="614.9" y="799.0" font-size="16" fill="#2b2b2b" text-anchor="middle">+0.06</text>
+<rect x="664.6" y="753.0" width="120.7" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="724.9" y="775.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">green rye</text>
+<text x="724.9" y="799.0" font-size="16" fill="#2b2b2b" text-anchor="middle">harvest −0.07</text>
+<rect x="709.0" y="691.0" width="128.6" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="773.3" y="713.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">silage maize</text>
+<text x="773.3" y="737.0" font-size="16" fill="#2b2b2b" text-anchor="middle">chopping −0.07</text>
+<rect x="732.7" y="629.0" width="120.7" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="793.0" y="651.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">vetch rye</text>
+<text x="793.0" y="675.0" font-size="16" fill="#2b2b2b" text-anchor="middle">harvest −0.07</text>
+<rect x="826.4" y="567.0" width="128.6" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="890.7" y="589.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">silage maize</text>
+<text x="890.7" y="613.0" font-size="16" fill="#2b2b2b" text-anchor="middle">chopping −0.07</text>
+<rect x="843.3" y="505.0" width="152.3" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="919.4" y="527.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">whole-crop barley</text>
+<text x="919.4" y="551.0" font-size="16" fill="#2b2b2b" text-anchor="middle">chopping −0.03</text>
+<rect x="976.5" y="629.0" width="73.3" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="1013.2" y="651.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">alfalfa</text>
+<text x="1013.2" y="675.0" font-size="16" fill="#2b2b2b" text-anchor="middle">+0.06</text>
+<rect x="1024.8" y="567.0" width="73.3" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="1061.4" y="589.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">alfalfa</text>
+<text x="1061.4" y="613.0" font-size="16" fill="#2b2b2b" text-anchor="middle">+0.06</text>
+<rect x="1052.9" y="505.0" width="73.3" height="54" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="1089.5" y="527.0" font-size="16" font-weight="700" fill="#2b2b2b" text-anchor="middle">alfalfa</text>
+<text x="1089.5" y="551.0" font-size="16" fill="#2b2b2b" text-anchor="middle">+0.06</text>
+<circle cx="226.6" cy="436.0" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="271.0" cy="452.5" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="343.0" cy="462.8" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="388.4" cy="478.7" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="469.4" cy="463.7" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="563.2" cy="459.7" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="586.8" cy="442.9" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="614.9" cy="425.3" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="676.6" cy="438.3" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="721.0" cy="454.8" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="793.0" cy="465.2" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="838.4" cy="481.0" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="919.4" cy="466.0" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="1013.2" cy="462.0" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="1036.8" cy="445.2" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="1064.9" cy="427.6" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="190.0" cy="411.0" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<circle cx="1065.5" cy="414.2" r="7" fill="#ffffff" stroke="#a8641a" stroke-width="4"/>
+<rect x="202" y="319" width="151.2" height="34" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="214" y="342" font-size="20" font-weight="700" fill="#2b2b2b">start 3.25 %</text>
+<line x1="190.0" y1="403.0" x2="202.0" y2="353" stroke="#7a7a7a" stroke-width="1.8"/>
+<line x1="1065.5" y1="406.2" x2="1065.5" y2="378" stroke="#7a7a7a" stroke-width="1.8"/>
+<rect x="660.4" y="319" width="429.6" height="59" rx="8" fill="#ffffff" stroke="#c9c2b6" stroke-width="1.5"/>
+<text x="1080" y="343" font-size="20" font-weight="700" fill="#2b2b2b" text-anchor="end">end 3.24 %</text>
+<text x="1080" y="368" font-size="20" fill="#2b2b2b" text-anchor="end">−0.01 percentage points in 8 game years</text>
+<text x="56" y="907.0" font-size="19" font-weight="700" fill="#2b2b2b">Fertilizer applications (kg/ha; manure, slurry and digestate in 1000 l/ha)</text>
+<line x1="190" x2="1090" y1="936.0" y2="936.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="942.0" font-size="17" fill="#555555" text-anchor="end">Slurry</text>
+<text x="239.3" y="941.0" font-size="14" fill="#2b2b2b" text-anchor="start">30</text>
+<text x="353.6" y="941.0" font-size="14" fill="#2b2b2b" text-anchor="start">30</text>
+<text x="543.8" y="941.0" font-size="14" fill="#2b2b2b" text-anchor="end">5</text>
+<text x="563.8" y="926.0" font-size="14" fill="#2b2b2b" text-anchor="middle">13</text>
+<text x="587.4" y="926.0" font-size="14" fill="#2b2b2b" text-anchor="middle">13</text>
+<text x="625.5" y="941.0" font-size="14" fill="#2b2b2b" text-anchor="start">22</text>
+<text x="689.3" y="941.0" font-size="14" fill="#2b2b2b" text-anchor="start">30</text>
+<text x="803.6" y="941.0" font-size="14" fill="#2b2b2b" text-anchor="start">30</text>
+<text x="993.8" y="941.0" font-size="14" fill="#2b2b2b" text-anchor="end">5</text>
+<text x="1013.8" y="926.0" font-size="14" fill="#2b2b2b" text-anchor="middle">13</text>
+<text x="1037.4" y="926.0" font-size="14" fill="#2b2b2b" text-anchor="middle">13</text>
+<text x="1075.5" y="941.0" font-size="14" fill="#2b2b2b" text-anchor="start">22</text>
+<circle cx="229.3" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="343.6" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="553.8" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="563.8" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="587.4" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="615.5" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="679.3" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="793.6" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="1003.8" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="1013.8" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="1037.4" cy="936.0" r="6" fill="#7a5a2a"/>
+<circle cx="1065.5" cy="936.0" r="6" fill="#7a5a2a"/>
+<line x1="190" x2="1090" y1="966.0" y2="966.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="972.0" font-size="17" fill="#555555" text-anchor="end">Manure</text>
+<text x="284.7" y="971.0" font-size="14" fill="#2b2b2b" text-anchor="start">14</text>
+<text x="402.0" y="971.0" font-size="14" fill="#2b2b2b" text-anchor="start">25</text>
+<text x="734.7" y="971.0" font-size="14" fill="#2b2b2b" text-anchor="start">14</text>
+<text x="852.0" y="971.0" font-size="14" fill="#2b2b2b" text-anchor="start">25</text>
+<circle cx="274.7" cy="966.0" r="6" fill="#7a5a2a"/>
+<circle cx="392.0" cy="966.0" r="6" fill="#7a5a2a"/>
+<circle cx="724.7" cy="966.0" r="6" fill="#7a5a2a"/>
+<circle cx="842.0" cy="966.0" r="6" fill="#7a5a2a"/>
+<line x1="190" x2="1090" y1="996.0" y2="996.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="1002.0" font-size="17" fill="#555555" text-anchor="end">CAN 27</text>
+<text x="211.8" y="986.0" font-size="14" fill="#2b2b2b" text-anchor="middle">250</text>
+<text x="249.9" y="1001.0" font-size="14" fill="#2b2b2b" text-anchor="start">215</text>
+<text x="699.9" y="1001.0" font-size="14" fill="#2b2b2b" text-anchor="start">215</text>
+<circle cx="211.8" cy="996.0" r="6" fill="#3b7dd8"/>
+<circle cx="239.9" cy="996.0" r="6" fill="#3b7dd8"/>
+<circle cx="689.9" cy="996.0" r="6" fill="#3b7dd8"/>
+<line x1="190" x2="1090" y1="1026.0" y2="1026.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="1032.0" font-size="17" fill="#555555" text-anchor="end">Urea 46</text>
+<text x="360.9" y="1031.0" font-size="14" fill="#2b2b2b" text-anchor="start">100</text>
+<text x="810.9" y="1031.0" font-size="14" fill="#2b2b2b" text-anchor="start">100</text>
+<circle cx="350.9" cy="1026.0" r="6" fill="#3b7dd8"/>
+<circle cx="800.9" cy="1026.0" r="6" fill="#3b7dd8"/>
+<line x1="190" x2="1090" y1="1056.0" y2="1056.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="1062.0" font-size="17" fill="#555555" text-anchor="end">NPK 8-24-24</text>
+<text x="239.0" y="1061.0" font-size="14" fill="#2b2b2b" text-anchor="start">200</text>
+<text x="689.0" y="1061.0" font-size="14" fill="#2b2b2b" text-anchor="start">200</text>
+<circle cx="229.0" cy="1056.0" r="6" fill="#2a9d8f"/>
+<circle cx="679.0" cy="1056.0" r="6" fill="#2a9d8f"/>
+<line x1="190" x2="1090" y1="1086.0" y2="1086.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="1092.0" font-size="17" fill="#555555" text-anchor="end">MAP 11-52</text>
+<text x="354.5" y="1091.0" font-size="14" fill="#2b2b2b" text-anchor="start">200</text>
+<text x="804.5" y="1091.0" font-size="14" fill="#2b2b2b" text-anchor="start">200</text>
+<circle cx="344.5" cy="1086.0" r="6" fill="#8e5ab0"/>
+<circle cx="794.5" cy="1086.0" r="6" fill="#8e5ab0"/>
+<line x1="190" x2="1090" y1="1116.0" y2="1116.0" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="1122.0" font-size="17" fill="#555555" text-anchor="end">Potash 60</text>
+<text x="285.3" y="1121.0" font-size="14" fill="#2b2b2b" text-anchor="start">200</text>
+<text x="402.6" y="1121.0" font-size="14" fill="#2b2b2b" text-anchor="start">200</text>
+<text x="562.3" y="1121.0" font-size="14" fill="#2b2b2b" text-anchor="start">300</text>
+<text x="735.3" y="1121.0" font-size="14" fill="#2b2b2b" text-anchor="start">200</text>
+<text x="852.6" y="1121.0" font-size="14" fill="#2b2b2b" text-anchor="start">200</text>
+<text x="1012.3" y="1121.0" font-size="14" fill="#2b2b2b" text-anchor="start">300</text>
+<circle cx="275.3" cy="1116.0" r="6" fill="#d98a1f"/>
+<circle cx="392.6" cy="1116.0" r="6" fill="#d98a1f"/>
+<circle cx="552.3" cy="1116.0" r="6" fill="#d98a1f"/>
+<circle cx="725.3" cy="1116.0" r="6" fill="#d98a1f"/>
+<circle cx="842.6" cy="1116.0" r="6" fill="#d98a1f"/>
+<circle cx="1002.3" cy="1116.0" r="6" fill="#d98a1f"/>
+<text x="56" y="1171" font-size="17" fill="#777777">OM changes are 6 times the real-world annual value per game year (timeScale 6); on the server 6 game years ≈ 1 real year. Simulation</text>
+<text x="56" y="1195" font-size="17" fill="#777777">with typical yields, not an in-game measurement.</text>
+</svg>

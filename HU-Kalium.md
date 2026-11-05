@@ -7,7 +7,7 @@
 
 ## Dióhéjban
 
-A kálium a nagy tömegű, zöld növények tápanyaga: a siló, a cukorrépa és a burgonya sokat visz el belőle, a gabona keveset. A mod egy külön K₂O térképet vezet a mezőidről (kg K₂O/ha). Minden aratás levon belőle, a trágya és a kálitartalmú műtrágya visszaadja, és a cél fölötti rész lassan kimosódik. Ha a talaj kevés káliumot tartalmaz az adott növényhez, a hozam csökken. Ezért érdemes a térképet nézni: a siló kukorica után a kálium fogy a leggyorsabban.
+A kálium a nagy tömegű, zöld növények tápanyaga: a siló, a cukorrépa és a burgonya sokat visz el belőle, a gabona keveset. A mod egy külön K₂O térképet vezet a mezőidről (kg K₂O/ha). Minden aratás levon belőle, a trágya és a kálitartalmú műtrágya visszaadja, és a cél fölötti rész lassan kimosódik. Ha a talaj kevés káliumot tartalmaz az adott növényhez, a hozam csökken. Ezért érdemes a térképet nézni: a silókukorica után a kálium fogy a leggyorsabban.
 
 ## Mit tesz a hozammal?
 
@@ -34,7 +34,7 @@ A K-igényes növénynek magasabb talajszint kell, mint a gabonának. A mod ezé
 | Őszi búza | 522 | 722 | 762 | 842 |
 | Repce | 515 | 715 | 755 | 835 |
 | Cukorrépa | ≈ 588 | ≈ 788 | ≈ 828 | ≈ 908 |
-| Siló kukorica | 595 | 795 | 835 | 915 |
+| Silókukorica | 595 | 795 | 835 | 915 |
 | Burgonya | 620 | 820 | 860 | 940 |
 
 A hozamszámítás ezt a növényhez tartozó célt használja: ugyanaz a K-szint a búzának elég lehet, a burgonyának már kevés.
@@ -54,7 +54,7 @@ A tényező a tényleges K és a növény célja közti különbségtől függ. 
 | +400 kg | 0,97 |
 | +600 kg vagy több | 0,95 |
 
-Példa: vályogon siló kukorica alatt a cél 835, a térkép 700. A különbség −135 kg, a tényező kb. 0,93.
+Példa: vályogon silókukorica alatt a cél 835, a térkép 700. A különbség −135 kg, a tényező kb. 0,93.
 
 A cél fölötti enyhe büntetés (a +400 kg-nál 0,97, a +600 kg-nál 0,95) játékegyensúlyi szabály, kis valós alappal (a sok K akadályozza a magnézium felvételét). A mérték becslés, nincs rá mért adat. A tényezők számítás szinten ellenőrzöttek (`vtszSelfTest`), játékban az aratási hozamtényezőt még nem próbáltuk ki.
 
@@ -108,9 +108,9 @@ Az aratás (vagy kaszálás, vágásonként) levonja a K-t, és az elvonás **k�
 | Napraforgó | 84 | |
 | Cukorrépa | 175 | |
 | Burgonya | 240 | |
-| Siló kukorica | 190 | |
-| Zöld rozs | 150 | |
-| Bükköny-rozs | 155 | |
+| Silókukorica | 190 | |
+| Zöldrozs | 150 | |
+| Rozsos bükköny | 155 | |
 | Fű (vágásonként) | 87 | |
 | Lucerna (vágásonként) | 93 | |
 
@@ -131,10 +131,10 @@ A teljes lista a gabonákkal, a hüvelyesekkel és a többi növénnyel:
 | Tritikálé | 36 | +73 |
 | Tönköly | 28 | +56 |
 | Kukorica | 55 | |
-| Siló kukorica | 190 | |
+| Silókukorica | 190 | |
 | Cirok (becslés) | 170 | |
-| Zöld rozs | 150 | |
-| Bükköny-rozs | 155 | |
+| Zöldrozs | 150 | |
+| Rozsos bükköny | 155 | |
 | Repce | 30 | |
 | Napraforgó | 84 | |
 | Cukorrépa | 175 | |
@@ -173,7 +173,7 @@ A kimosódás számítása ellenőrzött (`vtszSelfTest`), játékban még nem p
 
 ### Növényfüggő cél
 
-Lásd fent. Gyakorlatban: siló kukorica vagy burgonya előtt nézd meg a növény célját, nem a talajtípusét, mert a hozam ahhoz viszonyítódik. A mod súgója is kiírja (ESC › Súgó › VirtualTSZ tápanyagok › Növények tápanyagigénye; a súgóoldal játékbeli ellenőrzése még hátravan).
+Lásd fent. Gyakorlatban: silókukorica vagy burgonya előtt nézd meg a növény célját, nem a talajtípusét, mert a hozam ahhoz viszonyítódik. A mod súgója is kiírja (ESC › Súgó › VirtualTSZ tápanyagok › Növények tápanyagigénye; a súgóoldal játékbeli ellenőrzése még hátravan).
 
 ### A Kálisó klórtartalma
 
@@ -185,10 +185,10 @@ A K térkép legfeljebb **1240 kg K₂O/ha**-t tárol. Ami ezen felül kerülne 
 
 ## Tippek
 
-- Siló kukorica után számolj: a tipikus aratás 190 kg K₂O-t visz el, ez kb. 290 l/ha Kálisó. A hígtrágya csak kb. 125 kg-ot ad vissza 25 000 l/ha-nál.
+- Silókukorica után számolj: a tipikus szecskázás 190 kg K₂O-t visz el, ez kb. 290 l/ha Kálisó. A hígtrágya csak kb. 125 kg-ot ad vissza 25 000 l/ha-nál.
 - Ha a szalmát nem kell lehordani, aprítsd: a búzánál 90, az árpánál 120 kg K₂O/ha marad a földön.
 - Könnyű talajon (agyagos homok, homokos vályog) ne építs a cél fölé: ott mosódik ki a legtöbb.
-- K-igényes növény (burgonya, cukorrépa, siló kukorica) előtt emeld a szintet a növény céljára, nem csak a talajtípuséra.
+- K-igényes növény (burgonya, cukorrépa, silókukorica) előtt emeld a szintet a növény céljára, nem csak a talajtípuséra.
 - Ha a Kálisó 450 l/ha-s korlátja szűk, osszd két menetre, vagy használj Patentkalit.
 
 ## Lásd még

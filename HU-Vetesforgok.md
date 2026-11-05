@@ -13,10 +13,10 @@
 
 | Forgó | Gazdaság | Hossz |
 |---|---|---|
-| A | állattartó, silóforgó, szilárd trágya siló kukorica után | 5 év |
+| A | állattartó, silóforgó, szilárd trágya silókukorica után | 5 év |
 | B | állat nélküli szántóföldi gazdaság, csak műtrágya, szalma lehordva | 4 év |
-| C | tejelő, trágya és hígtrágya siló kukorica után | 4 év |
-| D | tehenészet, silóforgó, trágya minden siló kukorica után | 6 év |
+| C | tejelő, trágya és hígtrágya silókukorica után | 4 év |
+| D | tehenészet, silóforgó, trágya minden silókukorica után | 6 év |
 | E | tehenészet, mint D, de lucernás szünettel | 8 év |
 
 Ezek **szimulációk tipikus hozamokkal**, nem játékbeli mérések. Egyetlen módját mutatják a gazdálkodásnak, nem az egyetlen jót: a konkrét adagok azt szemléltetik, mire figyelj, nem előírások. A számok mögötti szabályok (elvonás, lebomlás, hozamtényezők) számítási szinten a mod önellenőrzésével (`vtszSelfTest`) ellenőrizhetők.
@@ -45,16 +45,16 @@ A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves
 
 - Az **év** a betakarítás éve. Az őszi vetésű növényt az előző őszön vetették, a táblázat csak a kijuttatásokat és az aratásokat sorolja.
 - A **Δ** oszlopok a művelet hatása, a következő oszlopok a művelet *utáni* szintek (a mező átlaga, zaj nélkül; a zaj miatt a mezőn belül a kezdőérték foszforban kb. ±110, káliumban ±140 kg/ha-ral szór).
-- **Szerves trágya (A, C, D, E):** az állattartó telepen a szilárd trágya és a hígtrágya korlátlanul áll rendelkezésre, ezért minden siló kukorica aratása után trágya megy a földre. A mennyiséget a **következő növény nitrogéncélja** szabja meg, mert a trágya nitrogénje (szilárd 7, hígtrágya 4 kg N / 1000 l) a túltrágyázás büntetését hozza. Hígtrágyából ugyanahhoz a nitrogénhez több kell, és kevesebb szerves anyagot ad. A B forgó tisztán műtrágyás. A foszfor- és káliumműtrágya csak a trágya után megmaradó hiányt pótolja.
+- **Szerves trágya (A, C, D, E):** az állattartó telepen a szilárd trágya és a hígtrágya korlátlanul áll rendelkezésre, ezért minden silókukorica szecskázása után trágya megy a földre. A mennyiséget a **következő növény nitrogéncélja** szabja meg, mert a trágya nitrogénje (szilárd 7, hígtrágya 4 kg N / 1000 l) a túltrágyázás büntetését hozza. Hígtrágyából ugyanahhoz a nitrogénhez több kell, és kevesebb szerves anyagot ad. A B forgó tisztán műtrágyás. A foszfor- és káliumműtrágya csak a trágya után megmaradó hiányt pótolja.
 - **Időskála:** az OM-oszlopok `timeScale` 6-tal számolnak: játékévenként minden OM-változás a valós éves érték 6-szorosa, a szerveren kb. 6 játékév = 1 valós év. A foszfor, a kálium és a nitrogén nem skálázott.
 - **Hozamtényező** = min(P-tényező, K-tényező) × OM-tényező × N-tényező az aratás előtti szintből. Az N-tényező a PF görbéje: 1,00 az N-célnál, −10 kg-nál 0,95, −40-nél 0,82, +20-nál 0,98, +40-nél 0,96, +60-nál 0,92, +120-nál 0,82 (a különbség az aratás előtti nitrogén és a növény N-célja). A K-tényező a növény K-céljához viszonyít: talajcél + 0,5 × a növény K-elvonása.
-- **Növényi K-célok** (ezek a K 740 talajcélnál magasabbak): siló kukorica 835, zöld rozs 815, bükköny-rozs 818, napraforgó 782, lucerna 787, lóbab 768, kukorica 768, őszi búza 762, őszi árpa 761, repce 755.
+- **Növényi K-célok** (ezek a K 740 talajcélnál magasabbak): silókukorica 835, zöldrozs 815, rozsos bükköny 818, napraforgó 782, lucerna 787, lóbab 768, kukorica 768, őszi búza 762, őszi árpa 761, repce 755.
 - **OM-lebomlás és nitrogén-felszabadulás:** a hónap első napján történik, a táblázatban a következő művelet sorában jelenik meg (az előző sor óta kezdődött hónapok összege). A **ΔN** kijuttatásnál a névleges adag nitrogénje, aratásnál a tényleges változás (a nitrogén nem mehet 0 alá).
-- **Nitrogén:** a PF nitrogéntérképe szerinti számítás. Az N-cél és az elvonás a Szalók `map.xml`-ből való (3-as talajtípus, kg N/ha, cél / elvonás): zöld rozs 100/100, siló kukorica 220/220, bükköny-rozs 100/80, kukorica 220/215, őszi árpa 180/160, őszi búza 200/180, repce 200/140, napraforgó 160/140, lóbab 60/20, lucerna 60/60 (kaszálásonként). Ha a kombájn aprítja a szalmát vagy a szárat (nincs lehordás), a PF +25 kg N-t ad vissza. A szecskázás és a kasza nem ad nitrogént. A műtrágya nitrogénje pontos, a szerves trágyáké a PF értéke (trágya 7, hígtrágya 4, fermentált 5,5 kg N / 1000 l). A PF automatikus nitrogénadagolását a táblázat nem modellezi.
+- **Nitrogén:** a PF nitrogéntérképe szerinti számítás. Az N-cél és az elvonás a Szalók `map.xml`-ből való (3-as talajtípus, kg N/ha, cél / elvonás): zöldrozs 100/100, silókukorica 220/220, rozsos bükköny 100/80, kukorica 220/215, őszi árpa 180/160, őszi búza 200/180, repce 200/140, napraforgó 160/140, lóbab 60/20, lucerna 60/60 (kaszálásonként). Ha a kombájn aprítja a szalmát vagy a szárat (nincs lehordás), a PF +25 kg N-t ad vissza. A szecskázás és a kasza nem ad nitrogént. A műtrágya nitrogénje pontos, a szerves trágyáké a PF értéke (trágya 7, hígtrágya 4, fermentált 5,5 kg N / 1000 l). A PF automatikus nitrogénadagolását a táblázat nem modellezi.
 - A talajból felszabaduló nitrogén (OM-mineralizáció) a „N talajból” oszlopban látszik. A példák nitrogénadagjait úgy állítottuk be, hogy a nitrogén az aratáskor a növény célja körül legyen (−10…+25 kg).
 - Az OM-ban a lebomlás szerepel (−0,070 %-pont/játékév vályogon, évszakos súlyokkal); a foszfor nem mosódik ki.
 - Nincs talajművelés-függő OM-lebomlás és nincs nitrogénveszteség. A hozam csak a mod és a PF nitrogéntényezőit tartalmazza, a PF gyom-, művelés- és egyéb tényezői nincsenek benne.
-- **Aratási dátumok:** a Szalók növekedési ablakán belül vannak (az őszi árpa és a repce június végéig aratható, az őszi búza június–július, a lóbab május–július, a siló kukorica szeptembertől novemberig). A hónapon belüli nap csak a sorrendet adja.
+- **Aratási dátumok:** a Szalók növekedési ablakán belül vannak (az őszi árpa és a repce június végéig aratható, az őszi búza június–július, a lóbab május–július, a silókukorica szeptembertől novemberig). A hónapon belüli nap csak a sorrendet adja.
 - **Lucerna:** a PF nitrogéntérképe célt ad neki (60 kg N, kaszálásonként 60 kg elvonás), a nitrogénkötést nem modellezi; a kaszálásonkénti hígtrágya ezt pótolja.
 
 </details>
@@ -63,16 +63,18 @@ A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves
 
 ### A. forgó: állattartó silóforgó
 
-Állattartó jellegű, nagy tömegű silótermesztés: zöld rozs + siló kukorica, bükköny-rozs + kukorica, őszi árpa, repce. Mindkét siló kukorica után szilárd trágya megy ki, az őszi árpa szalmáját aprítják. Az 1. év megismétlődik az 5. évben, így látszik, hogy a forgó zárul-e.
+Állattartó jellegű, nagy tömegű silótermesztés: zöldrozs + silókukorica, rozsos bükköny + kukorica, őszi árpa, repce. Mindkét silókukorica után szilárd trágya megy ki, az őszi árpa szalmáját aprítják. Az 1. év megismétlődik az 5. évben, így látszik, hogy a forgó zárul-e.
 
-![A. forgó: nitrogén, foszfor, kálium és szerves anyag 5 játékéven át, 4 kiemeléssel](images/rotation-a-hu.svg)
+![A. forgó: nitrogén, foszfor és kálium 5 játékéven át, 3 kiemeléssel](images/rotation-a-hu.svg)
+
+![A. forgó: hozampotenciál aratásonként, szerves anyag 5 játékéven át (kezdőérték 3,25 %, végérték 3,11 %) és minden trágyázás](images/om-rotation-a-hu.svg)
 
 **Mire figyelj**
 
 - A szerves anyag 3,25 %-ról 3,11 %-ra csökken 5 év alatt. A silóévek a legrosszabbak (az 1. évben −0,09, az 5. évben −0,10 %-pont), a szemes kukorica szára, az aprított árpaszalma és a repce ezt csak részben pótolja.
-- A siló kukorica utáni 14 000 l/ha szilárd trágya +98 kg N, +24 kg P₂O₅, +59 kg K₂O és +0,067 %-pont OM. Több nem fér bele: az adag a következő bükköny-rozs nitrogéncéljához (100 kg N) van méretezve, és a +120 kg/ha-os túltrágyázás csak 0,82-es hozamtényezőt adna.
-- A legtöbb műtrágya-menetet a kálium adja: a Kálisó 60 adagja az első siló kukorica után 300, a kukorica után 150, az 5. évben 100 l/ha. A kálium év végén 792 és 899 kg/ha között van.
-- A legrosszabb hozamtényező 0,93 az 1. évben (zöld rozs): a kezdő K₂O (700) a növény K-célja (815) alatt van. A 2. évben 0,97, utána 0,98–0,99.
+- A silókukorica utáni 14 000 l/ha szilárd trágya +98 kg N, +24 kg P₂O₅, +59 kg K₂O és +0,067 %-pont OM. Több nem fér bele: az adag a következő rozsos bükköny nitrogéncéljához (100 kg N) van méretezve, és a +120 kg/ha-os túltrágyázás csak 0,82-es hozamtényezőt adna.
+- A legtöbb műtrágya-menetet a kálium adja: a Kálisó 60 adagja az első silókukorica után 300, a kukorica után 150, az 5. évben 100 l/ha. A kálium év végén 792 és 899 kg/ha között van.
+- A legrosszabb hozamtényező 0,93 az 1. évben (zöldrozs): a kezdő K₂O (700) a növény K-célja (815) alatt van. A 2. évben 0,97, utána 0,98–0,99.
 
 <details>
 <summary>Műveletek és éves mérleg (a szimulációból)</summary>
@@ -82,14 +84,14 @@ A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves
 | Idő | Művelet | ΔN | ΔP₂O₅ | ΔK₂O | ΔOM | OM lebomlás | N talajból | N | P₂O₅ | K₂O | OM % | Hozamtényező |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 1. év márc. 10. | Pétisó 27 (27-0-0) 250 l/ha | +68 | · | · | · | −0,007 | +3 | 110 | 562 | 700 | 3,24 |  |
-| 1. év ápr. 28. | **Aratás:** zöld rozs | −100 | −40 | −150 | −0,070 | −0,006 | +2 | 12 | 522 | 550 | 3,17 | 0,93 |
+| 1. év ápr. 28. | **Aratás:** zöldrozs | −100 | −40 | −150 | −0,070 | −0,006 | +2 | 12 | 522 | 550 | 3,17 | 0,93 |
 | 1. év ápr. 30. | Hígtrágya 25 000 l/ha | +100 | +42 | +125 | +0,051 | · | · | 112 | 565 | 675 | 3,22 |  |
 | 1. év máj. 5. | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0,008 | +3 | 132 | 615 | 725 | 3,21 |  |
 | 1. év jún. 10. | Pétisó 27 (27-0-0) 300 l/ha | +81 | · | · | · | −0,009 | +3 | 216 | 615 | 725 | 3,20 |  |
-| 1. év szept. 20. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 550 | 535 | 3,10 | 0,94 |
+| 1. év szept. 20. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 550 | 535 | 3,10 | 0,94 |
 | 1. év okt. 1. | Trágya 14 000 l/ha | +98 | +24 | +59 | +0,067 | −0,006 | +2 | 100 | 575 | 594 | 3,16 |  |
 | 1. év okt. 2. | Kálisó 60 (0-0-60) 300 l/ha | · | · | +198 | · | · | · | 100 | 575 | 792 | 3,16 |  |
-| 2. év máj. 10. | **Aratás:** bükköny-rozs | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 530 | 637 | 3,07 | 0,97 |
+| 2. év máj. 10. | **Aratás:** rozsos bükköny | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 530 | 637 | 3,07 | 0,97 |
 | 2. év máj. 12. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 150 | 581 | 787 | 3,13 |  |
 | 2. év máj. 15. | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 681 | 787 | 3,13 |  |
 | 2. év jún. 5. | Karbamid (46-0-0) 100 l/ha | +34 | · | · | · | −0,009 | +3 | 208 | 681 | 787 | 3,12 |  |
@@ -103,11 +105,11 @@ A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves
 | 4. év jún. 28. | **Aratás:** repce | −115 | −55 | −30 | +0,082 | −0,023 | +8 | 90 | 568 | 859 | 3,24 | 0,99 |
 | 4. év szept. 5. | Tripleszuperfoszfát (0-46-0) 80 l/ha | · | +40 | · | · | −0,029 | +11 | 101 | 608 | 859 | 3,21 |  |
 | 4. év szept. 6. | Kálisó 60 (0-0-60) 60 l/ha | · | · | +40 | · | · | · | 101 | 608 | 899 | 3,21 |  |
-| 5. év ápr. 28. | **Aratás:** zöld rozs | −100 | −40 | −150 | −0,070 | −0,024 | +9 | 10 | 568 | 749 | 3,12 | 0,99 |
+| 5. év ápr. 28. | **Aratás:** zöldrozs | −100 | −40 | −150 | −0,070 | −0,024 | +9 | 10 | 568 | 749 | 3,12 | 0,99 |
 | 5. év ápr. 30. | Hígtrágya 25 000 l/ha | +100 | +42 | +125 | +0,051 | · | · | 110 | 611 | 874 | 3,17 |  |
 | 5. év máj. 5. | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0,008 | +3 | 129 | 661 | 924 | 3,16 |  |
 | 5. év jún. 10. | Pétisó 27 (27-0-0) 350 l/ha | +94 | · | · | · | −0,009 | +3 | 220 | 661 | 924 | 3,15 |  |
-| 5. év szept. 20. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 596 | 734 | 3,05 | 1,00 |
+| 5. év szept. 20. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 596 | 734 | 3,05 | 1,00 |
 | 5. év okt. 1. | Trágya 14 000 l/ha | +98 | +24 | +59 | +0,067 | −0,006 | +2 | 100 | 621 | 793 | 3,11 |  |
 | 5. év okt. 2. | Kálisó 60 (0-0-60) 100 l/ha | · | · | +66 | · | · | · | 100 | 621 | 859 | 3,11 |  |
 
@@ -133,7 +135,9 @@ A képeken négy sáv van egymás alatt: nitrogén, foszfor, kálium és szerves
 
 Szántóföldi gazdaság állatok nélkül: nincs szerves trágya, a szalmát eladják (lehordják). A szemes kukorica és a napraforgó szárát a kombájn aprítja, ezért a PF +25 kg nitrogént ad vissza. Minden tápanyag műtrágyából jön.
 
-![B. forgó: nitrogén, foszfor, kálium és szerves anyag 4 játékéven át, 4 kiemeléssel](images/rotation-b-hu.svg)
+![B. forgó: nitrogén, foszfor és kálium 4 játékéven át, 3 kiemeléssel](images/rotation-b-hu.svg)
+
+![B. forgó: hozampotenciál aratásonként, szerves anyag 4 játékéven át (kezdőérték 3,25 %, végérték 3,15 %) és minden trágyázás](images/om-rotation-b-hu.svg)
 
 **Mire figyelj**
 
@@ -188,16 +192,18 @@ Szántóföldi gazdaság állatok nélkül: nincs szerves trágya, a szalmát el
 
 ### C. forgó: tejelő gazdaság
 
-Trágyaerős tejelő gazdaság: a siló kukorica után 25 000 l/ha trágya és 10 000 l/ha hígtrágya megy ki (a búza nitrogéncéljához méretezve), a gabonaszalmát alomnak lehordják. A nyári fehérjenövény, a lóbab nitrogént hagy maga után. A siló kukorica nitrogénje egy menetben nem juttatható ki, ezért az 1. év nyarán két termék megy ki: 400 l/ha Pétisó 27 és 210 l/ha Nitrosol UAN.
+Trágyaerős tejelő gazdaság: a silókukorica után 25 000 l/ha trágya és 10 000 l/ha hígtrágya megy ki (a búza nitrogéncéljához méretezve), a gabonaszalmát alomnak lehordják. A nyári fehérjenövény, a lóbab nitrogént hagy maga után. A silókukorica nitrogénje egy menetben nem juttatható ki, ezért az 1. év nyarán két termék megy ki: 400 l/ha Pétisó 27 és 210 l/ha Nitrosol UAN.
 
-![C. forgó: nitrogén, foszfor, kálium és szerves anyag 4 játékéven át, 4 kiemeléssel](images/rotation-c-hu.svg)
+![C. forgó: nitrogén, foszfor és kálium 4 játékéven át, 3 kiemeléssel](images/rotation-c-hu.svg)
+
+![C. forgó: hozampotenciál aratásonként, szerves anyag 4 játékéven át (kezdőérték 3,25 %, végérték 3,28 %) és minden trágyázás](images/om-rotation-c-hu.svg)
 
 **Mire figyelj**
 
-- A siló kukorica utáni trágya és hígtrágya együtt 215 kg N a búza célához (200) méretezve, de a nitrogéntérkép 220-as plafonja korlátozza: a búza aratáskor 220 kg N-nel indul (+20, hozamtényező 0,98), tavaszi Pétisó nem kell.
+- A silókukorica utáni trágya és hígtrágya együtt 215 kg N a búza célához (200) méretezve, de a nitrogéntérkép 220-as plafonja korlátozza: a búza aratáskor 220 kg N-nel indul (+20, hozamtényező 0,98), tavaszi Pétisó nem kell.
 - A lóbab +0,110 %-pont OM-et ad, az N-elvonása csak 20 kg, az aprított szalma +25 kg nitrogént ad vissza (nettó +5), ezért utána 15 000 l/ha szilárd trágya elég az árpához.
 - A szerves anyag 3,25 %-ról 3,28 %-ra változik 4 év alatt: a trágya és a lóbab ellensúlyozza a lehordott szalmát és a silókukoricát. A 3. év nettó +0,103 %-pont.
-- A trágya a foszfort és a káliumot is jórészt visszaadja, a műtrágya csak kiegészít (Tripleszuperfoszfát a 3. év tavaszán, Kálisó 60 az 1., 2. és 4. évben). A legrosszabb hozamtényező 0,95 az 1. évben (siló kukorica, K₂O 738 az 835-ös növényi cél alatt), utána 0,98–0,99.
+- A trágya a foszfort és a káliumot is jórészt visszaadja, a műtrágya csak kiegészít (Tripleszuperfoszfát a 3. év tavaszán, Kálisó 60 az 1., 2. és 4. évben). A legrosszabb hozamtényező 0,95 az 1. évben (silókukorica, K₂O 738 az 835-ös növényi cél alatt), utána 0,98–0,99.
 
 <details>
 <summary>Műveletek és éves mérleg (a szimulációból)</summary>
@@ -209,7 +215,7 @@ Trágyaerős tejelő gazdaság: a siló kukorica után 25 000 l/ha trágya és 1
 | 1. év máj. 5. | NPK (8-24-24) 150 l/ha | +13 | +38 | +38 | · | −0,021 | +8 | 60 | 600 | 738 | 3,23 |  |
 | 1. év jún. 10. | Pétisó 27 (27-0-0) 400 l/ha | +108 | · | · | · | −0,009 | +3 | 172 | 600 | 738 | 3,22 |  |
 | 1. év jún. 20. | Nitrosol UAN (30-0-0) 210 l/ha | +80 | · | · | · | · | · | 220 | 600 | 738 | 3,22 |  |
-| 1. év szept. 25. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 535 | 548 | 3,12 | 0,95 |
+| 1. év szept. 25. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 535 | 548 | 3,12 | 0,95 |
 | 1. év okt. 5. | Trágya 25 000 l/ha | +175 | +44 | +105 | +0,120 | −0,006 | +2 | 177 | 579 | 653 | 3,23 |  |
 | 1. év okt. 6. | Hígtrágya 10 000 l/ha | +40 | +17 | +50 | +0,020 | · | · | 217 | 596 | 703 | 3,26 |  |
 | 1. év okt. 7. | Kálisó 60 (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 217 | 596 | 835 | 3,26 |  |
@@ -241,15 +247,17 @@ Trágyaerős tejelő gazdaság: a siló kukorica után 25 000 l/ha trágya és 1
 
 ### D. forgó: tehenészet, silóforgó
 
-Tehenészeti jellegű, nagy tömegű silótermesztés: zöld rozs + siló kukorica, bükköny-rozs + siló kukorica, egész növényes árpa (szecskázva). A ciklus kétszer fut le, ez **6 játékév, kb. 1 valós év** a szerveren. A telepi trágya korlátlan, de a nitrogén miatt az adag a következő növény nitrogéncéljához van méretezve. Nincs takarónövény és nincs lucerna-szünet. Az egész növényes árpa szalmája is lekerül a földről, ezért ott nincs szalmajóváírás, és trágya sem megy ki utána.
+Tehenészeti jellegű, nagy tömegű silótermesztés: zöldrozs + silókukorica, rozsos bükköny + silókukorica, egész növényes árpa (szecskázva). A ciklus kétszer fut le, ez **6 játékév, kb. 1 valós év** a szerveren. A telepi trágya korlátlan, de a nitrogén miatt az adag a következő növény nitrogéncéljához van méretezve. Nincs takarónövény és nincs lucerna-szünet. Az egész növényes árpa szalmája is lekerül a földről, ezért ott nincs szalmajóváírás, és trágya sem megy ki utána.
 
-![D. forgó: nitrogén, foszfor, kálium és szerves anyag 6 játékéven át, 4 kiemeléssel](images/rotation-d-hu.svg)
+![D. forgó: nitrogén, foszfor és kálium 6 játékéven át, 3 kiemeléssel](images/rotation-d-hu.svg)
+
+![D. forgó: hozampotenciál aratásonként, szerves anyag 6 játékéven át (kezdőérték 3,25 %, végérték 2,84 %) és minden trágyázás](images/om-rotation-d-hu.svg)
 
 **Mire figyelj**
 
 - A szerves anyag 6 játékév alatt 3,25 %-ról 2,84 %-ra esik (−0,41 %-pont, a mélypont 2,81). A silóévek mérlege −0,03 és −0,10 között van, az egész növényes árpa éve (nincs trágya, nincs szalma) −0,09.
-- A nitrogén nem engedi, hogy több trágyát vigyél ki: a +120 kg N-es túltrágyázás 0,82-es hozamtényezőt adna, ezért a bükköny-rozs előtt legfeljebb kb. 100 kg N, az árpa előtt kb. 175 kg N jöhet a földre. Tavasszal csak hígtrágya mehet (a VirtualTSZ házi szabálya), az kevesebb OM-et ad: 30 000 l/ha hígtrágya +0,061 %-pont.
-- A legrosszabb hozamtényező 0,93 az 1. évben (zöld rozs, a K₂O 700 az 815-ös növényi cél alatt). Az 1–2. évben a siló kukorica és a bükköny-rozs is 0,95–0,96, a K₂O ott is a cél alatt van.
+- A nitrogén nem engedi, hogy több trágyát vigyél ki: a +120 kg N-es túltrágyázás 0,82-es hozamtényezőt adna, ezért a rozsos bükköny előtt legfeljebb kb. 100 kg N, az árpa előtt kb. 175 kg N jöhet a földre. Tavasszal csak hígtrágya mehet (a VirtualTSZ házi szabálya), az kevesebb OM-et ad: 30 000 l/ha hígtrágya +0,061 %-pont.
+- A legrosszabb hozamtényező 0,93 az 1. évben (zöldrozs, a K₂O 700 az 815-ös növényi cél alatt). Az 1–2. évben a silókukorica és a rozsos bükköny is 0,95–0,96, a K₂O ott is a cél alatt van.
 - A kálium év végén 751-ről 1090 kg/ha-ig nő. Ez kimosódás nélküli felső becslés, a játékban a talajcél (740) fölötti kálium lassan csökken.
 - A leggyengébb pont az egész növényes árpa éve és a 4. év (−0,10). Ide nem N-igényes szerves anyag kell, erre jó az E forgó lucernás szünete.
 
@@ -261,35 +269,35 @@ Tehenészeti jellegű, nagy tömegű silótermesztés: zöld rozs + siló kukori
 | Idő | Művelet | ΔN | ΔP₂O₅ | ΔK₂O | ΔOM | OM lebomlás | N talajból | N | P₂O₅ | K₂O | OM % | Hozamtényező |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 1. év márc. 10. | Pétisó 27 (27-0-0) 250 l/ha | +68 | · | · | · | −0,007 | +3 | 110 | 562 | 700 | 3,24 |  |
-| 1. év ápr. 28. | **Aratás:** zöld rozs | −100 | −40 | −150 | −0,070 | −0,006 | +2 | 12 | 522 | 550 | 3,17 | 0,93 |
+| 1. év ápr. 28. | **Aratás:** zöldrozs | −100 | −40 | −150 | −0,070 | −0,006 | +2 | 12 | 522 | 550 | 3,17 | 0,93 |
 | 1. év máj. 5. | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0,008 | +3 | 32 | 573 | 600 | 3,16 |  |
 | 1. év máj. 6. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 152 | 624 | 750 | 3,22 |  |
 | 1. év jún. 10. | Pétisó 27 (27-0-0) 215 l/ha | +58 | · | · | · | −0,009 | +3 | 213 | 624 | 750 | 3,21 |  |
-| 1. év szept. 20. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 559 | 560 | 3,11 | 0,96 |
+| 1. év szept. 20. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 559 | 560 | 3,11 | 0,96 |
 | 1. év okt. 1. | Trágya 14 000 l/ha | +98 | +24 | +59 | +0,067 | −0,006 | +2 | 100 | 583 | 619 | 3,17 |  |
 | 1. év okt. 3. | Kálisó 60 (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 100 | 583 | 751 | 3,17 |  |
-| 2. év máj. 10. | **Aratás:** bükköny-rozs | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 538 | 596 | 3,08 | 0,96 |
+| 2. év máj. 10. | **Aratás:** rozsos bükköny | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 538 | 596 | 3,08 | 0,96 |
 | 2. év máj. 12. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 150 | 589 | 746 | 3,14 |  |
 | 2. év máj. 15. | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 689 | 746 | 3,14 |  |
 | 2. év jún. 5. | Karbamid (46-0-0) 100 l/ha | +34 | · | · | · | −0,009 | +3 | 208 | 689 | 746 | 3,13 |  |
-| 2. év okt. 5. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,035 | +13 | 0 | 624 | 556 | 3,02 | 0,95 |
+| 2. év okt. 5. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,035 | +13 | 0 | 624 | 556 | 3,02 | 0,95 |
 | 2. év okt. 17. | Trágya 25 000 l/ha | +175 | +44 | +105 | +0,120 | · | · | 175 | 668 | 661 | 3,14 |  |
 | 2. év okt. 19. | Kálisó 60 (0-0-60) 300 l/ha | · | · | +198 | · | · | · | 175 | 668 | 859 | 3,14 |  |
 | 3. év jún. 25. | **Aratás:** őszi árpa, egész növény (szecskázás / kasza) | −160 | −71 | −162 | −0,035 | −0,035 | +13 | 28 | 597 | 697 | 3,07 | 0,99 |
 | 3. év aug. 11. | Kálisó 60 (0-0-60) 300 l/ha | · | · | +198 | · | −0,021 | +8 | 35 | 597 | 895 | 3,05 |  |
 | 4. év márc. 10. | Pétisó 27 (27-0-0) 200 l/ha | +54 | · | · | · | −0,026 | +9 | 99 | 597 | 895 | 3,03 |  |
-| 4. év ápr. 28. | **Aratás:** zöld rozs | −100 | −40 | −150 | −0,070 | −0,006 | +2 | 1 | 557 | 745 | 2,95 | 0,99 |
+| 4. év ápr. 28. | **Aratás:** zöldrozs | −100 | −40 | −150 | −0,070 | −0,006 | +2 | 1 | 557 | 745 | 2,95 | 0,99 |
 | 4. év máj. 5. | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0,008 | +3 | 21 | 607 | 796 | 2,94 |  |
 | 4. év máj. 6. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 141 | 658 | 946 | 3,00 |  |
 | 4. év jún. 10. | Pétisó 27 (27-0-0) 215 l/ha | +58 | · | · | · | −0,009 | +3 | 202 | 658 | 946 | 3,00 |  |
-| 4. év szept. 20. | **Aratás:** siló kukorica | −213 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 593 | 756 | 2,90 | 0,95 |
+| 4. év szept. 20. | **Szecskázás:** silókukorica | −213 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 593 | 756 | 2,90 | 0,95 |
 | 4. év okt. 1. | Trágya 14 000 l/ha | +98 | +24 | +59 | +0,067 | −0,006 | +2 | 100 | 618 | 814 | 2,96 |  |
 | 4. év okt. 3. | Kálisó 60 (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 100 | 618 | 946 | 2,96 |  |
-| 5. év máj. 10. | **Aratás:** bükköny-rozs | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 573 | 791 | 2,86 | 0,97 |
+| 5. év máj. 10. | **Aratás:** rozsos bükköny | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 573 | 791 | 2,86 | 0,97 |
 | 5. év máj. 12. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 150 | 624 | 941 | 2,92 |  |
 | 5. év máj. 15. | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 724 | 941 | 2,92 |  |
 | 5. év jún. 5. | Karbamid (46-0-0) 100 l/ha | +34 | · | · | · | −0,009 | +3 | 208 | 724 | 941 | 2,91 |  |
-| 5. év okt. 5. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,035 | +13 | 0 | 659 | 751 | 2,81 | 0,98 |
+| 5. év okt. 5. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,035 | +13 | 0 | 659 | 751 | 2,81 | 0,98 |
 | 5. év okt. 17. | Trágya 25 000 l/ha | +175 | +44 | +105 | +0,120 | · | · | 175 | 702 | 856 | 2,93 |  |
 | 5. év okt. 19. | Kálisó 60 (0-0-60) 300 l/ha | · | · | +198 | · | · | · | 175 | 702 | 1054 | 2,93 |  |
 | 6. év jún. 25. | **Aratás:** őszi árpa, egész növény (szecskázás / kasza) | −160 | −71 | −162 | −0,035 | −0,035 | +13 | 28 | 631 | 892 | 2,86 | 0,96 |
@@ -316,9 +324,11 @@ Tehenészeti jellegű, nagy tömegű silótermesztés: zöld rozs + siló kukori
 
 ### E. forgó: tehenészet, lucernás szünettel
 
-Ugyanazok a növények és nitrogénadagok, mint a D forgóban (a Kálisó 60 siló kukorica után 200 l/ha), de a 4. évben lucerna van, 3 kaszálással, feltételezett kaszálási dátumokkal (április 25., július 10., október 10.). A PF a lucernának is ad nitrogéncélt (60 kg N, kaszálásonként 60 kg elvonás), a nitrogénkötést viszont nem modellezi. Ezért tavasszal 5 000, a kaszálások után 13 000, 13 000 és 22 000 l/ha hígtrágya megy ki (az utolsó a következő zöld rozs nitrogéncéljához méretezve), tavasszal 300 l/ha Kálisó 60. A ciklus 4 év, a példa 8 év.
+Ugyanazok a növények és nitrogénadagok, mint a D forgóban (a Kálisó 60 silókukorica után 200 l/ha), de a 4. évben lucerna van, 3 kaszálással, feltételezett kaszálási dátumokkal (április 25., július 10., október 10.). A PF a lucernának is ad nitrogéncélt (60 kg N, kaszálásonként 60 kg elvonás), a nitrogénkötést viszont nem modellezi. Ezért tavasszal 5 000, a kaszálások után 13 000, 13 000 és 22 000 l/ha hígtrágya megy ki (az utolsó a következő zöldrozs nitrogéncéljához méretezve), tavasszal 300 l/ha Kálisó 60. A ciklus 4 év, a példa 8 év.
 
-![E. forgó: nitrogén, foszfor, kálium és szerves anyag 8 játékéven át, 4 kiemeléssel](images/rotation-e-hu.svg)
+![E. forgó: nitrogén, foszfor és kálium 8 játékéven át, 3 kiemeléssel](images/rotation-e-hu.svg)
+
+![E. forgó: hozampotenciál aratásonként, szerves anyag 8 játékéven át (kezdőérték 3,25 %, végérték 3,24 %) és minden trágyázás](images/om-rotation-e-hu.svg)
 
 **Mire figyelj**
 
@@ -335,18 +345,18 @@ Ugyanazok a növények és nitrogénadagok, mint a D forgóban (a Kálisó 60 si
 | Idő | Művelet | ΔN | ΔP₂O₅ | ΔK₂O | ΔOM | OM lebomlás | N talajból | N | P₂O₅ | K₂O | OM % | Hozamtényező |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 1. év márc. 10. | Pétisó 27 (27-0-0) 250 l/ha | +68 | · | · | · | −0,007 | +3 | 110 | 562 | 700 | 3,24 |  |
-| 1. év ápr. 28. | **Aratás:** zöld rozs | −100 | −40 | −150 | −0,070 | −0,006 | +2 | 12 | 522 | 550 | 3,17 | 0,93 |
+| 1. év ápr. 28. | **Aratás:** zöldrozs | −100 | −40 | −150 | −0,070 | −0,006 | +2 | 12 | 522 | 550 | 3,17 | 0,93 |
 | 1. év máj. 5. | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0,008 | +3 | 32 | 573 | 600 | 3,16 |  |
 | 1. év máj. 6. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 152 | 624 | 750 | 3,22 |  |
 | 1. év jún. 10. | Pétisó 27 (27-0-0) 215 l/ha | +58 | · | · | · | −0,009 | +3 | 213 | 624 | 750 | 3,21 |  |
-| 1. év szept. 20. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 559 | 560 | 3,11 | 0,96 |
+| 1. év szept. 20. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 559 | 560 | 3,11 | 0,96 |
 | 1. év okt. 1. | Trágya 14 000 l/ha | +98 | +24 | +59 | +0,067 | −0,006 | +2 | 100 | 583 | 619 | 3,17 |  |
 | 1. év okt. 3. | Kálisó 60 (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 100 | 583 | 751 | 3,17 |  |
-| 2. év máj. 10. | **Aratás:** bükköny-rozs | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 538 | 596 | 3,08 | 0,96 |
+| 2. év máj. 10. | **Aratás:** rozsos bükköny | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 538 | 596 | 3,08 | 0,96 |
 | 2. év máj. 12. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 150 | 589 | 746 | 3,14 |  |
 | 2. év máj. 15. | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 689 | 746 | 3,14 |  |
 | 2. év jún. 5. | Karbamid (46-0-0) 100 l/ha | +34 | · | · | · | −0,009 | +3 | 208 | 689 | 746 | 3,13 |  |
-| 2. év okt. 5. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,035 | +13 | 0 | 624 | 556 | 3,02 | 0,95 |
+| 2. év okt. 5. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,035 | +13 | 0 | 624 | 556 | 3,02 | 0,95 |
 | 2. év okt. 17. | Trágya 25 000 l/ha | +175 | +44 | +105 | +0,120 | · | · | 175 | 668 | 661 | 3,14 |  |
 | 2. év okt. 19. | Kálisó 60 (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 175 | 668 | 793 | 3,14 |  |
 | 3. év jún. 25. | **Aratás:** őszi árpa, egész növény (szecskázás / kasza) | −160 | −71 | −162 | −0,035 | −0,035 | +13 | 28 | 597 | 631 | 3,07 | 0,99 |
@@ -358,18 +368,18 @@ Ugyanazok a növények és nitrogénadagok, mint a D forgóban (a Kálisó 60 si
 | 4. év júl. 12. | Hígtrágya 13 000 l/ha | +52 | +22 | +65 | +0,027 | · | · | 61 | 610 | 798 | 3,17 |  |
 | 4. év okt. 10. | **Kaszálás:** lucerna | −60 | −20 | −93 | +0,057 | −0,025 | +9 | 10 | 590 | 705 | 3,20 | 0,99 |
 | 4. év okt. 12. | Hígtrágya 22 000 l/ha | +88 | +37 | +110 | +0,045 | · | · | 98 | 627 | 815 | 3,25 |  |
-| 5. év ápr. 28. | **Aratás:** zöld rozs | −100 | −40 | −150 | −0,070 | −0,018 | +7 | 5 | 587 | 665 | 3,16 | 1,00 |
+| 5. év ápr. 28. | **Aratás:** zöldrozs | −100 | −40 | −150 | −0,070 | −0,018 | +7 | 5 | 587 | 665 | 3,16 | 1,00 |
 | 5. év máj. 5. | NPK (8-24-24) 200 l/ha | +17 | +50 | +50 | · | −0,008 | +3 | 24 | 637 | 716 | 3,15 |  |
 | 5. év máj. 6. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 144 | 688 | 866 | 3,21 |  |
 | 5. év jún. 10. | Pétisó 27 (27-0-0) 215 l/ha | +58 | · | · | · | −0,009 | +3 | 206 | 688 | 866 | 3,20 |  |
-| 5. év szept. 20. | **Aratás:** siló kukorica | −217 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 623 | 676 | 3,10 | 0,98 |
+| 5. év szept. 20. | **Szecskázás:** silókukorica | −217 | −65 | −190 | −0,070 | −0,029 | +11 | 0 | 623 | 676 | 3,10 | 0,98 |
 | 5. év okt. 1. | Trágya 14 000 l/ha | +98 | +24 | +59 | +0,067 | −0,006 | +2 | 100 | 648 | 734 | 3,17 |  |
 | 5. év okt. 3. | Kálisó 60 (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 100 | 648 | 866 | 3,17 |  |
-| 6. év máj. 10. | **Aratás:** bükköny-rozs | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 603 | 711 | 3,07 | 0,99 |
+| 6. év máj. 10. | **Aratás:** rozsos bükköny | −80 | −45 | −155 | −0,070 | −0,026 | +9 | 30 | 603 | 711 | 3,07 | 0,99 |
 | 6. év máj. 12. | Hígtrágya 30 000 l/ha | +120 | +51 | +150 | +0,061 | · | · | 150 | 654 | 861 | 3,13 |  |
 | 6. év máj. 15. | MAP (11-52-0) 200 l/ha | +21 | +100 | · | · | · | · | 171 | 754 | 861 | 3,13 |  |
 | 6. év jún. 5. | Karbamid (46-0-0) 100 l/ha | +34 | · | · | · | −0,009 | +3 | 208 | 754 | 861 | 3,12 |  |
-| 6. év okt. 5. | **Aratás:** siló kukorica | −220 | −65 | −190 | −0,070 | −0,035 | +13 | 0 | 689 | 671 | 3,02 | 0,99 |
+| 6. év okt. 5. | **Szecskázás:** silókukorica | −220 | −65 | −190 | −0,070 | −0,035 | +13 | 0 | 689 | 671 | 3,02 | 0,99 |
 | 6. év okt. 17. | Trágya 25 000 l/ha | +175 | +44 | +105 | +0,120 | · | · | 175 | 733 | 776 | 3,14 |  |
 | 6. év okt. 19. | Kálisó 60 (0-0-60) 200 l/ha | · | · | +132 | · | · | · | 175 | 733 | 908 | 3,14 |  |
 | 7. év jún. 25. | **Aratás:** őszi árpa, egész növény (szecskázás / kasza) | −160 | −71 | −162 | −0,035 | −0,035 | +13 | 28 | 662 | 746 | 3,07 | 0,99 |
@@ -419,9 +429,9 @@ A példák növényeinek **%-pont/ha** OM-változása egy betakarításkor, tipi
 
 | Növény | Szalma / szár lehordva | Aprított szalma | Szecskázás / kasza |
 |---|--:|--:|--:|
-| Zöld rozs | −0,070 | −0,070 | −0,070 |
-| Bükköny-rozs | −0,070 | −0,070 | −0,070 |
-| Siló kukorica | −0,070 | −0,070 | −0,070 |
+| Zöldrozs | −0,070 | −0,070 | −0,070 |
+| Rozsos bükköny | −0,070 | −0,070 | −0,070 |
+| Silókukorica | −0,070 | −0,070 | −0,070 |
 | Szemes kukorica | +0,068 | +0,068 | +0,068 |
 | Őszi árpa | 0,000 | +0,067 | −0,035 |
 | Őszi búza | 0,000 | +0,088 | −0,035 |
@@ -432,11 +442,11 @@ A példák növényeinek **%-pont/ha** OM-változása egy betakarításkor, tipi
 
 <!-- /gen:omtable -->
 
-Mit jelent ez: egy siló kukorica-betakarítás ugyanannyit visz el (−0,070), amennyit egy szemes kukorica szára vagy az aprított árpaszalma visszaad (+0,068, +0,067). A szecskázás és a kasza a gabonánál mindent levisz a földről, ezért az árpánál és a búzánál itt −0,035 van az aprított szalma +0,067, illetve +0,088 értéke helyett. Ha a hozam a tipikus fölött vagy alatt van, az OM-változás a hozameltérésnek csak a felét követi. `timeScale` 1-gyel minden érték hatod akkora (a valós éves érték).
+Mit jelent ez: egy silókukorica-betakarítás ugyanannyit visz el (−0,070), amennyit egy szemes kukorica szára vagy az aprított árpaszalma visszaad (+0,068, +0,067). A szecskázás és a kasza a gabonánál mindent levisz a földről, ezért az árpánál és a búzánál itt −0,035 van az aprított szalma +0,067, illetve +0,088 értéke helyett. Ha a hozam a tipikus fölött vagy alatt van, az OM-változás a hozameltérésnek csak a felét követi. `timeScale` 1-gyel minden érték hatod akkora (a valós éves érték).
 
 ## Számold ki magad
 
-A szimulációt újra lefuttathatod (Python 3 és a tároló kell hozzá): a `python tools/rotation_sim/gen.py --wiki` újraépíti ezeket a képeket és táblázatokat, a `python tools/rotation_sim/check_config.py` összeveti a szimulációt a configgal. Amíg a Szalók térkép nem frissül, a `check_config.py` 4 `N MISMATCH` sort ír (a repce, a napraforgó, a siló kukorica és a kukorica nitrogéncélja).
+A szimulációt újra lefuttathatod (Python 3 és a tároló kell hozzá): a `python tools/rotation_sim/gen.py --wiki` újraépíti ezeket a képeket és táblázatokat, a `python tools/rotation_sim/check_config.py` összeveti a szimulációt a configgal. Amíg a Szalók térkép nem frissül, a `check_config.py` 4 `N MISMATCH` sort ír (a repce, a napraforgó, a silókukorica és a kukorica nitrogéncélja).
 
 További részletek: [Technikai részletek](HU-Technikai-reszletek).
 

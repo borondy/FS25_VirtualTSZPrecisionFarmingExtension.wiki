@@ -82,7 +82,7 @@ Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma 
 | Őszi búza | 64 | +19 |
 | Őszi árpa | 56 | +15 |
 | Szemes kukorica | 62 | |
-| Siló kukorica | 65 | |
+| Silókukorica | 65 | |
 | Repce | 55 | |
 | Napraforgó | 56 | |
 | Cukorrépa | 70 | |
@@ -105,17 +105,17 @@ A fű, lucerna és here értékei vágásonkénti értékek, 3 vágással évent
 | Tritikálé | 52 | 16 |
 | Tönkölybúza | 40 | 12 |
 | Szemes kukorica | 62 | 0 |
-| Siló kukorica | 65 | 0 |
+| Silókukorica | 65 | 0 |
 | Cirok (becslés) | 55 | 0 |
-| Zöld rozs | 40 | 0 |
-| Bükköny-rozs | 45 | 0 |
+| Zöldrozs | 40 | 0 |
+| Rozsos bükköny | 45 | 0 |
 | Repce | 55 | 0 |
 | Napraforgó | 56 | 0 |
 | Cukorrépa | 70 | 0 |
 | Burgonya | 56 | 0 |
 | Szója | 42 | 0 |
 | Borsó | 44 | 0 |
-| Takarmány borsó | 44 | 0 |
+| Takarmányborsó | 44 | 0 |
 | Lóbab | 44 | 0 |
 | Fű, mezőfű, mezei fű (vágásonként) | 22 | 0 |
 | Lucerna, here (vágásonként) | 20 | 0 |
