@@ -9,7 +9,7 @@
 
 A kálium a nagy tömegű, zöld növények tápanyaga: a siló, a cukorrépa és a burgonya sokat visz el belőle, a gabona keveset. A mod egy külön K₂O térképet vezet a mezőidről (kg K₂O/ha). Minden aratás levon belőle, a trágya és a kálitartalmú műtrágya visszaadja, és a cél fölötti rész lassan kimosódik. Ha a talaj kevés káliumot tartalmaz az adott növényhez, a hozam csökken. Ezért érdemes a térképet nézni: a silókukorica után a kálium fogy a leggyorsabban.
 
-## Mit tesz a hozammal?
+## Mit tesz a hozamoddal
 
 A hozamot a mod csak levonja, ha a talaj kevés: a Precision Farming (PF) saját hozama fölé soha nem visz. A foszfor és a kálium közül a **szűkösebb** számít (Liebig minimum-törvénye): ha mindkettő 0,95-ös tényezőt adna, az eredmény 0,95, nem 0,90. A szerves anyag külön szorzó (lásd [Szerves anyag](HU-04-Szerves-anyag)).
 
@@ -58,42 +58,7 @@ Példa: vályogon silókukorica alatt a cél 835, a térkép 700. A különbség
 
 A cél fölötti enyhe büntetés (a +400 kg-nál 0,97, a +600 kg-nál 0,95) játékegyensúlyi szabály, kis valós alappal (a sok K akadályozza a magnézium felvételét). A mérték becslés, nincs rá mért adat. A tényezők számítás szinten ellenőrzöttek (`vtszSelfTest`), játékban az aratási hozamtényezőt még nem próbáltuk ki.
 
-## Hogyan látod?
-
-1. **Talajmintavétel.** Mint a PF nitrogén és pH rétege, a K réteg is rejtett, amíg a mezőt le nem mintázod. Mintavétel nélkül a réteg üres.
-2. **Térképréteg.** ESC › Térkép › PF választó › **Kálium**. Piros-sárga-zöld jelmagyarázat, 400-tól 1000 kg K₂O/ha-ig.
-3. **Mezőinfó.** A mezőn állva: `Kálium (K2O): X kg/ha K2O / cél`, és ha kevés, mellette "alacsony" vagy "nagyon alacsony".
-
-![Képernyőkép hamarosan: PF térképmenü, a kálium réteg egy mintavételezett mezőn (a 400-1000 jelmagyarázattal)](images/placeholder-potassium-map-layer.svg)
-
-![Képernyőkép hamarosan: mezőinfó a Kálium (K2O) sorral](images/placeholder-potassium-fieldinfo.svg)
-
-Játékban (egyjátékos módban) kipróbáltuk: a réteg a PF választóban, a mintavétel, a jelmagyarázat és a mezőinfó sorok. A mezőinfó "várható hozam" sorába kerülő K-hatás ellenőrzése még hátravan.
-
-## Mi növeli?
-
-Az értékek 1000 literenként értendők (K₂O). A kijuttatott mennyiséget a mod a kijuttatott literek alapján számolja.
-
-| Termék | K₂O kg / 1000 l | Megjegyzés |
-|---|--:|---|
-| Kálisó 60 (0-0-60) | 660 | a legtöbb K, olcsó (játékbeli ár kb. 3,5 / kg K₂O) |
-| Patentkali (0-0-30) | 357 | szulfátos, klórmentes |
-| NPK (8-24-24) | 252 | P-t is ad |
-| NPK (15-15-15) | 157,5 | N-t és P-t is ad |
-| Élesztővinasz (3-0,5-5) | 37,8 | melléktermék |
-| Hígtrágya | 5,0 | |
-| Fermentált (biogáz-iszap) | 5,0 | |
-| Trágya | 4,2 | |
-| Carbolime (cukorgyári mésziszap, a Szalók saját terméke) | 1,2 | gyakorlatilag nulla |
-
-Az alapjáték szilárd műtrágyája (FERTILIZER) alapból **csak nitrogént** ad, mint a PF-ben. A K-t a mod termékei adják. Ez a térkép `baseFertilizer` beállításával megváltoztatható.
-
-Mennyiségek hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84 kg. A Kálisó alapadagja 230 l/ha (kb. 152 kg K₂O). A többi termék ára, a kijuttatás és az automatikus mennyiség a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon van.
-
-> [!NOTE]
-> A PF saját automatikus mennyisége csak a nitrogént kezeli. A mod a K-ra (és a P-re) is tud automatikus mennyiséget számolni, a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldal írja le. A mennyiségváltó billentyűk játékbeli tesztje még hátravan.
-
-## Mi csökkenti?
+## Mitől csökken
 
 ### Aratás
 
@@ -168,6 +133,41 @@ A **talajtípus célja fölötti** K lassan kimosódik, a könnyű talajon több
 A veszteség az évszakokon szétosztva jelentkezik, a nedves, hűvös hónapokban (tavasz elején, késő ősszel, télen) több, nyáron (július–augusztus) a legkevesebb. Az évi érték játékévre vonatkozik, a `timeScale` nem szorozza (az csak a szerves anyagra hat). A VirtualTSZ szerveren egy valós évre kb. 6 játékév jut, ezért a talaj valós évenként 6-szor olyan gyorsan veszíti a K-t.
 
 A kimosódás számítása ellenőrzött (`vtszSelfTest`), játékban még nem próbáltuk ki. A P nem mosódik ki.
+
+## Hogyan javíthatom
+
+Az értékek 1000 literenként értendők (K₂O). A kijuttatott mennyiséget a mod a kijuttatott literek alapján számolja.
+
+| Termék | K₂O kg / 1000 l | Megjegyzés |
+|---|--:|---|
+| Kálisó 60 (0-0-60) | 660 | a legtöbb K, olcsó (játékbeli ár kb. 3,5 / kg K₂O) |
+| Patentkali (0-0-30) | 357 | szulfátos, klórmentes |
+| NPK (8-24-24) | 252 | P-t is ad |
+| NPK (15-15-15) | 157,5 | N-t és P-t is ad |
+| Élesztővinasz (3-0,5-5) | 37,8 | melléktermék |
+| Hígtrágya | 5,0 | |
+| Fermentált (biogáz-iszap) | 5,0 | |
+| Trágya | 4,2 | |
+| Carbolime (cukorgyári mésziszap, a Szalók saját terméke) | 1,2 | gyakorlatilag nulla |
+
+Az alapjáték szilárd műtrágyája (FERTILIZER) alapból **csak nitrogént** ad, mint a PF-ben. A K-t a mod termékei adják. Ez a térkép `baseFertilizer` beállításával megváltoztatható.
+
+Mennyiségek hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84 kg. A Kálisó alapadagja 230 l/ha (kb. 152 kg K₂O). A többi termék ára, a kijuttatás és az automatikus mennyiség a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon van.
+
+> [!NOTE]
+> A PF saját automatikus mennyisége csak a nitrogént kezeli. A mod a K-ra (és a P-re) is tud automatikus mennyiséget számolni, a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldal írja le. A mennyiségváltó billentyűk játékbeli tesztje még hátravan.
+
+## Hogyan látod?
+
+1. **Talajmintavétel.** Mint a PF nitrogén és pH rétege, a K réteg is rejtett, amíg a mezőt le nem mintázod. Mintavétel nélkül a réteg üres.
+2. **Térképréteg.** ESC › Térkép › PF választó › **Kálium**. Piros-sárga-zöld jelmagyarázat, 400-tól 1000 kg K₂O/ha-ig.
+3. **Mezőinfó.** A mezőn állva: `Kálium (K2O): X kg/ha K2O / cél`, és ha kevés, mellette "alacsony" vagy "nagyon alacsony".
+
+![Képernyőkép hamarosan: PF térképmenü, a kálium réteg egy mintavételezett mezőn (a 400-1000 jelmagyarázattal)](images/placeholder-potassium-map-layer.svg)
+
+![Képernyőkép hamarosan: mezőinfó a Kálium (K2O) sorral](images/placeholder-potassium-fieldinfo.svg)
+
+Játékban (egyjátékos módban) kipróbáltuk: a réteg a PF választóban, a mintavétel, a jelmagyarázat és a mezőinfó sorok. A mezőinfó "várható hozam" sorába kerülő K-hatás ellenőrzése még hátravan.
 
 ## Különleges szabályok
 

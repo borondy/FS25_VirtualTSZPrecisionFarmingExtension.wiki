@@ -3,6 +3,9 @@
 > [!WARNING]
 > **Fejlesztés alatt (v0.1, tesztelés).** A mod jelenleg instabil: hibákra és olyan változásokra is számíts, amelyek a mentésben lévő tápanyagtérképeket alaphelyzetbe állíthatják. Olyan mentésen ne használd, amelyet nem szeretnél elveszíteni.
 
+> [!NOTE]
+> **Mesterséges intelligencia.** A mod elkészítése és ez a dokumentáció is jelentős részben mesterséges intelligencia (Claude) bevonásával készült. A számok agronómiai becslések; hibák előfordulhatnak, ezért ellenőrizd őket, és jelezd, ha eltérést találsz.
+
 # VirtualTSZ Precision Farming Extension
 
 A Precision Farming a nitrogént és a pH-t követi. Ez a mod a talaj hiányzó részét teszi hozzá: a foszfort, a káliumot és a szerves anyagot.

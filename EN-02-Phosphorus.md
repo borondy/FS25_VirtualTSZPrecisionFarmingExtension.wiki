@@ -38,41 +38,6 @@ The 0.65 floor is a game balance decision: long-term trials without phosphorus l
 
 Status: the yield curve is verified at calculation level (self-test), not yet measured in game.
 
-## How to see it
-
-1. **Soil sampling.** Like PF's nitrogen and pH layers, the phosphorus layer is hidden until you sample the field. Without a sample the map is empty.
-2. **Map layer.** ESC › Map › PF selector › **Phosphorus**. The legend runs red-yellow-green between 300 and 700 kg P₂O₅/ha (in colour-blind mode PF's own colours).
-3. **Field info box.** Stand on the field: `Phosphorus (P2O5): X kg/ha / <target>`. The line colour follows the yield factor: 0.99 or more is green, 0.90 to 0.99 is yellow "low", below 0.90 is red "very low".
-
-![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field with the legend](images/placeholder-phosphorus-map-layer.svg)
-
-![Screenshot coming soon: Field info box with the phosphorus line (value / target, "low" warning)](images/placeholder-phosphorus-fieldinfo.svg)
-
-Soil sampling, the legend and the field info lines are tried in game. More in [Getting started](EN-01-Getting-Started).
-
-## What raises it
-
-The mod writes phosphorus to the map from the litres of product you spread. The same product counts once per pixel and pass (a lock), until tillage, sowing or harvest releases it.
-
-| Product | kg P₂O₅ / 1000 l | Note |
-|---|--:|---|
-| Triple superphosphate (0-46-0) | 506 | default rate 230 l/ha ≈ +116 kg/ha |
-| MAP (11-52-0) | 499.2 | also gives nitrogen; 200 l/ha ≈ +100 kg/ha |
-| NPK (8-24-24) | 252 | |
-| Single superphosphate (0-18-0) | 189 | 300 l/ha ≈ +57 kg/ha |
-| NPK (15-15-15) | 157.5 | |
-| Carbolime (sugar factory lime sludge, the Szalók map's own product) | 18 | |
-| Digestate | 3.0 | |
-| Manure | 1.75 | |
-| Slurry | 1.7 | |
-| Yeast vinasse (3-0.5-5) | 3.78 | |
-
-The base game's solid fertiliser (FERTILIZER) gives only nitrogen by default, no phosphorus. CAN 27 (Pétisó 27, calcium ammonium nitrate, 27-0-0), urea and Nitrosol UAN (30-0-0) are also nitrogen only. Products, rate keys and the automatic rate are explained on [Products and application](EN-05-Products-and-Application).
-
-Example: 25,000 l/ha of slurry gives +42 kg P₂O₅/ha. Manures hold little phosphorus, so you do not fix a phosphorus shortage with them.
-
-Status: the phosphorus content of the products is verified at calculation level (self-test), and the spreading rules (once per product and pass) work in game. The shop products have not been tried in game yet.
-
 ## What lowers it
 
 **Harvest.** Every harvest (every cut, for grass) takes phosphorus. The table values are for a **typical yield**, and the mod scales them to the real yield: a better harvest removes more, a poor one less.
@@ -130,6 +95,41 @@ Grass, alfalfa and clover are per-cut values, based on 3 cuts a year (the practi
 **No leaching.** Phosphorus does not leach and does not decompose: its level changes only with application and harvest. A field you leave alone keeps its phosphorus.
 
 Status: the mower and combine removal looks right in the log; most crop values are not measured in game yet.
+
+## How can I improve it
+
+The mod writes phosphorus to the map from the litres of product you spread. The same product counts once per pixel and pass (a lock), until tillage, sowing or harvest releases it.
+
+| Product | kg P₂O₅ / 1000 l | Note |
+|---|--:|---|
+| Triple superphosphate (0-46-0) | 506 | default rate 230 l/ha ≈ +116 kg/ha |
+| MAP (11-52-0) | 499.2 | also gives nitrogen; 200 l/ha ≈ +100 kg/ha |
+| NPK (8-24-24) | 252 | |
+| Single superphosphate (0-18-0) | 189 | 300 l/ha ≈ +57 kg/ha |
+| NPK (15-15-15) | 157.5 | |
+| Carbolime (sugar factory lime sludge, the Szalók map's own product) | 18 | |
+| Digestate | 3.0 | |
+| Manure | 1.75 | |
+| Slurry | 1.7 | |
+| Yeast vinasse (3-0.5-5) | 3.78 | |
+
+The base game's solid fertiliser (FERTILIZER) gives only nitrogen by default, no phosphorus. CAN 27 (Pétisó 27, calcium ammonium nitrate, 27-0-0), urea and Nitrosol UAN (30-0-0) are also nitrogen only. Products, rate keys and the automatic rate are explained on [Products and application](EN-05-Products-and-Application).
+
+Example: 25,000 l/ha of slurry gives +42 kg P₂O₅/ha. Manures hold little phosphorus, so you do not fix a phosphorus shortage with them.
+
+Status: the phosphorus content of the products is verified at calculation level (self-test), and the spreading rules (once per product and pass) work in game. The shop products have not been tried in game yet.
+
+## How to see it
+
+1. **Soil sampling.** Like PF's nitrogen and pH layers, the phosphorus layer is hidden until you sample the field. Without a sample the map is empty.
+2. **Map layer.** ESC › Map › PF selector › **Phosphorus**. The legend runs red-yellow-green between 300 and 700 kg P₂O₅/ha (in colour-blind mode PF's own colours).
+3. **Field info box.** Stand on the field: `Phosphorus (P2O5): X kg/ha / <target>`. The line colour follows the yield factor: 0.99 or more is green, 0.90 to 0.99 is yellow "low", below 0.90 is red "very low".
+
+![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field with the legend](images/placeholder-phosphorus-map-layer.svg)
+
+![Screenshot coming soon: Field info box with the phosphorus line (value / target, "low" warning)](images/placeholder-phosphorus-fieldinfo.svg)
+
+Soil sampling, the legend and the field info lines are tried in game. More in [Getting started](EN-01-Getting-Started).
 
 ## Special rules for phosphorus
 

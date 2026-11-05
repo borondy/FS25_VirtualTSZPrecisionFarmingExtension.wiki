@@ -3,6 +3,9 @@
 > [!WARNING]
 > **In development (v0.1, testing).** The mod is unstable: expect bugs, and expect changes that may reset the nutrient maps in your savegame. Do not use it on a savegame you cannot afford to lose.
 
+> [!NOTE]
+> **AI disclaimer.** Both the mod and this documentation were made with heavy involvement of AI (Claude). The numbers are agronomic estimates; mistakes are possible, so double-check them and report any discrepancy.
+
 # VirtualTSZ Precision Farming Extension
 
 Precision Farming tracks nitrogen and pH. This mod adds the rest of the soil: phosphorus, potassium and organic matter.

@@ -44,59 +44,6 @@ The key rules:
 - **OM is a multiplier, not part of the phosphorus and potassium "minimum".** Yield = PF multiplier × min(P factor, K factor) × OM factor. For P and K the scarcer one limits the yield (Liebig's law of the minimum: 0.95 and 0.95 together give 0.95, not 0.90); OM then multiplies on top. See [Phosphorus](EN-02-Phosphorus) and [Potassium](EN-03-Potassium).
 - **The mod only takes yield away; it never adds any.** At or above the target the OM factor is 1.00, so yield never exceeds what Precision Farming would give anyway.
 
-## How to see it
-
-1. **Soil sampling.** Like the PF nitrogen and pH layers, OM stays hidden until you sample the field. See [Getting started](EN-01-Getting-Started).
-2. **Map layer.** ESC > Map > the PF layer selector: *Organic matter*.
-3. **Legend.** The map is **relative**: it does not show the percentage but how far the soil is below or above the target of its soil type. That is why the colours mean the same on every soil type:
-   - **green** = at or above target,
-   - **yellow** ≈ −0.6 percentage points,
-   - **red** ≈ −1.2 percentage points and below.
-
-   (The yellow and red marks are not yet checked in game; see the note at the end of the page.)
-
-   The legend runs from −1.4 to +0.2. The 1.8 % of a Loamy Sand and the 4.0 % of a Silty Clay are both green when they sit on their target. You get the actual percentage from the target plus the distance (on Loam, −0.5 = 2.7 %).
-4. **Field info box.** The "Organic matter (vs. target)" line shows only the distance, for example `−0.32 %`. The colour follows the yield factor: green at 0.99 or more (down to about −0.2), yellow "low" between 0.90 and 0.99, red "very low" below 0.90 (own colours in colour-blind mode).
-
-![Screenshot coming soon: PF map menu, organic matter layer on a sampled field with the relative legend](images/placeholder-organic-matter-map-layer.svg)
-
-![Screenshot coming soon: field info box with the "Organic matter (vs. target)" line and a yellow "low" mark](images/placeholder-organic-matter-field-info.svg)
-
-## What raises it
-
-The values below are **percentage points per ha, in-game values** (per game year 6 times the real-world annual value, `timeScale` 6). They are based on the German VDLUFA humus balance (estimates, ±20–30 %); the details are at the end of the page.
-
-**Organic fertilisers and products** (per 1000 l, independent of the nitrogen content):
-
-| Product | OM per 1000 l (in game) | Config value (x6 = in game) | Example |
-|---|--:|--:|---|
-| Manure | +0.0048 | 0.0008 | 20,000 l/ha = +0.096 |
-| Slurry | +0.00204 | 0.00034 | 25,000 l/ha = +0.051 |
-| Digestate | +0.00228 | 0.00038 | 20,000 l/ha = +0.046 |
-| Yeast vinasse (3-0.5-5) (Élesztővinasz in the Hungarian game) | +0.0168 | 0.0028 | estimate |
-| Carbolime (sugar factory lime, the Szalók map's own product) | +0.00216 | 0.00036 | estimate |
-
-Slurry carries less OM than solid manure. Mineral fertilisers (CAN 27, NPK, Potassium chloride 60 MOP and the rest) do **not** raise OM. The "config value" column is the real-world annual basis that the config file holds; the game multiplies it by 6 (see [Products and application](EN-05-Products-and-Application) for the same products).
-
-**Harvest and crops:**
-
-| Source | OM change per harvest / per cut |
-|---|--:|
-| Faba beans, peas, soybeans (grain legumes) | +0.110 |
-| Sunflowers | +0.096 |
-| Canola | +0.082 |
-| Corn | +0.068 |
-| Alfalfa, clover, grass (per cut; 3 cuts a year on the server) | +0.057 |
-| Chopped straw: winter wheat | +0.088 |
-| Chopped straw: winter barley | +0.067 |
-
-**Catch crops, incorporated or mulched** (oilseed radish and mustard +0.048, flowering mix +0.042, humus-active mix +0.072 per field, once). A catch crop counts when you destroy it:
-- *tested in game:* the mulcher (mulching gives the same as incorporating),
-- *read from code, not yet tested in game:* plough, subsoiler, disc harrow, cultivator and direct seeding.
-- A pixel only counts once: residue that is already mulched gives nothing on a second mulcher pass or a later ploughing. Roller, weeder, stone picker and harvesting give no OM (read from code).
-
-The harvest values follow the yield only halfway: a poor harvest adds or removes less, but not in proportion.
-
 ## What lowers it
 
 | Cause | OM change |
@@ -133,6 +80,59 @@ The values are the config values (real-world annual basis) times 6 (`timeScale`)
 
 Also: carrot and parsnip −0.070, green bean and beetroot 0 (cereal level). The sorghum values are estimates. The forage-harvest value (−0.035) is a midpoint between baled straw and silage maize, also an estimate.
 </details>
+
+## How can I improve it
+
+The values below are **percentage points per ha, in-game values** (per game year 6 times the real-world annual value, `timeScale` 6). They are based on the German VDLUFA humus balance (estimates, ±20–30 %); the details are at the end of the page.
+
+**Organic fertilisers and products** (per 1000 l, independent of the nitrogen content):
+
+| Product | OM per 1000 l (in game) | Config value (x6 = in game) | Example |
+|---|--:|--:|---|
+| Manure | +0.0048 | 0.0008 | 20,000 l/ha = +0.096 |
+| Slurry | +0.00204 | 0.00034 | 25,000 l/ha = +0.051 |
+| Digestate | +0.00228 | 0.00038 | 20,000 l/ha = +0.046 |
+| Yeast vinasse (3-0.5-5) (Élesztővinasz in the Hungarian game) | +0.0168 | 0.0028 | estimate |
+| Carbolime (sugar factory lime, the Szalók map's own product) | +0.00216 | 0.00036 | estimate |
+
+Slurry carries less OM than solid manure. Mineral fertilisers (CAN 27, NPK, Potassium chloride 60 MOP and the rest) do **not** raise OM. The "config value" column is the real-world annual basis that the config file holds; the game multiplies it by 6 (see [Products and application](EN-05-Products-and-Application) for the same products).
+
+**Harvest and crops:**
+
+| Source | OM change per harvest / per cut |
+|---|--:|
+| Faba beans, peas, soybeans (grain legumes) | +0.110 |
+| Sunflowers | +0.096 |
+| Canola | +0.082 |
+| Corn | +0.068 |
+| Alfalfa, clover, grass (per cut; 3 cuts a year on the server) | +0.057 |
+| Chopped straw: winter wheat | +0.088 |
+| Chopped straw: winter barley | +0.067 |
+
+**Catch crops, incorporated or mulched** (oilseed radish and mustard +0.048, flowering mix +0.042, humus-active mix +0.072 per field, once). A catch crop counts when you destroy it:
+- *tested in game:* the mulcher (mulching gives the same as incorporating),
+- *read from code, not yet tested in game:* plough, subsoiler, disc harrow, cultivator and direct seeding.
+- A pixel only counts once: residue that is already mulched gives nothing on a second mulcher pass or a later ploughing. Roller, weeder, stone picker and harvesting give no OM (read from code).
+
+The harvest values follow the yield only halfway: a poor harvest adds or removes less, but not in proportion.
+
+## How to see it
+
+1. **Soil sampling.** Like the PF nitrogen and pH layers, OM stays hidden until you sample the field. See [Getting started](EN-01-Getting-Started).
+2. **Map layer.** ESC > Map > the PF layer selector: *Organic matter*.
+3. **Legend.** The map is **relative**: it does not show the percentage but how far the soil is below or above the target of its soil type. That is why the colours mean the same on every soil type:
+   - **green** = at or above target,
+   - **yellow** ≈ −0.6 percentage points,
+   - **red** ≈ −1.2 percentage points and below.
+
+   (The yellow and red marks are not yet checked in game; see the note at the end of the page.)
+
+   The legend runs from −1.4 to +0.2. The 1.8 % of a Loamy Sand and the 4.0 % of a Silty Clay are both green when they sit on their target. You get the actual percentage from the target plus the distance (on Loam, −0.5 = 2.7 %).
+4. **Field info box.** The "Organic matter (vs. target)" line shows only the distance, for example `−0.32 %`. The colour follows the yield factor: green at 0.99 or more (down to about −0.2), yellow "low" between 0.90 and 0.99, red "very low" below 0.90 (own colours in colour-blind mode).
+
+![Screenshot coming soon: PF map menu, organic matter layer on a sampled field with the relative legend](images/placeholder-organic-matter-map-layer.svg)
+
+![Screenshot coming soon: field info box with the "Organic matter (vs. target)" line and a yellow "low" mark](images/placeholder-organic-matter-field-info.svg)
 
 ## Special rules for OM
 

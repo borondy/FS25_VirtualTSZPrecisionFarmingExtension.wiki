@@ -58,41 +58,6 @@ Example: on loam under silage maize the target is 835 and the map shows 700. The
 
 The mild penalty above the target (0.97 at +400 kg, 0.95 at +600 kg) is a game-balance rule with a small real basis (a lot of K hinders magnesium uptake). The size is an estimate; there is no measured data behind it. The factors are checked at calculation level (`vtszSelfTest`); the harvest yield factor has not been tried in game yet.
 
-## How to see it
-
-1. **Soil sampling.** Like the PF nitrogen and pH layers, the K layer is hidden until you sample the field. Without a sample the layer is empty.
-2. **Map layer.** ESC › Map › PF selector › **Potassium**. Red-yellow-green legend, from 400 to 1000 kg K₂O/ha.
-3. **Field info box.** Standing on a field you see `Potassium (K2O): X kg/ha K2O / target`, with "low" or "very low" next to it when it is short.
-
-![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend 400-1000 visible)](images/placeholder-potassium-map-layer.svg)
-
-![Screenshot coming soon: field info box with the Potassium (K2O) line](images/placeholder-potassium-fieldinfo.svg)
-
-Tried in game (single player): the layer in the PF selector, soil sampling, the legend and the field info lines. The K effect in the "expected yield" line of the field info box has not been checked yet.
-
-## What raises it
-
-Amounts are per 1000 l of product (K₂O). The mod calculates the nutrient from the litres you apply.
-
-| Product | kg K₂O / 1000 l | Note |
-|---|--:|---|
-| Potassium chloride 60 MOP (0-0-60) | 660 | most K, cheap (game price about 3.5 per kg K₂O) |
-| Patentkali (0-0-30) | 357 | sulphate, no chloride |
-| NPK (8-24-24) | 252 | also gives P |
-| NPK (15-15-15) | 157.5 | also gives N and P |
-| Yeast vinasse (3-0.5-5) | 37.8 | by-product |
-| Slurry | 5.0 | |
-| Digestate | 5.0 | |
-| Manure | 4.2 | |
-| Carbolime (sugar factory lime sludge, Szalók's own product) | 1.2 | practically zero |
-
-The base-game solid fertiliser (FERTILIZER) gives **nitrogen only** by default, as in PF. The K comes from this mod's products. A map can change this with the `baseFertilizer` setting.
-
-Per hectare: 25,000 l of slurry gives about +125 kg K₂O, 20,000 l of manure about +84 kg. The default rate of potassium chloride is 230 l/ha (about 152 kg K₂O). Prices, rates and the automatic rate are on [Products and application](EN-05-Products-and-Application).
-
-> [!NOTE]
-> PF's own automatic rate only handles nitrogen. The mod can calculate an automatic rate for K (and P) too, described on [Products and application](EN-05-Products-and-Application). The rate keys have not been tested in game yet.
-
 ## What lowers it
 
 ### Harvest
@@ -168,6 +133,41 @@ K **above the soil type target** slowly leaches away, more on light soils. Anyth
 The loss is spread over the seasons: more in the wet, cool months (early spring, late autumn, winter), least in July and August. The yearly value is per game year and `timeScale` does not multiply it (that only applies to organic matter). With about 6 game years per real-time year on the VirtualTSZ server, the soil loses K 6 times as fast per real-time year.
 
 The leaching calculation is checked (`vtszSelfTest`) but not yet tried in game. Phosphorus does not leach.
+
+## How can I improve it
+
+Amounts are per 1000 l of product (K₂O). The mod calculates the nutrient from the litres you apply.
+
+| Product | kg K₂O / 1000 l | Note |
+|---|--:|---|
+| Potassium chloride 60 MOP (0-0-60) | 660 | most K, cheap (game price about 3.5 per kg K₂O) |
+| Patentkali (0-0-30) | 357 | sulphate, no chloride |
+| NPK (8-24-24) | 252 | also gives P |
+| NPK (15-15-15) | 157.5 | also gives N and P |
+| Yeast vinasse (3-0.5-5) | 37.8 | by-product |
+| Slurry | 5.0 | |
+| Digestate | 5.0 | |
+| Manure | 4.2 | |
+| Carbolime (sugar factory lime sludge, Szalók's own product) | 1.2 | practically zero |
+
+The base-game solid fertiliser (FERTILIZER) gives **nitrogen only** by default, as in PF. The K comes from this mod's products. A map can change this with the `baseFertilizer` setting.
+
+Per hectare: 25,000 l of slurry gives about +125 kg K₂O, 20,000 l of manure about +84 kg. The default rate of potassium chloride is 230 l/ha (about 152 kg K₂O). Prices, rates and the automatic rate are on [Products and application](EN-05-Products-and-Application).
+
+> [!NOTE]
+> PF's own automatic rate only handles nitrogen. The mod can calculate an automatic rate for K (and P) too, described on [Products and application](EN-05-Products-and-Application). The rate keys have not been tested in game yet.
+
+## How to see it
+
+1. **Soil sampling.** Like the PF nitrogen and pH layers, the K layer is hidden until you sample the field. Without a sample the layer is empty.
+2. **Map layer.** ESC › Map › PF selector › **Potassium**. Red-yellow-green legend, from 400 to 1000 kg K₂O/ha.
+3. **Field info box.** Standing on a field you see `Potassium (K2O): X kg/ha K2O / target`, with "low" or "very low" next to it when it is short.
+
+![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend 400-1000 visible)](images/placeholder-potassium-map-layer.svg)
+
+![Screenshot coming soon: field info box with the Potassium (K2O) line](images/placeholder-potassium-fieldinfo.svg)
+
+Tried in game (single player): the layer in the PF selector, soil sampling, the legend and the field info lines. The K effect in the "expected yield" line of the field info box has not been checked yet.
 
 ## Special rules
 

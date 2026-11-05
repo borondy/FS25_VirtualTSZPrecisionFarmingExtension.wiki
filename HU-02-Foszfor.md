@@ -38,42 +38,7 @@ A 0,65-ös alsó határ játékegyensúlyi döntés: a hosszú távú, foszfor n
 
 Állapot: a hozamgörbét önteszt (számítási szint) igazolja, játékban még nincs végigmérve.
 
-## Hogyan látod
-
-1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, a foszforréteg is rejtett, amíg meg nem mintavételezed a mezőt. Mintavétel nélkül a térkép üres.
-2. **Térképréteg.** ESC › Térkép › PF választó › **Foszfor**. A jelmagyarázat piros-sárga-zöld, 300 és 700 kg P₂O₅/ha között (színtévesztő módban a PF saját színei).
-3. **Mezőinfó.** A mező fölött állva: `Foszfor (P₂O₅): X kg/ha / <cél>`. A sor színe a hozamtényezőtől függ: 0,99 vagy több zöld, 0,90 és 0,99 között sárga „alacsony”, 0,90 alatt piros „nagyon alacsony”.
-
-![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn, jelmagyarázattal](images/placeholder-phosphorus-map-layer.svg)
-
-![Képernyőkép hamarosan: Mezőinfó a foszfor sorral (érték / cél, „alacsony” jelzés)](images/placeholder-phosphorus-fieldinfo.svg)
-
-A mintavételezés, a jelmagyarázat és a mezőinfó sorok játékban ki vannak próbálva. Részletek: [Első lépések](HU-01-Elso-lepesek).
-
-## Mi növeli
-
-A mod a kijuttatott termék literei alapján írja a foszfort a térképre. Ugyanazt a terméket pixelenként egyszer számolja egy menetben (zárolás), amíg talajművelés, vetés vagy aratás fel nem oldja.
-
-| Termék | kg P₂O₅ / 1000 l | Megjegyzés |
-|---|--:|---|
-| Tripleszuperfoszfát (0-46-0) | 506 | alap mennyiség 230 l/ha ≈ +116 kg/ha |
-| MAP (11-52-0) | 499,2 | nitrogént is ad; 200 l/ha ≈ +100 kg/ha |
-| NPK (8-24-24) | 252 | |
-| Szuperfoszfát (0-18-0) | 189 | 300 l/ha ≈ +57 kg/ha |
-| NPK (15-15-15) | 157,5 | |
-| Carbolime (cukorgyári mésziszap, a Szalók térkép saját terméke) | 18 | |
-| Fermentált | 3,0 | |
-| Trágya | 1,75 | |
-| Hígtrágya | 1,7 | |
-| Élesztővinasz (3-0,5-5) | 3,78 | |
-
-Az alapjáték szilárd műtrágyája (FERTILIZER) alapból csak nitrogént ad, foszfort nem. A Pétisó, Karbamid és Nitrosol szintén csak nitrogén. A termékekről, a mennyiség-billentyűkről és az automatikus mennyiségről a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon olvashatsz.
-
-Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma kicsi, ezért foszforhiányt velük nem pótolsz.
-
-Állapot: a termékek P-tartalmát önteszt igazolja; a kijuttatás szabályai (termékenként és menetenként egyszer) játékban működnek. A bolti termékeket játékban még nem próbáltuk ki.
-
-## Mi csökkenti
+## Mitől csökken
 
 **Betakarítás.** Minden aratás (kaszálás vágásonként) elvon foszfort. A táblázatok **tipikus hozamra** vonatkoznak, és a mod a tényleges hozamhoz igazítja őket: jobb hozamnál több, gyengénél kevesebb megy el.
 
@@ -130,6 +95,41 @@ A fű, lucerna és here értékei vágásonkénti értékek, 3 vágással évent
 **Kimosódás nincs.** A foszfor nem mosódik ki, és nem bomlik le: a szintje csak kijuttatással és betakarítással változik. Ha egy mezőt nem használsz, a foszforszintje nem csökken.
 
 Állapot: a kaszálás és a kombájn elvonása a logban rendben van; a legtöbb növény értékét játékban még nem mértük végig.
+
+## Hogyan javíthatom
+
+A mod a kijuttatott termék literei alapján írja a foszfort a térképre. Ugyanazt a terméket pixelenként egyszer számolja egy menetben (zárolás), amíg talajművelés, vetés vagy aratás fel nem oldja.
+
+| Termék | kg P₂O₅ / 1000 l | Megjegyzés |
+|---|--:|---|
+| Tripleszuperfoszfát (0-46-0) | 506 | alap mennyiség 230 l/ha ≈ +116 kg/ha |
+| MAP (11-52-0) | 499,2 | nitrogént is ad; 200 l/ha ≈ +100 kg/ha |
+| NPK (8-24-24) | 252 | |
+| Szuperfoszfát (0-18-0) | 189 | 300 l/ha ≈ +57 kg/ha |
+| NPK (15-15-15) | 157,5 | |
+| Carbolime (cukorgyári mésziszap, a Szalók térkép saját terméke) | 18 | |
+| Fermentált | 3,0 | |
+| Trágya | 1,75 | |
+| Hígtrágya | 1,7 | |
+| Élesztővinasz (3-0,5-5) | 3,78 | |
+
+Az alapjáték szilárd műtrágyája (FERTILIZER) alapból csak nitrogént ad, foszfort nem. A Pétisó, Karbamid és Nitrosol szintén csak nitrogén. A termékekről, a mennyiség-billentyűkről és az automatikus mennyiségről a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon olvashatsz.
+
+Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma kicsi, ezért foszforhiányt velük nem pótolsz.
+
+Állapot: a termékek P-tartalmát önteszt igazolja; a kijuttatás szabályai (termékenként és menetenként egyszer) játékban működnek. A bolti termékeket játékban még nem próbáltuk ki.
+
+## Hogyan látod
+
+1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, a foszforréteg is rejtett, amíg meg nem mintavételezed a mezőt. Mintavétel nélkül a térkép üres.
+2. **Térképréteg.** ESC › Térkép › PF választó › **Foszfor**. A jelmagyarázat piros-sárga-zöld, 300 és 700 kg P₂O₅/ha között (színtévesztő módban a PF saját színei).
+3. **Mezőinfó.** A mező fölött állva: `Foszfor (P₂O₅): X kg/ha / <cél>`. A sor színe a hozamtényezőtől függ: 0,99 vagy több zöld, 0,90 és 0,99 között sárga „alacsony”, 0,90 alatt piros „nagyon alacsony”.
+
+![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn, jelmagyarázattal](images/placeholder-phosphorus-map-layer.svg)
+
+![Képernyőkép hamarosan: Mezőinfó a foszfor sorral (érték / cél, „alacsony” jelzés)](images/placeholder-phosphorus-fieldinfo.svg)
+
+A mintavételezés, a jelmagyarázat és a mezőinfó sorok játékban ki vannak próbálva. Részletek: [Első lépések](HU-01-Elso-lepesek).
 
 ## A foszfor különleges szabályai
 
