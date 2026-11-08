@@ -58,8 +58,8 @@ Two key rules:
 | Silage maize (Green rye, Vetch rye and sorghum count the same) | −0.070 per harvest |
 | Potato | −0.120 per harvest |
 | Sugar beet (the leaf gives part of it back) | −0.036 per harvest |
-| Cereals **forage-harvested or mown** (crop and straw both leave) | −0.035 per harvest |
-| Cereals with **baled (removed) straw** | 0 (only the continuous decomposition) |
+| Cereals **forage-harvested or mown** (crop and straw both leave) | −0.055 … −0.088 per harvest (same as baled straw) |
+| Cereals with **baled (removed) straw** | −0.055 … −0.088 per harvest (the chopped value with a minus sign: the straw's OM leaves the field) |
 | **Monthly decomposition** (mineralisation) | see below |
 
 <details>
@@ -69,12 +69,12 @@ The values are the config values (real-world annual basis) times 6 (`timeScale`)
 
 | Crop | Straw baled | Straw chopped | Forage harvest / mowing |
 |---|--:|--:|--:|
-| Winter wheat | 0 | +0.088 | −0.035 |
-| Winter barley | 0 | +0.067 | −0.035 |
-| Oat | 0 | +0.076 | −0.035 |
-| Rye | 0 | +0.074 | −0.035 |
-| Triticale | 0 | +0.080 | −0.035 |
-| Spelt | 0 | +0.055 | −0.035 |
+| Winter wheat | −0.088 | +0.088 | −0.088 |
+| Winter barley | −0.067 | +0.067 | −0.067 |
+| Oat | −0.076 | +0.076 | −0.076 |
+| Rye | −0.074 | +0.074 | −0.074 |
+| Triticale | −0.080 | +0.080 | −0.080 |
+| Spelt | −0.055 | +0.055 | −0.055 |
 | Corn | +0.068 | +0.068 | +0.068 |
 | Silage maize | −0.070 | −0.070 | −0.070 |
 | Sorghum, Green rye, Vetch rye | −0.070 | −0.070 | −0.070 |
@@ -85,7 +85,7 @@ The values are the config values (real-world annual basis) times 6 (`timeScale`)
 | Soybeans, peas, fodder peas, Faba beans | +0.110 | +0.110 | +0.110 |
 | Grass, field grass, meadow grass, alfalfa, clover (per cut) | +0.057 | +0.057 | +0.057 |
 
-Also: carrot and parsnip −0.070, green bean and beetroot 0 (cereal level). The sorghum values are estimates. The forage-harvest value (−0.035) is a midpoint between baled straw and silage maize, also an estimate.
+Also: carrot and parsnip −0.070, green bean and beetroot 0 (cereal level). The sorghum values are estimates.
 </details>
 
 ## How can I improve it
@@ -212,8 +212,8 @@ This is a game rule: in reality the humus stock can be built further, only slowl
 
 - **Manure alone is not enough in a silage rotation.** The dairy example (rotation D, Loam) falls from 3.25 % to 2.84 % over 6 game years even with manure after every silage maize harvest. Nitrogen limits how much manure you can spread before over-fertilisation starts to cost yield. This is a simulation with typical yields, not an in-game measurement.
 - **An alfalfa break turns it around.** In rotation E the alfalfa year with three cuts gives a net of about +0.17 percentage points, and over 8 years OM stays about level (3.25 % to 3.24 %). See [Crop rotations](EN-06-Crop-Rotations).
-- **Chop the straw when you can.** With baled straw cereals give 0 OM; chopped they give +0.067 … +0.088. Do not expect miracles: it only roughly covers the cereal's own humus demand.
-- **Do not forage-harvest cereals without a reason.** Forage-harvested or mown cereal gives −0.035, with baled straw 0, chopped positive.
+- **Chop the straw when you can.** Baled straw takes −0.055 … −0.088 OM per cereal harvest; chopped it gives the same amount back (+0.055 … +0.088). So the straw decides whether the cereal builds or loses OM.
+- **Do not forage-harvest cereals without a reason.** Forage-harvested or mown cereal takes −0.055 … −0.088, the same as baled straw; chopped straw gives it back.
 - **Legumes and catch crops are cheap builders.** Faba beans +0.110, oilseed radish or mustard incorporated +0.048, humus-active mix +0.072.
 - **Watch the field info box before harvest.** At a yellow "low" you are already losing yield, but you can rebuild the level in the next rotation.
 

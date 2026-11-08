@@ -58,8 +58,8 @@ Két alapszabály:
 | Silókukorica (zöldrozs, rozsos bükköny és cirok is így számít) | −0,070 aratásonként |
 | Burgonya | −0,120 aratásonként |
 | Cukorrépa (a levél visszaad egy részt) | −0,036 aratásonként |
-| Gabona **szecskázva vagy kaszával** (a termény és a szalma is lekerül) | −0,035 aratásonként |
-| Gabona, **lehordott szalmával** | 0 (csak a folyamatos lebomlás) |
+| Gabona **szecskázva vagy kaszával** (a termény és a szalma is lekerül) | −0,055 … −0,088 aratásonként (mint a lehordott szalma) |
+| Gabona, **lehordott szalmával** | −0,055 … −0,088 aratásonként (az aprított érték mínusszal: a szalma OM-je lekerül a földről) |
 | **Havi lebomlás** (mineralizáció) | lásd lejjebb |
 
 <details>
@@ -69,12 +69,12 @@ Az értékek a config-értékek (valós éves alap) hatszorosai (`timeScale`). A
 
 | Növény | Szalma lehordva | Szalma aprítva | Szecskázás / kasza |
 |---|--:|--:|--:|
-| Őszi búza | 0 | +0,088 | −0,035 |
-| Őszi árpa | 0 | +0,067 | −0,035 |
-| Zab | 0 | +0,076 | −0,035 |
-| Rozs | 0 | +0,074 | −0,035 |
-| Tritikálé | 0 | +0,080 | −0,035 |
-| Tönköly | 0 | +0,055 | −0,035 |
+| Őszi búza | −0,088 | +0,088 | −0,088 |
+| Őszi árpa | −0,067 | +0,067 | −0,067 |
+| Zab | −0,076 | +0,076 | −0,076 |
+| Rozs | −0,074 | +0,074 | −0,074 |
+| Tritikálé | −0,080 | +0,080 | −0,080 |
+| Tönköly | −0,055 | +0,055 | −0,055 |
 | Szemes kukorica | +0,068 | +0,068 | +0,068 |
 | Silókukorica | −0,070 | −0,070 | −0,070 |
 | Cirok, zöldrozs, rozsos bükköny | −0,070 | −0,070 | −0,070 |
@@ -85,7 +85,7 @@ Az értékek a config-értékek (valós éves alap) hatszorosai (`timeScale`). A
 | Szója, borsó, takarmányborsó, lóbab | +0,110 | +0,110 | +0,110 |
 | Fű, szántóföldi fű, mezei fű, lucerna, here (vágásonként) | +0,057 | +0,057 | +0,057 |
 
-További: sárgarépa és paszternák −0,070, zöldbab és cékla 0 (gabonaszint). A cirok értékei becslések. A szecskázás (−0,035) a lehordott szalma és a silókukorica közötti felezőpont, szintén becslés.
+További: sárgarépa és paszternák −0,070, zöldbab és cékla 0 (gabonaszint). A cirok értékei becslések.
 </details>
 
 ## Hogyan javíthatom
@@ -212,8 +212,8 @@ Ez játékszabály: a valóságban a talaj humuszkészlete tovább is építhet�
 
 - **A trágya egyedül nem elég a silóforgóban.** A tehenészeti példa (D forgó, vályog) 6 játékév alatt 3,25 %-ról 2,84 %-ra csökken, pedig minden silókukorica után trágya megy ki. A nitrogén korlátozza, mennyi trágyát szórhatsz ki, mielőtt a túltrágyázás büntetni kezd. Ez szimuláció tipikus hozamokkal, nem játékbeli mérés.
 - **A lucerna-szünet megfordítja.** Az E forgóban a lucernás év három kaszálással nettó kb. +0,17 %-pontot ad, és 8 év alatt az OM nagyjából szinten marad (3,25 % → 3,24 %). Lásd [Vetésforgók](HU-06-Vetesforgok).
-- **Aprítsd a szalmát, ha tudod.** Lehordott szalmánál a gabona OM-je 0, aprítva +0,067 … +0,088. Csodát ne várj tőle: nagyjából csak a gabona saját humuszigényét fedezi.
-- **A gabonát ne szecskázd ok nélkül.** Szecskázva vagy kaszával −0,035, lehordott szalmával 0, aprítva pozitív.
+- **Aprítsd a szalmát, ha tudod.** Lehordott szalma aratásonként −0,055 … −0,088 OM-et visz el, aprítva ugyanennyit ad vissza (+0,055 … +0,088). A szalma sorsa dönti el, hogy a gabona épít vagy veszít.
+- **A gabonát ne szecskázd ok nélkül.** Szecskázva vagy kaszával −0,055 … −0,088, mint a lehordott szalmánál; aprított szalma visszaadja.
 - **A pillangósok és takarónövények olcsó építők.** Lóbab +0,110, olajretek vagy mustár bedolgozva +0,048, humuszaktív keverék +0,072.
 - **Nézd meg a mezőinfót aratás előtt.** Sárga „alacsony" jelzésnél már veszítesz a hozamból, de a szintet a következő forgóban visszaépítheted.
 
