@@ -39,22 +39,22 @@ What you see in the log:
 
 Sets **every pixel** of the given field to one value. The whole field becomes uniform (the variation between pixels is lost).
 
-- **P, K:** the value is kg/ha (P₂O₅ or K₂O). A negative value becomes 0.
-- **OM:** the value is the **distance from the soil type target in percentage points** (the OM map is relative). `-0.5` means 0.5 points below the target, `0` is exactly the target, `0.5` is above it.
-- The value is rounded to the map step (P 25, K 40, OM 0.0243) and cut to the stored range: P 0 – 775, K 0 – 1240, OM −4.01 … +2.19 from the target.
+- **P, K:** the value is the **distance from the soil type target in kg/ha** (P₂O₅ or K₂O), like OM. `-120` means 120 kg/ha below the target, `0` is exactly the target, `50` is 50 above it. It is not the content in the soil.
+- **OM:** the value is the **distance from the soil type target in percentage points**. `-0.5` means 0.5 points below the target, `0` is exactly the target, `0.5` is above it.
+- The value is rounded to the map step (P 5, K 5, OM 0.0243) and cut to the allowed range: P −600 … +300 (the soft cap of spreading), K −600 … +675, OM −4.01 … +2.19 from the target.
 - `<fieldId>` is the field number as the game numbers its fields.
 - On an unsampled field the layer stays hidden: the field info box and the map show the new value only after soil sampling (harvest and the yield factor use the new value straight away).
 
 **Examples:**
 
 ```
-vtszNutrientSet 1 P 300
-vtszNutrientSet 1 K 800
+vtszNutrientSet 1 P -150
+vtszNutrientSet 1 K -120
 vtszNutrientSet 1 OM -0.5
 vtszNutrientSet 1 OM 0
 ```
 
-A reply looks like `P of field 1 set to 300 kg/ha P2O5 (level 12)`. For a wrong field number: `Field not found: …`. For an unknown nutrient: `Unknown nutrient: …`. With a missing parameter the command prints a usage message.
+A reply looks like `P of field 1 set to -150 kg/ha P2O5 (level 90)`. For a wrong field number: `Field not found: …`. For an unknown nutrient: `Unknown nutrient: …`. With a missing parameter the command prints a usage message.
 
 What it is good for:
 
@@ -73,7 +73,7 @@ A self-test of the P, K and OM maps. The result is in `log.txt`, one line per ch
 
 At the end there is a `SUMMARY` line, and the console prints a summary: `vtszSelfTest pass=… fail=… warn=… skip=… (… ms) - details in log.txt`. Without a parameter, `all` runs (without `world`).
 
-![Screenshot coming soon: log.txt excerpt with the [VTSZ-NUT] startup lines (P map 2048 x 2048, 5 bit, step 25) and a vtszSelfTest SUMMARY line](images/placeholder-technical-console-log.svg)
+![Screenshot coming soon: log.txt excerpt with the [VTSZ-NUT] startup lines (P map 2048 x 2048, 8 bit, step 5) and a vtszSelfTest SUMMARY line](images/placeholder-technical-console-log.svg)
 
 <details>
 <summary>Test groups and what they check</summary>
@@ -114,15 +114,15 @@ A developer performance meter; players do not need it. `start` wraps the mod's h
 
 A quick check in single player on Szalók, with `FS25_precisionFarming` and `FS25_0_TRPFConfigurator` active. The full test list and its state is in `TESTS.md`.
 
-1. **Loading.** On a new savegame the log contains the line `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new` (K: 5 bit, step 40; OM: 8 bit, step 0.0243), and there is no `Error`. On a loaded savegame the line ends with `, loaded from savegame`.
+1. **Loading.** On a new savegame the log contains the line `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (K: 8 bit, step 5; OM: 8 bit, step 0.0243), and there is no `Error`. On a loaded savegame the line ends with `, loaded from savegame`.
 2. **Map menu.** ESC › Map: the PF selector shows Phosphorus, Potassium and Organic matter. With a soil sampler you can uncover the layers, with a red-yellow-green legend.
-3. **Setting a value.** `vtszNutrientSet 1 P 300`: the field info box shows 300 kg/ha P2O5 in the Phosphorus (P2O5) line, together with the target and a "low" or "very low" label where the yield factor calls for it.
+3. **Setting a value.** `vtszNutrientSet 1 P -150`: with a crop on the field the Phosphorus (P2O5, vs. target) line shows `-150 kg/ha P2O5`, with a "low" label because the yield factor is about 0.91. `-250` gives "very low". For K, `vtszNutrientSet 1 K -120` shows `-120 kg/ha K2O`, on every crop.
 4. **Application.** `vtszNutrientDebug on`, then spread manure: the log writes a `spray fillType=MANURE l/ha=... P=... K=... OM=...` line and the layer rises.
 5. **Harvest.** The log writes a `harvest P actual=... target=... factor=...` line, the levels drop, and the yield is lower than the PF value only below the target.
-6. **Saving.** Save, quit, load: the levels stay. The savegame folder holds `vtsz_pMap.grle`, `vtsz_kMap.grle`, `vtsz_omMap8.grle` and `vtsz_productMap.grle` (the last product applied, server only).
+6. **Saving.** Save, quit, load: the levels stay. The savegame folder holds `vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle` and `vtsz_productMap.grle` (the last product applied, server only).
 7. **Catch crops.** When you incorporate or mulch oilseed radish or mustard, OM rises a little.
    - **OM decomposition:** `vtszNutrientSet 1 OM 0` (sets it to the target), then after one game period (month) change the log contains an `[VTSZ-NUT] OM mineralisation period N: soil…=…` line. OM drops the most in the summer months; about −0.070 percentage points per game year on loam. `vtszSelfTest mineral` checks the calculation.
-   - **K leaching:** set a soil type 1 field above the target (500), for example `vtszNutrientSet <fieldId> K 700`, and wait for a period change: the log writes a `K leaching period N` line, and K loses about 40 kg/ha per year (soil type 1). A field below the target does not lose any.
+   - **K leaching:** set a soil type 1 field above the target (0), for example `vtszNutrientSet <fieldId> K 100` (100 kg/ha above the target), and wait for a period change: the log writes a `K leaching period N` line, and K loses about 40 kg/ha per year (soil type 1). A field below the target does not lose any.
 8. **Dedicated server.** Repeat steps 4–6; the clients should see the same thing. This step is **not tested yet**, because multiplayer is not tested.
 
 State according to `TESTS.md`: steps 1–3 are tested in game; the calculation of application (4) is confirmed by the self-test and the product lock is tested in game; the harvest log (5) exists in game, but most of the per-crop removals have not been walked through; catch crops are tested in game. Saving and loading (6) and the timing of decomposition and leaching (7) have not been tried through in game yet, their calculation is confirmed by the self-test. Step 8 is not tested because of multiplayer.

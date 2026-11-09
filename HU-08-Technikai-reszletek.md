@@ -17,17 +17,19 @@ A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképén
 
 | | Foszfor (P₂O₅) | Kálium (K₂O) | Szerves anyag (OM) |
 |---|---|---|---|
-| Egység | kg P₂O₅/ha | kg K₂O/ha | %-pont a talajtípus céljától (**relatív**) |
-| Bitmélység, lépés | 5 bit, 25 kg | 5 bit, 40 kg | 8 bit, 0,0243 % |
-| Tartomány | 0 – 775 | 0 – 1240 | −4,01 … +2,19 a céltól |
-| Jelmagyarázat ablaka | 300 – 700 | 400 – 1000 | −1,4 … +0,2 |
-| Mentésfájl | `vtsz_pMap.grle` | `vtsz_kMap.grle` | `vtsz_omMap8.grle` |
+| Egység | kg P₂O₅/ha a talajtípus céljától (**relatív**) | kg K₂O/ha a talajtípus céljától (**relatív**) | %-pont a talajtípus céljától (**relatív**) |
+| Bitmélység, lépés | 8 bit, 5 kg | 8 bit, 5 kg | 8 bit, 0,0243 % |
+| Tartomány | −600 … +675 a céltól (kijuttatás +300-ig) | −600 … +675 a céltól | −4,01 … +2,19 a céltól |
+| Jelmagyarázat ablaka | −300 … +100 | −500 … +500 | −1,4 … +0,2 |
+| Mentésfájl | `vtsz_pMap8.grle` | `vtsz_kMap8.grle` | `vtsz_omMap8.grle` |
 
 - A tartomány **kemény korlát**. Ami fölé kerülne, elvész: a határ fölé szórt tápanyag pazarlás. Ez játékszabály, nem a valóság (a valóságban a foszfor a talajban marad).
-- Egy pixel értéke mindig a lépés többszöröse. Ezért mutathat egy talajminta 25 kg (P) vagy 40 kg (K) eltérést a „valódi" értéktől.
+- A foszfornak ezen felül **lágy plafonja** van: a kijuttatás (és a `vtszNutrientSet`) a célnál +300 kg/ha-nál megáll, a kemény korlát (+675) előtt. A pH-hoz igazított cél a plafon alatt egy lépéssel (+295) van levágva.
+- Egy pixel értéke mindig a lépés többszöröse. Ezért mutathat egy talajminta 5 kg (P, K) eltérést a „valódi" értéktől.
+- A három térkép mind **relatív**: a 0 a talajtípus célja. A térkép csak a talaj állapotát mutatja. A K célja minden növénynél a talajtípus célja, a foszfornál a pH-hatás a hozamtényezőben, a sor színében és az „alacsony felvehetőség (pH)” szövegben jelenik meg.
 - A jelmagyarázat ablaka csak a megjelenítést érinti. A térkép színe az ablakon belül folytonos átmenet (piros, sárga, zöld). A 8 jelmagyarázat-sáv a szűrő és a színminták miatt van. Az ablakon kívüli érték a szélső színt kapja. Színtévesztő módban narancs, fehér, kék az átmenet.
-- Az OM térkép azért relatív, hogy mind a négy talajtípuson ugyanaz a szín jelentse ugyanazt (zöld = a célon vagy fölötte). A részletek a [Szerves anyag](HU-04-Szerves-anyag) oldalon vannak.
-- Indításkor a log ezt írja: `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new`. Betöltött mentésnél a sor vége `loaded from savegame`.
+- A térképek azért relatívak, hogy mind a négy talajtípuson ugyanaz a szín jelentse ugyanazt. Az OM részletei a [Szerves anyag](HU-04-Szerves-anyag), a P és K részletei a [Foszfor](HU-02-Foszfor) és a [Kálium](HU-03-Kalium) oldalon vannak.
+- Indításkor a log ezt írja: `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new`. Betöltött mentésnél a sor vége `loaded from savegame`.
 
 ## Kijuttatás
 
@@ -50,7 +52,7 @@ Egy pixel **termékenként csak egyszer változik egy menetben**. Így nem dupl�
 
 ## Véletlen kerekítés (miért térnek el a pixelek)
 
-A legtöbb változás kisebb egy térképszintnél. Példa: 25 000 l/ha hígtrágya +42,5 kg P₂O₅ = 1,7 szint (a lépés 25 kg).
+A legtöbb változás nem pontosan a lépés többszöröse. Példa: 25 000 l/ha hígtrágya +42,5 kg P₂O₅ = 8,5 szint (a lépés 5 kg).
 
 - A mod a változás **egész részét** minden pixelre ráteszi, a **maradékot** a pixelek negyed-negyed csoportjaira osztja, és ami egy negyednél is kisebb, azt **véletlenszerűen kerekíti**.
 - Ezért egyenletes szórás után is eltérnek a pixelek (egyik +1, másik +2 szintet kap), a **mezőátlag viszont pontos**. Nagy mezőn a véletlen kiátlagolódik, kis foltokon nem.
@@ -63,7 +65,7 @@ Gyakorlati következmény: ne a mezőinfó egyetlen pixelének értékéből ít
 
 Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamtényezőt**, és beírja a hozamba. Az elvonás számait a [Foszfor](HU-02-Foszfor), [Kálium](HU-03-Kalium) és [Szerves anyag](HU-04-Szerves-anyag) oldalak tartalmazzák, a [Vetésforgók](HU-06-Vetesforgok) oldal pedig számpéldákat.
 
-**A tényező a vágószerkezet alatti pixelekből jön.** A PF minden aratási lépésben megadja a learatott pixeleket; a mod ezekre számolja térképenként a hozamtényezőt (talajtípusonként, pixelszámmal súlyozva), a PF **saját szűrőjével**. A tényező a pH-hoz igazított és növényfüggő célértékhez viszonyított különbségből adódik.
+**A tényező a vágószerkezet alatti pixelekből jön.** A PF minden aratási lépésben megadja a learatott pixeleket; a mod ezekre számolja térképenként a hozamtényezőt (talajtípusonként, pixelszámmal súlyozva), a PF **saját szűrőjével**. A tényező a pH-hoz igazított célértékhez viszonyított különbségből adódik.
 
 **Az utolsó aratási lépés tényezője érvényes.** Új tényező csak friss aratási lépés után keletkezik; két lépés között (például a gép egy pillanatra nem arat) az utolsó érték marad. Két menet ugyanazon a mezőn eltérő tényezőt kaphat, ha a térkép a két helyen eltér.
 
@@ -87,8 +89,9 @@ Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamté
 
 - **Aratáskor** a mod a pH-t a PF pH-térképéből olvassa, **a gép (kombájn, kaszálógép) helyén**. Ehhez **nem kell talajmintavétel**: a talajnak akkor is van pH-ja, ha te még nem fedted fel.
 - **A mezőinfóban** a kurzor alatti pixel pH-ját használja.
-- A pH a foszfor célértékét változtatja: a cél osztódik a pH-hoz tartozó felvehetőségi aránnyal. A „(pH-hoz igazítva)" megjegyzés csak akkor jelenik meg a mezőinfóban, ha a felvehetőség 0,97 alatt van. A számok és a példák a [Foszfor](HU-02-Foszfor) oldalon vannak.
-- Az igazított célt a mod a térkép maximuma mínusz egy lépésnél (P: 750 kg/ha) levágja, hogy a teljesen feltrágyázott tábla mindig elérhesse az 1,0 hozamtényezőt. Ez a szabály a hozamtényezőre, a mezőinfóra és az automatikus mennyiségre egyaránt érvényes.
+- A pH a foszfor célértékét változtatja: a cél osztódik a pH-hoz tartozó felvehetőségi aránnyal. A mezőinfóban ez az „alacsony felvehetőség (pH)” szövegként jelenik meg, csak akkor, ha a talaj a célon vagy fölötte van, és a hozamtényező csak a pH miatt van 0,99 alatt. A számok és a példák a [Foszfor](HU-02-Foszfor) oldalon vannak.
+- Az igazított célt a mod a lágy plafon mínusz egy lépésnél (P: +295 kg/ha a talajcélhoz képest) levágja, hogy a teljesen feltrágyázott tábla mindig elérhesse az 1,0 hozamtényezőt. A Szalók talajtípusain pH 5,0-nál a legnagyobb igazított cél +257 (vályog), ezért a vágás nem számít. Ez a szabály a hozamtényezőre érvényes. Az automatikus mennyiség nem veszi figyelembe a pH-t.
+- Relatív térképen a pH-hatás a talajcél és a növény extrája együttesére számít: (talajcél + extra) / felvehetőség − talajcél. Ez jelenik meg a mezőinfó **célértékében**.
 
 ## Mezőinfó és mintavétel
 
@@ -103,7 +106,8 @@ Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamté
 | 0,90 alatt | piros, figyelmeztető jellel | „nagyon alacsony" |
 
 - Színtévesztő módban a mod saját színeket használ.
-- A P és K sor `érték / cél` alakú. Az OM sor a **céltól való távolságot** mutatja (`%+.2f %`, például −0,32 %). Ha a kurzor alatt nincs növény vagy talajtípus, a sor csak az aktuális értéket mutatja.
+- Mindhárom sor a **céltól való távolságot** mutatja: P és K `%+d kg/ha`, például `-120 kg/ha K2O`, OM `%+.2f %`, például −0,32 %.
+- A P sora is egyetlen szám. A pH nem változtatja, de a sor színében és a hozamtényezőben benne van; az automatikus mennyiség az egyszerű távolságot használja, a pH-t nem. Az OM soránál sincs második szám. Ha a kurzor alatt nincs növény vagy talajtípus, a sor csak az aktuális értéket mutatja.
 - **A felfedetlen (nem mintavételezett) talajt csak a felület rejti el**: a mezőinfó, a térkép és az automatikus mennyiség nem lát belőle semmit. A kijuttatás, az aratás és a hozamtényező mindig a **valós értékkel** számol, mintavétel nélkül is.
 - A mod nem ír saját hozamadatot a PF mezőinfó dobozába (a PF ott csak N-adatot kezel). A tényező ettől még eljut a mezőinfó „várható hozam" sorába; ezt a sort játékban még nem ellenőriztük.
 
@@ -124,7 +128,7 @@ Ezek **játékidőszakonként (havonta)**, a hónapváltáskor futnak le, **csak
 | Folyamat | Melyik térkép | Mit csinál |
 |---|---|---|
 | Lebomlás (mineralizáció) | OM | A talajtípus céljának éves törtrészét veszi el, évszakos súlyokkal: télen alig, nyár közepén a legtöbb. |
-| Kimosódás | K | Csak a talajtípus **célja fölötti** tartalom mosódik ki, talajtípusonként (kg K₂O/ha/év), nedves hónapokban több. A hiányos talaj nem veszít. |
+| Kimosódás | K | Csak a talajtípus **célján (a térképen 0) vagy fölötte** lévő tartalom mosódik ki, talajtípusonként (kg K₂O/ha/év), nedves hónapokban több. A hiányos talaj nem veszít. |
 | Nitrogén-felszabadulás | OM → PF N térkép | A lebomló szerves anyag nitrogént ad a PF N térképének, ugyanazzal az évszakos eloszlással. |
 
 - Mindhárom a [véletlen kerekítés](#véletlen-kerekítés-miért-térnek-el-a-pixelek) szabályát használja, ezért a mezőátlag pontos.
@@ -152,12 +156,12 @@ A mentési mappában (a `.grle` fájlok):
 
 | Fájl | Tartalom |
 |---|---|
-| `vtsz_pMap.grle` | foszfor térkép |
-| `vtsz_kMap.grle` | kálium térkép |
+| `vtsz_pMap8.grle` | foszfor térkép (a `8` a bitmélység) |
+| `vtsz_kMap8.grle` | kálium térkép (a `8` a bitmélység) |
 | `vtsz_omMap8.grle` | szerves anyag térkép (a `8` a bitmélység) |
 | `vtsz_productMap.grle` | az utolsó kijuttatott termék pixelenként (5 bit, csak szerveren) |
 
-- A nem 5 bites térkép fájlnevében szerepel a bitmélység. Ha egy térképnél megváltoztatják a bitmélységet (térképkészítői beállítás), **új térkép indul a kezdőértékekből**, a régi fájl figyelmen kívül marad. Lásd a [Térképkészítőknek](HU-07-Terkepkeszitoknek) oldalt.
+- A nem 5 bites térkép fájlnevében szerepel a bitmélység. A P és K térkép korábban 5 bites volt (`vtsz_pMap.grle`, `vtsz_kMap.grle`), az új relatív változat 8 bites. A régi fájlt a mod nem tölti be, ezért a korábbi mentésben a P és K a kezdőértékekről indul újra. Ha egy térképnél megváltoztatják a bitmélységet (térképkészítői beállítás), **új térkép indul a kezdőértékekből**, a régi fájl figyelmen kívül marad. Lásd a [Térképkészítőknek](HU-07-Terkepkeszitoknek) oldalt.
 - Ha a mentett térkép mérete eltér a PF talajtérképétől, a mod figyelmeztet, és a kezdőértékekből újraépíti.
 - Új mentésnél (vagy ha a mod egy meglévő mentéshez kerül) a térkép a kezdőértékekből indul, talajtípusonként 4 zajszinttel.
 - A mod eltávolításának és a fájlok sérülésének kezelése még nincs tesztelve.

@@ -31,12 +31,12 @@ The mod creates three new maps (phosphorus, potassium, organic matter) at the si
 
 - **On a new savegame**, the three maps start from the starting values.
 - **On an existing savegame the mod has never been in**, the same happens: the mod finds no saved maps, so it builds them from the starting values. The earlier history of your save (past harvests, manure) does not count. The field starts as if the mod began now.
-- **On a savegame that already used the mod**, the mod loads the saved maps (`vtsz_pMap.grle`, `vtsz_kMap.grle`, `vtsz_omMap8.grle`). Saving and loading is **not yet tested** in game (neither in single player nor in multiplayer).
+- **On a savegame that already used the mod**, the mod loads the saved maps (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`). Phosphorus and potassium were stored in a different format (5 bit, absolute values) in earlier versions of the mod; those old files (`vtsz_pMap.grle`, `vtsz_kMap.grle`) are ignored, and the two maps start again from the starting values. Saving and loading is **not yet tested** in game (neither in single player nor in multiplayer).
 
 To check that the mod loaded, look for `[VTSZ-NUT]` lines in `log.txt` (in the game's user folder):
 
 ```
-[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new
+[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new
 ```
 
 `new` at the end means a fresh map, `loaded from savegame` means it was read from the save. All three maps (P, K, OM) write a line like this. If there is no `[VTSZ-NUT]` line, or an `Error` next to it, the mod did not load properly. Check that both requirements are enabled.
@@ -60,23 +60,27 @@ Colours run from red through yellow to green: red is low, green is high. In colo
 
 | Layer | Legend range |
 |---|---|
-| Phosphorus | 300 – 700 kg/ha P₂O₅ |
-| Potassium | 400 – 1000 kg/ha K₂O |
+| Phosphorus | −300 … +100 kg/ha P₂O₅ from the target |
+| Potassium | −600 … +300 kg/ha K₂O from the target (green up to +200, blue only above that, where over-fertilising starts to cost yield) |
 | Organic matter | −1.4 … +0.2 percentage points from the target (not yet checked in game on all four soil types) |
 
-The **organic matter map is relative**: it does not show the percentage itself, but how far the soil is from the target value of its soil type. Green means "at or above target" on every soil type, red means far below. (The yellow at about −0.6 and red at about −1.2 are not yet checked in game.) More on the [Organic matter](EN-04-Organic-Matter) page.
+**All three maps are relative**: they do not show the content of the soil itself, but how far the soil is from the target value of its soil type. `0` is exactly on the target, minus is a deficit, plus is a surplus, and the same colour means the same on every soil type. Green means "at or above target", red means far below. (For organic matter, the yellow at about −0.6 and red at about −1.2 are not yet checked in game.) More on the [Phosphorus](EN-02-Phosphorus), [Potassium](EN-03-Potassium) and [Organic matter](EN-04-Organic-Matter) pages.
+
+The map shows the **soil**. The potassium target is the same for every crop. For phosphorus, an acid or alkaline soil lowers the yield factor, and that shows in the line colour and in the field info text.
 
 ### In the field info box
 
-When you stand on a sampled field, the field info box shows three new lines. Example for phosphorus:
+When you stand on a sampled field, the field info box shows three new lines. Example for potassium:
 
 ```
-Phosphorus (P2O5): 525 kg/ha P2O5 / 706 kg/ha P2O5
+Potassium (K2O, vs. target): -120 kg/ha K2O
 ```
 
-The first number is the current value in the soil. The second is the target value for the crop on the field and the soil type. When the mod raises the target because of soil pH, the line ends with " (pH-adjusted)" (see [Phosphorus](EN-02-Phosphorus)). The potassium line looks the same (`Potassium (K2O)`).
+This is the map value: the distance of the soil from its target (here 120 kg below). The potassium target is the same for every crop, so there is only this one number, and the automatic rate spreads exactly this gap.
 
-Organic matter has no "current / target" pair, only the distance from the target, for example `Organic matter (vs. target): -0.32 %`.
+The phosphorus line (`Phosphorus (P2O5, vs. target)`) shows one number as well: the plain distance from the soil type target, for example `-150 kg/ha P2O5`. The soil pH does not change the number, but it changes the line colour and the yield factor. If the soil holds enough phosphorus but the pH keeps the plants from using it, the line says `low availability (pH)`. Fix that with lime, more phosphorus does not help (see [Phosphorus](EN-02-Phosphorus)).
+
+Organic matter shows only the distance from the target, for example `Organic matter (vs. target): -0.32 %`.
 
 The colour of the line and the word after it show the **yield factor**, meaning how much this nutrient holds back the crop:
 
@@ -86,7 +90,7 @@ The colour of the line and the word after it show the **yield factor**, meaning 
 | Yellow | 0.90 – 0.99 | low |
 | Red (orange in colour-blind mode) | below 0.90 | very low, with a warning icon |
 
-When there is no crop or soil type under the cursor, the line shows only the current value, without a target.
+When there is no crop or soil type under the cursor, the line shows only the map value, without a target.
 
 ![Screenshot coming soon: Field info box on a sampled field: the three nutrient lines with colours and the 'low' label](images/placeholder-getting-started-fieldinfo.svg)
 
@@ -99,7 +103,7 @@ On a sprayer or spreader, the HUD shows the application rate and how much N, P�
 ## Your first season
 
 1. **Take soil samples** on the field and look at all three layers in the map menu.
-2. **Read the field info box** in the middle of the field: which line is yellow or red? The scarcer of phosphorus and potassium limits the yield, and organic matter is a separate multiplier on top.
+2. **Read the field info box** in the middle of the field: which line is yellow or red, and how far below 0 is the map value? The scarcer of phosphorus and potassium limits the yield, and organic matter is a separate multiplier on top.
 3. **Pick a product.** Phosphorus shortage needs a product with phosphorus, potassium shortage one with potassium. Mineral fertiliser does not raise organic matter: that takes manure, straw, legumes or catch crops. [Products and application](EN-05-Products-and-Application) lists the products.
 4. **Use the automatic rate.** For P and K products the mod has its own automatic application rate (Precision Farming's own automatic rate only handles nitrogen).
 5. **Harvest**, and see how much the crop took. Harvest lowers phosphorus and potassium, and organic matter as well.

@@ -111,7 +111,7 @@ Targets are under `targets`, per soil type (P and K in kg/ha, OM in %). Starting
 ```xml
 <nutrientMap id="P">
   <initialValues>
-    <initialValue soilTypeIndex="1" levels="13 15 17 19"/>
+    <initialValue soilTypeIndex="1" deltas="-95 -45 5 55"/>
   </initialValues>
   <targets>
     <target soilTypeIndex="1" value="420"/>
@@ -119,9 +119,10 @@ Targets are under `targets`, per soil type (P and K in kg/ha, OM in %). Starting
 </nutrientMap>
 ```
 
-- P and K: `levels` are **levels**, not kg. One level is 25 kg for P and 40 kg for K, so level 13 is 325 kg/ha of P. If you give fewer than four numbers, the last one is repeated.
-- OM: the map is **relative**, it stores the distance from the soil type target. Give starting values as `deltas` (percentage points from the target, for example `-0.8 -0.2 0.4 0.8`), not as `levels`. The config keeps the worst start at −0.8 percentage points, so the OM yield factor never starts below 0.92 on a new map.
-- The storage limit of the map is 775 kg/ha for P and 1240 kg/ha for K (32 levels in the config). Keep the target below it.
+- All three maps are **relative**: they store the distance from the soil type target, and `0` is the target. Give starting values as `deltas`: kg/ha from the target for P and K (for example `-95 -45 5 55`), percentage points for OM (for example `-0.8 -0.2 0.4 0.8`). If you give fewer than four numbers, the last one is repeated. `levels` are raw stored levels (on a relative map 120 = on target); `deltas` is easier.
+- The `target` is still needed: it is the zero of the map, and it drives the pH effect on P, the OM decomposition and the nitrogen release. Changing a target moves what `0` means in soil content.
+- The config keeps the worst start at −150 kg/ha for P and −180 kg/ha for K (yield factor about 0.91 for both) and at −0.8 percentage points for OM (0.92), so no map starts below 0.90.
+- The stored range is −600 … +675 kg/ha for P and K (256 levels of 5 kg, `levelOffset` 120). The −600 end is where the yield factor reaches its floor of 0.65. P also has a soft cap, `maxUnits` 300: spreading never raises a pixel above +300. Keep it above +260, because loam at pH 5.0 needs +257.
 - Give a `target` row for every soil type index your map uses. The code treats a missing target as "no value"; what exactly happens for a soil type you left out is not tested.
 
 ### Removal for crops your map adds
@@ -201,18 +202,20 @@ The OM gain of a catch crop is `destroyGain` in the OM `fruitRequirement` row. W
 | Attribute | Meaning | P | K | OM |
 |---|---|---|---|---|
 | `id` | `P`, `K` or `OM` | P | K | OM |
-| `numChannels` | bit depth (the save file name depends on it) | 5 | 5 | 8 |
-| `step` | value of one level in the map's unit | 25 | 40 | 0.0243137 |
-| `unitFormat` | display format | `%d kg/ha P2O5` | `%d kg/ha K2O` | `%+.2f %%` |
-| `legendMin`, `legendMax` | legend window (8 colour bands) | 300 / 700 | 400 / 1000 | −1.4 / 0.2 |
-| `levelOffset` | integer, ≥ 0. If > 0 the map is relative (stored around the target) | none | none | 165 |
+| `numChannels` | bit depth (the save file name depends on it) | 8 | 8 | 8 |
+| `step` | value of one level in the map's unit | 5 | 5 | 0.0243137 |
+| `unitFormat` | display format | `%+d kg/ha P2O5` | `%+d kg/ha K2O` | `%+.2f %%` |
+| `legendMin`, `legendMax` | legend window (default 8 colour bands, `numBands` sets another count, K uses 15) | −300 / 100 | −600 / 300 | −1.4 / 0.2 |
+| `surplusFrom` | with `surplusColors`: where green ends and the blue surplus colour starts (K: 200, the start of the oversupply penalty) | 0 | 200 | 0 |
+| `levelOffset` | integer, ≥ 0. If > 0 the map is relative (stored around the target): value = (level − `levelOffset`) × `step` | 120 | 120 | 165 |
+| `maxUnits` | soft cap in map units: spreading and `vtszNutrientSet` never raise a pixel above it. Without it only the stored maximum limits | 300 | none | none |
 | `strawChopperGain` | OM/P/K gain for chopped straw (default: the crop's `strawGain`) | 0 | 0 | 0 |
 | `catchCropGain` | catch crop gain (default: the crop's `destroyGain`) | 0 | 0 | 0.008 |
 | `yieldScaling` | how strongly the harvest change follows the yield (1 full, 0 fixed) | 1 (default) | 1 (default) | 0.5 |
 | `timeScale` | time multiplier of all changes, ≥ 0 | 1 (default) | 1 (default) | 6 |
-| `targetRemovalShare` | crop target = soil target × `targetScale` + this × main product removal, ≥ 0 | 0 (default) | 0.5 | 0 (default) |
+| `targetRemovalShare` | crop target = soil target × `targetScale` + this × main product removal, ≥ 0. On a relative map the map shows the soil only, and this part is the crop's extra over the soil target. The default config uses 0 for P and K, so the target is the soil type target for every crop | 0 (default) | 0 (default) | 0 (default) |
 
-`levelOffset`, `yieldScaling` and `timeScale` are not written on the P and K maps in the config, so the defaults apply (`levelOffset` 0, `yieldScaling` 1, `timeScale` 1).
+`yieldScaling` and `timeScale` are not written on the P and K maps in the config, so the defaults apply (`yieldScaling` 1, `timeScale` 1).
 
 </details>
 
@@ -228,7 +231,7 @@ The OM gain of a catch crop is `destroyGain` in the OM `fruitRequirement` row. W
 | `gain` | gain per harvest (OM) |
 | `strawGain` | gain instead of `removalStraw` when the straw chopper is on (default: `strawChopperGain`) |
 | `destroyGain` | gain when the catch crop is ploughed in (default: `catchCropGain`) |
-| `targetScale` | multiplier of the soil target for this crop (default 1) |
+| `targetScale` | multiplier of the soil target for this crop (default 1); on a relative map the crop's extra over the soil target is target × (`targetScale` − 1) |
 | `targetRemovalShare` | this crop's own share in the target (overrides the map value) |
 
 The default of an unset `removal` and `removalStraw` is 0, and of `targetScale` it is 1.
@@ -240,7 +243,7 @@ The default of an unset `removal` and `removalStraw` is 0, and of `targetScale` 
 
 | Element | Attributes | Default in the config |
 |---|---|---|
-| `initialValues/initialValue` | `soilTypeIndex`, `levels` (P, K) or `deltas` (OM, percentage points from the target) | see the config |
+| `initialValues/initialValue` | `soilTypeIndex`, `deltas` (distance from the target: kg/ha for P and K, percentage points for OM) or `levels` (raw stored levels, only for a map without `levelOffset`) | see the config; P loam −150 −75 0 75, K loam −180 −100 20 100 |
 | `targets/target` | `soilTypeIndex`, `value` | P 420/500/600/460, K 500/700/740/820, OM 1.8/2.5/3.2/4.0 |
 | `yieldMappings/yieldMapping` | `difference`, `yieldFactor` (linear between keys) | see the config |
 | `phEfficiency/key` (P only) | `ph`, `value` (clamped to 0.3–1, sorted by pH; outside the range the first / last value holds) | 5.0 → 0.70 … 6.2–7.2 → 1.00 … 8.2 → 0.80 |
@@ -249,7 +252,7 @@ The default of an unset `removal` and `removalStraw` is 0, and of `targetScale` 
 | `leaching` (K only) | `weights` (12 values), `rate`: `soilTypeIndex`, `value` (kg K₂O/ha/year) | weights 0.16 0.12 0.08 0.06 0.03 0.02 0.03 0.06 0.10 0.11 0.11 0.12; rates 40/25/15/10 |
 | `mineralisation` (OM only) | `rate` (yearly loss as a fraction of the target), `weights` (12 values), `nPerPercent` (kg N/ha/year per 1 % OM) | 0.00365; weights 0.06 0.09 0.11 0.13 0.15 0.15 0.12 0.08 0.05 0.02 0.02 0.02; 8 |
 
-Leaching only affects content above the soil type target. Leaving out the `leaching` block in a map's `map.xml` does not switch leaching off, because the mod config is loaded before the map and stays. To switch it off, have the map give the `rate` values as 0. `rate="0"` in `mineralisation` switches off OM decomposition and the nitrogen release.
+Leaching only affects content at or above the soil type target (0 or more on the map). Leaving out the `leaching` block in a map's `map.xml` does not switch leaching off, because the mod config is loaded before the map and stays. To switch it off, have the map give the `rate` values as 0. `rate="0"` in `mineralisation` switches off OM decomposition and the nitrogen release.
 
 </details>
 
@@ -258,8 +261,8 @@ Leaching only affects content above the soil type target. Leaving out the `leach
 
 | Block | Attributes | Default | Effect |
 |---|---|---|---|
-| `<balance>` | `inputScale`, `removalScale`, `yieldReference` | 1, 1, 1.5 | `inputScale`: application, harvest gain, catch crop gain. `removalScale`: harvest removal, OM decomposition and the nitrogen it releases, K leaching, the crop part of `targetRemovalShare`, the removal term of the automatic rate (0 stops decomposition and nitrogen release too). `yieldReference`: the Precision Farming yield multiplier the removals are meant for; 0 switches yield scaling off |
-| `<autoRate>` | `buildYears`, `maxLitersPerHa` | 3, 2500 | build-up time of the automatic P/K rate (years, at least 1) and its upper limit |
+| `<balance>` | `inputScale`, `removalScale`, `yieldReference` | 1, 1, 1.5 | `inputScale`: application, harvest gain, catch crop gain. `removalScale`: harvest removal, OM decomposition and the nitrogen it releases, K leaching, the crop part of `targetRemovalShare` (0 stops decomposition and nitrogen release too). `yieldReference`: the Precision Farming yield multiplier the removals are meant for; 0 switches yield scaling off |
+| `<autoRate>` | `maxLitersPerHa` | 2500 | upper limit of the automatic P/K rate (l/ha). The rate itself is the gap to the target shown in the field info box, with no build-up time and no harvest removal |
 | `<baseFertilizer>` | `enabled` | false | P and K content of the base game FERTILIZER |
 | `<catchCrops>` | `fruitTypes` | OILSEEDRADISH MUSTARD HUMUSACTIVE FLOWERINGCATCHCROP | list of catch crops (separated by spaces) |
 | `<minimap>` | `product`: `fillType`, `map` (`N`, `P`, `K`, `OM`) | MANURE, LIQUIDMANURE, DIGESTATE → N | minimap layer while spreading; by default the nutrient with the largest content in the product |
@@ -276,18 +279,18 @@ The maps are saved in the savegame folder as `.grle` files:
 
 | Map | File |
 |---|---|
-| Phosphorus (P) | `vtsz_pMap.grle` |
-| Potassium (K) | `vtsz_kMap.grle` |
+| Phosphorus (P) | `vtsz_pMap8.grle` |
+| Potassium (K) | `vtsz_kMap8.grle` |
 | Organic matter (OM) | `vtsz_omMap8.grle` |
 | Last applied product (product lock, 5 bit, server only) | `vtsz_productMap.grle` |
 
-The file name depends on the bit depth: `vtsz_<id>Map.grle` at 5 bit, `vtsz_<id>Map<bit>.grle` at any other depth (hence `vtsz_omMap8`).
+The file name depends on the bit depth: `vtsz_<id>Map.grle` at 5 bit, `vtsz_<id>Map<bit>.grle` at any other depth (hence `vtsz_pMap8`, `vtsz_kMap8` and `vtsz_omMap8`). Earlier versions stored P and K at 5 bit (`vtsz_pMap.grle`, `vtsz_kMap.grle`, absolute values). Those files are ignored now, so a savegame from an older version starts the P and K maps again from the starting values.
 
 > [!WARNING]
 > Changing `numChannels` **starts a new map**: the mod does not find the old file saved at the old depth, so the map starts from the `initialValues` and the players' P/K/OM state is lost. The same happens if the saved map has a different size from the Precision Farming soil map: the mod rebuilds the map from the starting values. Do not change the bit depth on a savegame that has been played.
 
 ![Screenshot coming soon: log.txt excerpt with the three [VTSZ-NUT] map lines (P, K, OM) at map load](images/placeholder-map-makers-log-lines.svg)
 
-On loading you should see three lines in `log.txt`, one per map, for example `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new` (new map) or ending in `loaded from savegame`.
+On loading you should see three lines in `log.txt`, one per map, for example `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (new map) or ending in `loaded from savegame`.
 
 See also: [Getting started](EN-01-Getting-Started) · [Technical details](EN-08-Technical-Details) · [Console commands](EN-09-Console-Commands) · [Known limitations](EN-10-Known-Limitations)

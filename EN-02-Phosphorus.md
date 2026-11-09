@@ -9,26 +9,28 @@
 
 ## In short
 
-- Every field gets a **phosphorus map** in kg P₂O₅/ha.
+- Every field gets a **phosphorus map**. It shows the **distance from the target** in kg P₂O₅/ha: `0` is exactly on the target of the soil type, minus is a deficit, plus is a surplus.
 - **Every harvest takes some out.** You can only put it back with phosphorus fertiliser or manure.
-- If the soil is **below its target value**, yield drops.
+- If the soil is **below its target value** (below 0 on the map), yield drops.
 - Above the target there is no penalty and no bonus. Phosphorus does not leach, and too much does not hurt.
 - Fix a phosphorus shortage with fertiliser. Manures hold very little phosphorus.
 
 ## How much yield you lose when phosphorus is short
 
-Every soil type has a **target value** (at this level phosphorus does not limit yield) and a **starting value** (what a new map begins with, in four levels within a field because soil is not uniform). The phosphorus target is the same for every crop, because critical phosphorus levels hardly differ between crops.
+Every soil type has a **target value** (at this level phosphorus does not limit yield) and a **starting value** (what a new map begins with, in four steps within a field because soil is not uniform). The phosphorus target is the same for every crop, because critical phosphorus levels hardly differ between crops.
 
-| Soil type | Target (kg P₂O₅/ha) | Starting value (kg P₂O₅/ha) |
+The map does not show the target as a number. It stores and shows the **distance from the target**, so `0` means "on target" on every soil type. The target is the zero point. The table gives the target as a content in the soil and the starting value as the distance from it:
+
+| Soil type | Target = 0 on the map (kg P₂O₅/ha) | Starting value vs. target (kg P₂O₅/ha) |
 |---|--:|--:|
-| Loamy Sand | 420 | 325 – 475 |
-| Sandy Loam | 500 | 375 – 550 |
-| Loam | 600 | 450 – 675 |
-| Silty Clay | 460 | 325 – 525 |
+| Loamy Sand | 420 | −95 … +55 |
+| Sandy Loam | 500 | −125 … +50 |
+| Loam | 600 | −150 … +75 |
+| Silty Clay | 460 | −135 … +65 |
 
 Targets and starting values are estimates, derived from Hungarian AL-P₂O₅ supply classes (1 mg/kg AL extract is about 4 kg/ha), with ±20–30 % uncertainty. Sources are on the [Sources](EN-11-Sources) page.
 
-The yield factor comes from the distance to the target, and the mod interpolates linearly between the points:
+The yield factor comes from the distance to the target (the map value, corrected for soil pH, see below), and the mod interpolates linearly between the points:
 
 | Distance from target | Yield factor |
 |--:|--:|
@@ -136,14 +138,16 @@ Status: the phosphorus content of the products is verified at calculation level 
 ## How to check it
 
 1. **Soil sampling.** Like PF's nitrogen and pH layers, the phosphorus layer is hidden until you sample the field. Without a sample the map is empty.
-2. **Map layer.** ESC › Map › PF selector › **Phosphorus**. The legend runs red-yellow-green between 300 and 700 kg P₂O₅/ha (in colour-blind mode PF's own colours).
-3. **Field info box.** Stand on the field: `Phosphorus (P2O5): X kg/ha / <target>`. The line colour follows the yield factor: 0.99 or more is green, 0.90 to 0.99 is yellow "low", below 0.90 is red "very low".
+2. **Map layer.** ESC › Map › PF selector › **Phosphorus**. The layer shows the distance from the target: **minus is a deficit, plus is a surplus**. The legend runs red-yellow-green between −300 and +100 kg P₂O₅/ha (in colour-blind mode PF's own colours). The colours mean the same on every soil type, because the zero is always the target of that soil type.
+3. **Field info box.** Stand on the field: `Phosphorus (P2O5, vs. target): -75 kg/ha P2O5`. The number is the plain distance from the soil type target. The line colour follows the yield factor, which includes the pH effect: 0.99 or more is green, 0.90 to 0.99 is yellow "low", below 0.90 is red "very low". If the soil is at or above the target but the pH still holds the yield back, the row says "low availability (pH)" (see below).
+
+There is only this one number. The yield factor behind the colour also includes the soil pH, but the pH never changes the number itself.
 
 ![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field with the legend](images/placeholder-phosphorus-map-layer.svg)
 
-![Screenshot coming soon: Field info box with the phosphorus line (value / target, "low" warning)](images/placeholder-phosphorus-fieldinfo.svg)
+![Screenshot coming soon: Field info box with the phosphorus line (distance from the target, "low" warning)](images/placeholder-phosphorus-fieldinfo.svg)
 
-Soil sampling, the legend and the field info lines are tried in game. More in [Getting started](EN-01-Getting-Started).
+Soil sampling, the layer and the legend were tried in game in the earlier (absolute) version. The distance display in the field info row is new and not yet checked in game. More in [Getting started](EN-01-Getting-Started).
 
 ## Special rules for phosphorus
 
@@ -157,32 +161,41 @@ How much phosphorus a crop can use depends on soil pH. In acid soil it is bound 
 
 The mod interpolates linearly between these pH values. **These percentages are estimates**, not data from a source; the direction (worse on acid and calcareous soil) is supported by sources.
 
-Example: on loam the target is 600 kg/ha. At pH 5.5 you need 600 / 0.85 = 706 kg/ha for full yield. The field info box shows `525 / 706 (pH-adjusted)`. The "(pH-adjusted)" note only appears when the effect is noticeable (availability below 97 %).
+The **map does not change with pH**: it shows the soil only, and so does the number in the field info row. The pH effect shows in the **yield factor** (and so in the line colour) and in a warning text.
 
-![Screenshot coming soon: Field info box on an acid field, phosphorus line with "(pH-adjusted)"](images/placeholder-phosphorus-ph-adjusted.svg)
+Example: on loam the target is 600 kg/ha. At pH 5.5 you need 600 / 0.85 = 706 kg/ha for full yield, that is **+106 above the map's zero**. The yield factor is worked out against that higher target. If the map shows −75 (525 kg/ha in the soil), the row shows `-75 kg/ha P2O5` and the yield factor is lower than the gap alone would give. On such a field even a pixel at 0 gives less than full yield.
 
-**Cap.** The mod caps the pH-adjusted target at 750 kg/ha (the map maximum of 775 minus one step of 25 kg). Without it, a very acid loam would have a target of 857 kg/ha, which the map cannot store, and the field could never reach a factor of 1.0. With the cap, a fully fertilised field can always reach it. The cap matters on loam at pH 5.0; the adjusted targets there are: Loamy Sand 600, Sandy Loam 714, Silty Clay 657, Loam 750.
+**The pH warning.** When the soil is at or above the target but the yield factor is below 0.99 only because of the pH, the row's extra text is "low availability (pH)" instead of "low" or "very low". The line is yellow from a yield factor of 0.9 and red with a warning below that. The map can read 0 or a surplus while the yield is below 100 %.
+
+**What to do.** Fix the pH with lime (see the lime products). Spreading more phosphorus does not help. The automatic rate fills only the gap to the soil type target and ignores the pH, so on an acid or alkaline field the yield factor stays below 1 until the pH is corrected.
+
+![Screenshot coming soon: Field info box on an acid field, phosphorus line with "low availability (pH)"](images/placeholder-phosphorus-ph-adjusted.svg)
+
+**What it asks for at the worst pH.** At pH 5.0 (availability 70 %) the yield factor needs a stock above the map's zero by: Loamy Sand +180, Sandy Loam +214, Silty Clay +197, Loam +257 kg P₂O₅/ha. Spreading stops at +300 (see below) and the pH-adjusted target behind the yield factor is never set above that cap minus one step, so a fully fertilised field can always reach a yield factor of 1.0. Even loam at pH 5.0 (+257) stays below the cap.
 
 At harvest the mod uses the pH of the pixel under the machine, so no soil sample is needed. PF's own pH yield factor (the effect of lime) stays separate. Whether the two effects overlap too much is not yet checked in game.
 
 Status: the pH rule is verified at calculation level (self-test), not yet in game.
 
 > [!TIP]
-> Before you blame phosphorus for a weak field, look at its pH. On acid or calcareous soil the field info box shows a higher target, and the same phosphorus level gives less yield.
+> Before you blame phosphorus for a weak field, look at its pH. On acid or calcareous soil the same phosphorus level gives less yield, and the field info row can say "low availability (pH)".
 
 ## How far the map can be filled up
 
-The phosphorus map stores at most **775 kg P₂O₅/ha** (in steps of 25 kg). Anything above that is lost, so phosphorus spread beyond the cap is wasted. On loam there are 175 kg of headroom above the target (600), enough for a small build-up but not for a large, lasting surplus.
+The phosphorus map stores values from **−600 to +675 kg P₂O₅/ha** around the target, in steps of 5 kg. Spreading stops at a **soft cap of +300**: anything you spread above +300 is wasted. +300 is the same on every soil type. The lowest value the map stores (−600) is where the yield factor reaches its floor of 0.65.
+
++300 leaves room for a build-up above the target and for the pH effect (loam at pH 5.0 needs +257), but not for a large, lasting surplus.
 
 This is a game rule. In reality phosphorus stays in the soil, and building up with extra fertiliser is normal practice.
 
 ## Tips
 
-- **Look at pH and the sample first.** On acid soil the target is higher, so the same yield needs more phosphorus.
-- **If you bale the straw, count it in.** Winter wheat takes 83 kg P₂O₅ instead of 64, barley 71 instead of 56. In example rotation B (straw baled, fertiliser only) phosphorus stayed between 600 and 634 kg/ha at year ends with phosphorus fertiliser, and the worst yield factor was 0.98 to 1.00 (a simulation, not an in-game measurement).
-- **Do not build above the cap.** On loam nothing above 775 is kept. Replacing the removal and reaching the target is enough.
+- **Look at pH and the sample first.** On acid or calcareous soil the plants use less of the phosphorus in the soil. Lime fixes that, more phosphorus does not.
+- **If you bale the straw, count it in.** Winter wheat takes 83 kg P₂O₅ instead of 64, barley 71 instead of 56. In example rotation B (straw baled, fertiliser only) phosphorus stayed between 600 and 634 kg/ha at year ends (0 to +34 on the map) with phosphorus fertiliser, and the worst yield factor was 0.98 to 1.00 (a simulation, not an in-game measurement).
+- **Do not build above the cap.** Nothing above +300 on the map is kept. Replacing the removal and reaching the target is enough.
+- **A pixel at 0 can still give less than full yield.** On acid or calcareous soil the row says "low availability (pH)" even at 0 or above. Check the pH and the line text, not only the colour of the map.
 - **Manure needs phosphorus fertiliser next to it.** Manures hold little phosphorus (1.7–3 kg per 1000 litres); cover the gap with triple superphosphate, MAP or single superphosphate.
-- **The automatic rate helps.** For triple and single superphosphate the automatic rate works from the map, see [Products and application](EN-05-Products-and-Application).
+- **The automatic rate helps.** For triple and single superphosphate the automatic rate works from the map. It spreads exactly the gap to the target, see [Products and application](EN-05-Products-and-Application).
 
 Removal numbers are estimates (±20–30 %); sources are on the [Sources](EN-11-Sources) page.
 

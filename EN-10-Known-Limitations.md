@@ -26,17 +26,20 @@
 ### Why did my yield drop although nitrogen is perfect?
 Phosphorus, potassium and organic matter can each lower yield when they are below target. Of phosphorus and potassium only the scarcer one counts, and organic matter multiplies on top. The mod never gives more yield than Precision Farming (PF). Check the field info box and the three layers, where you see the information for each nutrient: [Phosphorus](EN-02-Phosphorus), [Potassium](EN-03-Potassium), [Organic matter](EN-04-Organic-Matter).
 
-### Why is my phosphorus "low" when the number looks high?
-On acid or strongly alkaline soil plants take up less phosphorus, so the mod adjusts the target to the pH (the field info box shows "(pH-adjusted)"). On loam at pH 5.5, for example, you need about 706 kg/ha instead of 600. Check the pH first. Details: [Phosphorus](EN-02-Phosphorus).
+### Why is my phosphorus "low" when the map shows 0 or more?
+The map shows the soil against its soil type target. On acid or strongly alkaline soil plants take up less phosphorus, so the yield factor includes the pH. The map and the number in the field info row stay the plain distance from the soil type target, and the row says "low availability (pH)" instead of "low". On loam at pH 5.5, for example, you would need about 706 instead of 600 kg/ha in the soil for full yield. Check the pH first and fix it with lime: more phosphorus does not help, and the automatic rate only fills the gap to the soil type target. Details: [Phosphorus](EN-02-Phosphorus).
+
+### Why does the map show minus values?
+The P, K and OM maps show the distance from the target of the soil type: 0 is on target, minus is a deficit, plus is a surplus. You do not see the content in the soil itself. Details: [Getting started](EN-01-Getting-Started).
 
 ### Why does organic matter drop so fast?
 This is a VirtualTSZ server setting. The server runs for about one real year, which is about 6 game years. The multiplier (`timeScale` 6) exists so that the effect of organic matter loss shows up in the shorter term, within one real year: every organic matter change is 6 times larger per game year. That is why it drops faster on the VirtualTSZ server, about −0.070 percentage points per game year on loam. On another server it can be slower. The [Organic matter](EN-04-Organic-Matter) page shows what offsets it.
 
 ### Why do pixels differ after an even spread?
-The mod rounds small changes randomly to a level, and the field average stays exact. That is why a soil sample can differ from its neighbour by up to 25 kg (P) or 40 kg (K). This is not a bug. Details: [Technical details](EN-08-Technical-Details).
+The mod rounds small changes randomly to a level, and the field average stays exact. That is why a soil sample can differ from its neighbour by a few steps (one step is 5 kg for P and K). This is not a bug. Details: [Technical details](EN-08-Technical-Details).
 
 ### Why can't the map go above a certain value?
-The maps have an upper limit, and anything above it is lost: the P map stores at most 775 kg P₂O₅/ha, the K map 1240 kg K₂O/ha, and organic matter at most +2.19 percentage points above its target. Keep the level around the target, more does not fit. Details: [Technical details](EN-08-Technical-Details).
+The maps have an upper limit, and anything above it is lost: the P map stores at most +675 kg P₂O₅/ha above its target (and spreading stops at +300), the K map at most +675 kg K₂O/ha above its target, and organic matter at most +2.19 percentage points above its target. Keep the level around the target, more does not fit. Details: [Technical details](EN-08-Technical-Details).
 
 ## Application and products
 
@@ -63,7 +66,7 @@ The product IDs shift, and the saved product lock holds the old IDs. One pass ma
 ## Savegame, multiplayer, other maps
 
 ### Will it break my savegame?
-Not likely, but we cannot rule it out. The mod writes its own map files into the savegame folder (`vtsz_pMap.grle`, `vtsz_kMap.grle`, `vtsz_omMap8.grle`, `vtsz_productMap.grle`) and affects yield. Adding the mod to an existing savegame and removing it again are not tested yet. A later version may reset the maps. Do not use it on a valuable savegame without a backup.
+Not likely, but we cannot rule it out. The mod writes its own map files into the savegame folder (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`, `vtsz_productMap.grle`) and affects yield. Phosphorus and potassium used to be stored in a different format (`vtsz_pMap.grle`, `vtsz_kMap.grle`); a savegame from such an older version starts the P and K maps again from the starting values. Adding the mod to an existing savegame and removing it again are not tested yet. A later version may reset the maps. Do not use it on a valuable savegame without a backup.
 
 ### Does it work in multiplayer?
 By design yes: only the server calculates and clients see the same maps. According to `TESTS.md` this has not been checked in game yet, and client permissions for console commands are untested too. Expect bugs.
@@ -85,6 +88,7 @@ These are deliberate simplifications or missing parts, not bugs.
 | Topic | What is the situation |
 |---|---|
 | Phosphorus leaching | None. The P level changes only through application and harvest. (Potassium does leach, and organic matter does decompose.) |
+| Absolute content on the map | The maps show the distance from the target, not the content in the soil. The help page lists the soil type targets as content. |
 | Tillage and organic matter | Tillage does not speed up decomposition. Incorporating or mulching catch crops does add organic matter, though. |
 | Nitrogen losses | None (leaching, denitrification). PF does not model them either, so unused nitrogen stays on the map. The mod only adds the nitrogen released by decomposing organic matter to the PF nitrogen map. |
 | Nitrogen fixation by alfalfa | Not modelled, and PF does not model it either. In the example rotations, slurry after each cut makes up for it. |

@@ -136,6 +136,8 @@ Az aratási értékek a hozamot csak félig követik: gyenge terméssel kevesebb
    (A sárga és a piros jelölést játékban még nem ellenőriztük, lásd a lap végi megjegyzést.)
 
    A jelmagyarázat −1,4 és +0,2 között fut. Az agyagos homok 1,8 %-a és az iszapos agyag 4,0 %-a is zöld, ha a célon van. A tényleges százalékot a célértékből és a távolságból számolhatod ki (vályogon −0,5 = 2,7 %).
+
+   A [foszfor](HU-02-Foszfor) és a [kálium](HU-03-Kalium) térképe ugyanígy működik: ők is a talajtípus céljától való távolságot mutatják (0 = a cél, mínusz = hiány, plusz = többlet). A különbség: a szerves anyagnál nincs a növénytől függő cél a térképi érték mellett, a káliumnál (és savanyú talajon a foszfornál) viszont a mezőinfó sora a növény célját is mutatja.
 4. **Mezőinfó.** A „Szerves anyag (a céltól)" sor csak a távolságot mutatja, például `−0,32 %`. A szín a hozamtényezőtől függ: zöld 0,99 vagy több (kb. −0,2-ig), sárga „alacsony" 0,90 és 0,99 között, piros „nagyon alacsony" 0,90 alatt (színtévesztő módban saját színekkel).
 
 ![Képernyőkép hamarosan: PF térképmenü, szerves anyag réteg egy mintavételezett mezőn, a relatív jelmagyarázattal](images/placeholder-organic-matter-map-layer.svg)

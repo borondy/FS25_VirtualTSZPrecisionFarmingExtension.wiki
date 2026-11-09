@@ -13,6 +13,7 @@
 ## Mit kapsz? A lényeg röviden
 
 - **Három új talajtérkép:** foszfor (P₂O₅), kálium (K₂O) és szerves anyag (OM), talajmintavétellel felfedhetők, a Precision Farming térképmenüjében és a mezőinfóban.
+- **A térképek a céltól való távolságot mutatják:** a 0 minden talajtípuson a cél, a mínusz hiány, a plusz többlet. Hogy a növényednek mennyi kell még ráadásul (a cukorrépa és a burgonya több káliumot kér), azt a mezőinfó mutatja, ahogy a Precision Farming a nitrogént.
 - **A talaj fogy, ha nem pótolod.** A siló, a burgonya és a cukorrépa sok tápanyagot visz el, és vele együtt csökken a hozam.
 - **Sok mód a pótlásra:** műtrágya, trágya, aprított szalma, pillangósok, lucerna és takarónövények.
 - **Soha nem ad extra hozamot:** a mod csak levon a Precision Farming hozamából, ha valami hiányzik a talajból.
@@ -35,11 +36,11 @@ Hogyan fordíthatod meg a folyamatot? Azt a [Szerves anyag](HU-04-Szerves-anyag)
 
 ## A három térkép
 
-Mindhárom beleszámít a hozamba, és mindhármat mintavétellel fedheted fel.
+Mindhárom beleszámít a hozamba, és mindhármat mintavétellel fedheted fel. Mindhárom térkép **relatív**: nem a talaj tartalmát, hanem a talajtípus célértékétől való távolságot mutatja. A 0 azt jelenti, hogy a talaj a célon van, a mínusz hiányt, a plusz többletet jelez, minden talajtípuson ugyanúgy.
 
 ### Foszfor (P₂O₅)
 
-Minden betakarítás elviszi, vissza csak műtrágyával és trágyával kerül. A talaj pH-ja dönti el, mennyit tud felvenni belőle a növény. A célérték alatt csökken a hozam.
+Minden betakarítás elviszi, vissza csak műtrágyával és trágyával kerül. A talaj pH-ja dönti el, mennyit tud felvenni belőle a növény. A célérték alatt csökken a hozam. A térkép a hiányt (mínusz) vagy a többletet (plusz) mutatja kg/ha-ban.
 
 ![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-phosphorus.svg)
 
@@ -47,7 +48,7 @@ Részletek: [Foszfor](HU-02-Foszfor)
 
 ### Kálium (K₂O)
 
-Az elvonás a növénytől függ: a siló, a burgonya és a cukorrépa sokat visz, a gabona keveset. Minden növénynek saját célértéke van. A talajtípus célértéke fölött a kálium lassan kimosódik, főleg a könnyű talajokon.
+Az elvonás a növénytől függ: a siló, a burgonya és a cukorrépa sokat visz, a gabona keveset. A térkép csak a talaj állapotát mutatja a talajtípus céljához képest. A kálium célja minden növénynél ugyanaz, a növény csak azt változtatja meg, mennyit visz el egy aratás. A talajtípus célértéke fölött a kálium lassan kimosódik, főleg a könnyű talajokon.
 
 ![Képernyőkép hamarosan: PF térképmenü, kálium réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-potassium.svg)
 

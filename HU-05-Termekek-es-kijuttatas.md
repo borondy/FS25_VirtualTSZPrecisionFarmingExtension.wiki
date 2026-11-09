@@ -9,7 +9,7 @@
 
 - 9 szilárd és 2 folyékony termék, nitrogénnel, foszforral és káliummal.
 - A nitrogén nélküli termékeknél a mennyiséget te állítod be (`Bal Ctrl + .` és `Bal Ctrl + ,`).
-- A foszfor és a kálium automatikus mennyiségét a mod számolja a felfedett térképből.
+- A foszfor és a kálium automatikus mennyiségét a mod számolja a felfedett térképből: pontosan a célig hiányzó mennyiséget juttatja ki.
 - Ugyanaz a termék ugyanarra a pixelre egy menetben számít, ezért egyben szórd ki a teljes mennyiséget.
 - A HUD, a minitérkép és a súgó megmutatja, mi kerül a talajba.
 - A kézi és az automatikus mennyiség még nincs végig tesztelve játékban: ahol ez számít, jelezzük.
@@ -109,9 +109,11 @@ Az automata egy **alap tápanyag** (N, P vagy K) szerint számol. Alapértelmez�
 
 ### A képlet szavakkal
 
-Kijuttatandó tápanyag (kg/ha) = (célérték − jelenlegi érték) / 3 + egy tipikus betakarítás elvonása.
+Kijuttatandó tápanyag (kg/ha) = célérték − jelenlegi érték, nullánál lejjebb nem megy.
 
-A 3 az „építési évek” száma: a hiányt kb. három év alatt pótolja, és közben fedezi a következő betakarítás elvonását is. A célérték a hozamtényezőnél használt, a pH-hoz igazított célérték. A cél fölött a hiány tag negatív, így a mennyiség fokozatosan nullára csökken. A l/ha ebből a termék tápanyagtartalmával számolódik, és felülről korlátos: legfeljebb 2500 l/ha, a kézi beállítású termékeknél pedig a saját maximumuk (például Kálisó: 450).
+Ez pontosan a mezőinfóban látható hiány: ha a mezőinfó P −200-at és K −150-et mutat, az automata 200 kg P₂O₅-öt és 150 kg K₂O-t juttat ki hektáronként (két külön termékből, mindegyik a saját alap tápanyagával). A P és a K célja egyaránt a talajtípus célja, minden növénynél ugyanaz, így a mennyiség a térképi érték ellentettje. A pH-t a mod nem veszi figyelembe: savanyú vagy lúgos mezőn is csak a talajtípus céljáig tölti fel a hiányt, a hozamtényező pedig 1 alatt marad, amíg a pH-t mésszel nem javítod. Nincs több évre elosztott építés, és a következő betakarítás elvonását sem adja hozzá. A cél fölött a mennyiség nulla. A l/ha ebből a termék tápanyagtartalmával számolódik, és felülről korlátos: legfeljebb 2500 l/ha, a kézi beállítású termékeknél pedig a saját maximumuk (például Kálisó: 450).
+
+**Példa.** Cukorrépa alatt a mezőinfó `-120 kg/ha K2O`, a hiány 120. Az automatikus mennyiség 120 kg K₂O/ha. A Kálisó 60-ból ez kb. 182 l/ha, a termék 450 l/ha maximumán belül. Ennél nagyobb hiánynál (450 l/ha ≈ 297 kg K₂O) **több menet kell** (a menetek között talajművelés, vetés vagy betakarítás oldja a termékzárat). A betakarítás után az újabb elvonás új hiányként jelenik meg a mezőinfóban, a következő automatikus mennyiség ezt pótolja. Aratás után csak azt adod hozzá, ami hiányzik.
 
 ### Két út
 

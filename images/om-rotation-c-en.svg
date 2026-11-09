@@ -21,24 +21,22 @@
 <circle cx="462.0" cy="125" r="6" fill="#3b7dd8"/>
 <text x="473.0" y="131" font-size="16" fill="#555555">nitrogen</text>
 <line x1="190" x2="1090" y1="265.0" y2="265.0" stroke="#e3dfd8" stroke-width="1.5"/>
-<text x="180" y="271.0" font-size="18" fill="#555555" text-anchor="end">90</text>
-<line x1="190" x2="1090" y1="220.6" y2="220.6" stroke="#e3dfd8" stroke-width="1.5"/>
-<text x="180" y="226.6" font-size="18" fill="#555555" text-anchor="end">95</text>
-<line x1="190" x2="1090" y1="176.1" y2="176.1" stroke="#e3dfd8" stroke-width="1.5"/>
-<text x="180" y="182.1" font-size="18" fill="#555555" text-anchor="end">100</text>
+<text x="180" y="271.0" font-size="18" fill="#555555" text-anchor="end">95</text>
+<line x1="190" x2="1090" y1="194.4" y2="194.4" stroke="#e3dfd8" stroke-width="1.5"/>
+<text x="180" y="200.4" font-size="18" fill="#555555" text-anchor="end">100</text>
 <line x1="190" x2="1090" y1="265" y2="265" stroke="#999999" stroke-width="2"/>
-<line x1="355.1" x2="355.1" y1="265" y2="219.7" stroke="#d98a1f" stroke-width="3"/>
-<circle cx="355.1" cy="219.7" r="7" fill="#ffffff" stroke="#d98a1f" stroke-width="4"/>
-<text x="355.1" y="206.7" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">95.1</text>
-<line x1="530.5" x2="530.5" y1="265" y2="195.6" stroke="#3b7dd8" stroke-width="3"/>
-<circle cx="530.5" cy="195.6" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
-<text x="530.5" y="182.6" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">97.8</text>
-<line x1="758.5" x2="758.5" y1="265" y2="187.6" stroke="#2f8f5b" stroke-width="3"/>
-<circle cx="758.5" cy="187.6" r="7" fill="#ffffff" stroke="#2f8f5b" stroke-width="4"/>
-<text x="758.5" y="174.6" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.7</text>
-<line x1="973.9" x2="973.9" y1="265" y2="192.7" stroke="#3b7dd8" stroke-width="3"/>
-<circle cx="973.9" cy="192.7" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
-<text x="973.9" y="179.7" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.1</text>
+<line x1="355.1" x2="355.1" y1="265" y2="196.6" stroke="#9a9a9a" stroke-width="3"/>
+<circle cx="355.1" cy="196.6" r="7" fill="#ffffff" stroke="#9a9a9a" stroke-width="4"/>
+<text x="355.1" y="183.6" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">99.8</text>
+<line x1="530.5" x2="530.5" y1="265" y2="225.4" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="530.5" cy="225.4" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="530.5" y="212.4" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">97.8</text>
+<line x1="758.5" x2="758.5" y1="265" y2="212.7" stroke="#2f8f5b" stroke-width="3"/>
+<circle cx="758.5" cy="212.7" r="7" fill="#ffffff" stroke="#2f8f5b" stroke-width="4"/>
+<text x="758.5" y="199.7" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.7</text>
+<line x1="973.9" x2="973.9" y1="265" y2="220.7" stroke="#3b7dd8" stroke-width="3"/>
+<circle cx="973.9" cy="220.7" r="7" fill="#ffffff" stroke="#3b7dd8" stroke-width="4"/>
+<text x="973.9" y="207.7" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle">98.1</text>
 <line x1="190" x2="1090" y1="487.6" y2="487.6" stroke="#e3dfd8" stroke-width="1.5"/>
 <text x="180" y="493.6" font-size="19" fill="#555555" text-anchor="end">3.0</text>
 <line x1="190" x2="1090" y1="427.6" y2="427.6" stroke="#e3dfd8" stroke-width="1.5"/>

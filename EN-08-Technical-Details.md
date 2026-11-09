@@ -17,17 +17,18 @@ The size of the three nutrient maps **always follows the size of the Precision F
 
 | | Phosphorus (P₂O₅) | Potassium (K₂O) | Organic matter (OM) |
 |---|---|---|---|
-| Unit | kg P₂O₅/ha | kg K₂O/ha | percentage points from the soil type target (**relative**) |
-| Bit depth, step | 5 bit, 25 kg | 5 bit, 40 kg | 8 bit, 0.0243 % |
-| Range | 0 – 775 | 0 – 1240 | −4.01 … +2.19 from the target |
-| Legend window | 300 – 700 | 400 – 1000 | −1.4 … +0.2 |
-| Save file | `vtsz_pMap.grle` | `vtsz_kMap.grle` | `vtsz_omMap8.grle` |
+| Unit | kg P₂O₅/ha from the soil type target (**relative**) | kg K₂O/ha from the soil type target (**relative**) | percentage points from the soil type target (**relative**) |
+| Bit depth, step | 8 bit, 5 kg | 8 bit, 5 kg | 8 bit, 0.0243 % |
+| Range | −600 … +675 (spreading stops at +300) | −600 … +675 | −4.01 … +2.19 from the target |
+| Legend window | −300 … +100 | −500 … +500 | −1.4 … +0.2 |
+| Save file | `vtsz_pMap8.grle` | `vtsz_kMap8.grle` | `vtsz_omMap8.grle` |
 
-- The range is a **hard cap**. Anything above it is lost, so nutrient spread above the cap is wasted. This is a game rule, not reality (in reality phosphorus stays in the soil).
-- A pixel always holds a multiple of the step. That is why a soil sample can be off by 25 kg (P) or 40 kg (K) from the "true" value.
-- The legend window only affects display. Inside the window the map colour is a smooth gradient (red, yellow, green). The 8 legend bands exist for the filter and the colour swatches. A value outside the window gets the end colour. In colour-blind mode the gradient runs orange, white, blue.
-- The OM map is relative so that the same colour means the same thing on all four soil types (green = at or above the target). Details on the [Organic matter](EN-04-Organic-Matter) page.
-- At startup the log says: `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new`. On a loaded savegame the line ends with `loaded from savegame`.
+- All three maps store the **distance from the target** of the soil type, never the content itself. The soil type targets still exist in the config (they are the zero of the map and drive the pH effect on P, OM decomposition and nitrogen release), but you do not see them as a number on the map.
+- The range is a **hard cap**: anything above its top is lost. On the P map there is also a **soft cap at +300**: spreading never raises a pixel above it, so phosphorus spread beyond +300 is wasted. These are game rules, not reality (in reality phosphorus stays in the soil).
+- A pixel always holds a multiple of the step. That is why a soil sample can be off by 5 kg (P, K) from the "true" value.
+- The legend window only affects display. Inside the window the map colour is a smooth gradient (red, yellow, green; on the potassium map it continues from green to blue above the target, so a surplus shows). The 8 legend bands exist for the filter and the colour swatches. A value outside the window gets the end colour. In colour-blind mode the gradient runs orange, white, blue.
+- The maps are relative so that the same colour means the same thing on all soil types; details on the [Organic matter](EN-04-Organic-Matter), [Phosphorus](EN-02-Phosphorus) and [Potassium](EN-03-Potassium) pages.
+- At startup the log says: `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new`. On a loaded savegame the line ends with `loaded from savegame`.
 
 ## Application
 
@@ -50,7 +51,7 @@ A pixel changes **only once per product in one pass**. That is what stops a doub
 
 ## Random rounding (why pixels differ)
 
-Most changes are smaller than one map level. Example: 25,000 l/ha slurry adds +42.5 kg P₂O₅ = 1.7 levels (the step is 25 kg).
+Most changes are not a whole number of map levels. Example: 25,000 l/ha slurry adds +42.5 kg P₂O₅ = 8.5 levels (the step is 5 kg).
 
 - The mod applies the **whole part** of the change to every pixel, splits the **remainder** into quarters of the pixels, and rounds anything smaller than a quarter **at random**.
 - So even after an even spread the pixels differ (one gets +1 level, the next +2), but the **field average is exact**. On a large field the randomness averages out; on small patches it does not.
@@ -63,7 +64,7 @@ In practice: do not judge a field by one pixel in the field info box. The field 
 
 A harvest does three things: it removes from the map, it works out the **yield factor**, and it feeds that into the yield. The removal numbers are on the [Phosphorus](EN-02-Phosphorus), [Potassium](EN-03-Potassium) and [Organic matter](EN-04-Organic-Matter) pages, with worked examples on [Crop rotations](EN-06-Crop-Rotations).
 
-**The factor comes from the pixels under the header.** In every harvest step PF reports the harvested pixels; the mod works out the yield factor per map from them (per soil type, weighted by pixel count), using **PF's own filter**. The factor comes from the difference to the pH-adjusted, crop-dependent target.
+**The factor comes from the pixels under the header.** In every harvest step PF reports the harvested pixels; the mod works out the yield factor per map from them (per soil type, weighted by pixel count), using **PF's own filter**. The factor comes from the difference to the pH-adjusted target.
 
 **The last harvest step's factor stays valid.** A new factor only appears after a fresh harvest step; between two steps (for example the machine stops cutting for a moment) the last value stays. Two passes on the same field can get different factors if the map differs in the two places.
 
@@ -87,8 +88,9 @@ A harvest does three things: it removes from the map, it works out the **yield f
 
 - **At harvest** the mod reads the pH from the PF pH map **at the machine's position** (combine, mower). It needs **no soil sampling**: the soil has a pH whether or not you have uncovered it.
 - **In the field info box** it uses the pH of the pixel under the cursor.
-- pH changes the phosphorus target: the target is divided by the availability share for that pH. The "(pH-adjusted)" note appears in the field info only when the availability is below 0.97. Numbers and examples are on the [Phosphorus](EN-02-Phosphorus) page.
-- The adjusted target is capped at the map maximum minus one step (P: 750 kg/ha), so a fully fertilised field can always reach a yield factor of 1.0. This rule applies the same way to the yield factor, the field info box and the automatic rate.
+- pH changes the phosphorus target: the target is divided by the availability share for that pH. In the field info row this shows as the text "low availability (pH)", only when the soil is at or above the target and the yield factor is below 0.99 because of the pH alone. Numbers and examples are on the [Phosphorus](EN-02-Phosphorus) page.
+- The adjusted target is capped at the highest value spreading can reach minus one step (P: +300 − 5 = +295 from the target), so a fully fertilised field can always reach a yield factor of 1.0. The worst real case, loam at pH 5.0, needs +257, so the cap does not bite with the current numbers. This rule applies to the yield factor. The automatic rate ignores the pH.
+- The pH effect works on the soil type target plus the crop's extra, not on the distance: the target content is divided by the availability share and the result is turned back into a distance. The map itself does not change with pH.
 
 ## Field info box and soil sampling
 
@@ -103,7 +105,8 @@ A harvest does three things: it removes from the map, it works out the **yield f
 | below 0.90 | red, with a warning sign | "very low" |
 
 - In colour-blind mode the mod uses its own colours.
-- The P and K lines read `value / target`. The OM line shows the **distance from the target** (`%+.2f %`, for example −0.32 %). If there is no crop or soil type under the cursor, the line shows only the current value.
+- The P and K lines show the **distance from the soil type target** (`%+d kg/ha`, for example −120 kg/ha K₂O). Both rows show one number only. The pH does not change it, but the line colour and the yield factor include it; the automatic rate uses the plain distance and ignores the pH. The OM line shows the **distance from the target** (`%+.2f %`, for example −0.32 %). If there is no crop or soil type under the cursor, the line shows only the current value.
+- The map shows the soil only. The K target is the soil type target for every crop; the pH effect on P lives in the yield factor, the line colour and the "low availability (pH)" text.
 - **Unsampled (uncovered) soil is only hidden in the interface**: the field info box, the map and the automatic rate see nothing of it. Application, harvest and the yield factor always use the **real value**, sampled or not.
 - The mod does not write its own yield data into the PF field info box (PF handles only nitrogen data there). The factor still reaches the "expected yield" line of the info box; that line has not been checked in game yet.
 
@@ -124,7 +127,7 @@ These run **once per game period (month)**, at the period change, **on the serve
 | Process | Map | What it does |
 |---|---|---|
 | Decomposition (mineralisation) | OM | Removes a yearly fraction of the soil type target, with seasonal weights: almost nothing in winter, most in midsummer. |
-| Leaching | K | Only the content **above the soil type target** leaches, per soil type (kg K₂O/ha/year), more in wet months. A field short of potassium loses nothing. |
+| Leaching | K | Only the content **at or above the soil type target** (0 or more on the map) leaches, per soil type (kg K₂O/ha/year), more in wet months. A field short of potassium loses nothing. |
 | Nitrogen release | OM → PF N map | Decomposing organic matter adds nitrogen to the PF N map, with the same seasonal pattern. |
 
 - All three use the [random rounding](#random-rounding-why-pixels-differ) rule, so the field average is exact.
@@ -152,12 +155,13 @@ In the savegame folder (the `.grle` files):
 
 | File | Content |
 |---|---|
-| `vtsz_pMap.grle` | phosphorus map |
-| `vtsz_kMap.grle` | potassium map |
+| `vtsz_pMap8.grle` | phosphorus map (the `8` is the bit depth) |
+| `vtsz_kMap8.grle` | potassium map (the `8` is the bit depth) |
 | `vtsz_omMap8.grle` | organic matter map (the `8` is the bit depth) |
 | `vtsz_productMap.grle` | last product applied per pixel (5 bit, server only) |
 
 - Any map that is not 5 bit has its bit depth in the file name. If a map's bit depth is changed (a map maker setting), **a new map starts from the starting values** and the old file is ignored. See [For map makers](EN-07-For-Map-Makers).
+- Earlier versions stored P and K as absolute values at 5 bit (`vtsz_pMap.grle`, `vtsz_kMap.grle`). With the relative maps those files are ignored, and a savegame from an older version starts P and K again from the starting values. Organic matter is not affected.
 - If the saved map has a different size from the PF soil map, the mod warns and rebuilds it from the starting values.
 - On a new savegame (or when the mod is added to an existing one) the map starts from the starting values, with 4 noise levels per soil type.
 - Removing the mod, and damaged or missing files, have not been tested yet.

@@ -13,6 +13,7 @@
 ## What you get: the short version
 
 - **Three new soil maps:** phosphorus (P₂O₅), potassium (K₂O) and organic matter (OM). You reveal them by soil sampling, and they show in the Precision Farming map menu and the field info box.
+- **The maps show the distance from the target:** 0 is on target on every soil type, minus is a deficit, plus is a surplus. The potassium target is the same for every crop; the crop only changes how much a harvest takes out.
 - **The soil runs down if you do not replace what you take.** Silage, potatoes and sugar beet remove a lot of nutrients, and the yield drops with them.
 - **Many ways to put it back:** fertiliser, manure, chopped straw, legumes, alfalfa and catch crops.
 - **Never extra yield:** the mod only takes yield away from what Precision Farming gives when the soil is short of something.
@@ -35,11 +36,11 @@ How do you turn it around? See the [Organic matter](EN-04-Organic-Matter) page a
 
 ## The three maps
 
-All three count towards the yield, and you reveal all three by soil sampling.
+All three count towards the yield, and you reveal all three by soil sampling. All three maps are **relative**: they show not the content of the soil but the distance from the target value of the soil type. 0 means the soil is on target, minus is a deficit, plus is a surplus, the same on every soil type.
 
 ### Phosphorus (P₂O₅)
 
-Every harvest removes it, and it only comes back with fertiliser and manure. Soil pH decides how much of it the crop can take up. Below the target value, the yield drops.
+Every harvest removes it, and it only comes back with fertiliser and manure. Soil pH decides how much of it the crop can take up, and the field info box shows what is still missing. Below the target value the yield drops. The map shows the deficit (minus) or the surplus (plus) in kg/ha.
 
 ![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field (legend visible)](images/placeholder-home-phosphorus.svg)
 
@@ -47,7 +48,7 @@ Details: [Phosphorus](EN-02-Phosphorus)
 
 ### Potassium (K₂O)
 
-Removal depends on the crop: silage, potatoes and sugar beet take a lot, grain takes little. Each crop has its own target. Above the soil type's target, potassium slowly leaches out, especially on light soils.
+Removal depends on the crop: silage, potatoes and sugar beet take a lot, grain takes little. Each crop needs its own amount over the soil type's target, and the field info box shows that target. Above the soil type's target, potassium slowly leaches out, especially on light soils.
 
 ![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend visible)](images/placeholder-home-potassium.svg)
 

@@ -111,7 +111,7 @@ A célértékek a `targets` alatt vannak talajtípusonként (P és K kg/ha, OM %
 ```xml
 <nutrientMap id="P">
   <initialValues>
-    <initialValue soilTypeIndex="1" levels="13 15 17 19"/>
+    <initialValue soilTypeIndex="1" deltas="-95 -45 5 55"/>
   </initialValues>
   <targets>
     <target soilTypeIndex="1" value="420"/>
@@ -119,9 +119,10 @@ A célértékek a `targets` alatt vannak talajtípusonként (P és K kg/ha, OM %
 </nutrientMap>
 ```
 
-- P és K: a `levels` **szintek**, nem kg. Egy szint a P-nél 25 kg, a K-nál 40 kg. A 13 szint P-nél 325 kg/ha. Ha kevesebb mint négy számot adsz, az utolsó érték ismétlődik.
-- OM: a térkép **relatív**, a talajtípus céljától való távolságot tárolja. A kezdőértéket ezért `deltas`-szal add meg (%-pont a céltól, például `-0.8 -0.2 0.4 0.8`), nem `levels`-szel. A config a legrosszabb indulást −0,8 %-ponton tartja, hogy az OM-tényező új térképen sem esik 0,92 alá.
-- A térkép tárolási határa a P-nél 775, a K-nál 1240 kg/ha (32 szint a configban), a cél ez alatt maradjon.
+- Mindhárom térkép (P, K, OM) **relatív**: a talajtípus céljától való távolságot tárolja, ezért a kezdőértéket `deltas`-szal add meg: kg/ha a céltól P-nél és K-nál (például `-95 -45 5 55`), %-pont az OM-nál (például `-0.8 -0.2 0.4 0.8`). A `levels` nyers tárolt szint (relatív térképen a 120 = a célon); a `deltas` egyszerűbb. Ha kevesebb mint négy számot adsz, az utolsó érték ismétlődik.
+- A `targets` a relatív térképnél is kell: a pH-hatás, a lebomlás és a nitrogén-felszabadulás ezt használja. Nem a térkép értéke, hanem a „0” helye.
+- A P és K legrosszabb kezdőértéke −150, illetve −180 kg/ha (mindkettőnél a hozamtényező kb. 0,91). Az OM-nál −0,8 %-pont, hogy az OM-tényező új térképen sem esik 0,92 alá.
+- A térkép tárolási tartománya a céltól: P és K −600 … +675 kg/ha (8 bit, 5 kg-os lépés, `levelOffset` 120). A P térkép kijuttatása +300-nál megáll (`maxUnits`). Ezt ne állítsd +260 alá, mert a vályog pH 5,0-nál +257-et kér.
 - Minden talajtípus-indexhez, amelyet a térképed használ, adj `target` sort. A hiányzó célt a kód "nincs érték"-ként kezeli; mi történik pontosan egy kihagyott talajtípusnál, nincs tesztelve.
 
 ### Elvonás a térképed saját növényeihez
@@ -201,18 +202,20 @@ A takarónövények OM-nyeresége az OM térkép `fruitRequirement` sorában a `
 | Attribútum | Jelentés | P | K | OM |
 |---|---|---|---|---|
 | `id` | `P`, `K` vagy `OM` | P | K | OM |
-| `numChannels` | bitmélység (a mentésfájl neve ettől függ) | 5 | 5 | 8 |
-| `step` | egy szint értéke a térkép egységében | 25 | 40 | 0,0243137 |
-| `unitFormat` | a kijelzés formátuma | `%d kg/ha P2O5` | `%d kg/ha K2O` | `%+.2f %%` |
-| `legendMin`, `legendMax` | a jelmagyarázat ablaka (8 színsáv) | 300 / 700 | 400 / 1000 | −1,4 / 0,2 |
-| `levelOffset` | egész, ≥ 0. Ha > 0, a térkép relatív (a cél körül tárol) | nincs | nincs | 165 |
+| `numChannels` | bitmélység (a mentésfájl neve ettől függ) | 8 | 8 | 8 |
+| `step` | egy szint értéke a térkép egységében | 5 | 5 | 0,0243137 |
+| `unitFormat` | a kijelzés formátuma | `%+d kg/ha P2O5` | `%+d kg/ha K2O` | `%+.2f %%` |
+| `legendMin`, `legendMax` | a jelmagyarázat ablaka (alapból 8 színsáv, a `numBands` mást ad meg, a K 15-öt használ), a céltól | −300 / +100 | −600 / +300 | −1,4 / 0,2 |
+| `surplusFrom` | `surplusColors` mellett: itt ér véget a zöld és kezdődik a kék többletszín (K: 200, a túlellátási büntetés kezdete) | 0 | 200 | 0 |
+| `levelOffset` | egész, ≥ 0. Ha > 0, a térkép relatív (a cél körül tárol): érték = (szint − `levelOffset`) × `step` | 120 | 120 | 165 |
+| `maxUnits` | opcionális lágy plafon a térkép egységében: a kijuttatás és a `vtszNutrientSet` nem visz a pixel fölé | 300 | nincs | nincs |
 | `strawChopperGain` | OM/P/K nyereség aprított szalmánál (alap: a növény `strawGain`) | 0 | 0 | 0 |
 | `catchCropGain` | takarónövény-nyereség (alap: a növény `destroyGain`) | 0 | 0 | 0,008 |
 | `yieldScaling` | az aratási változás hozamkövetése (1 teljes, 0 rögzített) | 1 (alap) | 1 (alap) | 0,5 |
 | `timeScale` | az összes változás időszorzója, ≥ 0 | 1 (alap) | 1 (alap) | 6 |
-| `targetRemovalShare` | a növény célja = talajcél × `targetScale` + ez × a főtermék elvonása, ≥ 0 | 0 (alap) | 0,5 | 0 (alap) |
+| `targetRemovalShare` | a növény célja = talajcél × `targetScale` + ez × a főtermék elvonása, ≥ 0. Relatív térképen a térkép csak a talajt mutatja, ez a rész a növény többlete a talajcél fölött. Az alap konfig P-re és K-ra 0-t használ, így a cél minden növénynél a talajtípus célja | 0 (alap) | 0 (alap) | 0 (alap) |
 
-A P és K térkép `levelOffset`, `yieldScaling`, `timeScale` attribútuma a configban nincs kiírva, az alap érvényes (`levelOffset` 0, `yieldScaling` 1, `timeScale` 1).
+A P és K térkép `yieldScaling` és `timeScale` attribútuma a configban nincs kiírva, az alap érvényes (`yieldScaling` 1, `timeScale` 1). A `levelOffset` és a `maxUnits` a P-nél kiírt, a K-nál csak a `levelOffset` (nincs `maxUnits`, azaz nincs lágy plafon).
 
 </details>
 
@@ -240,7 +243,7 @@ A megadatlan `removal`, `removalStraw` alapértéke 0, a `targetScale` alapért�
 
 | Elem | Attribútumok | Alapérték a configban |
 |---|---|---|
-| `initialValues/initialValue` | `soilTypeIndex`, `levels` (P, K) vagy `deltas` (OM, %-pont a céltól) | lásd a config |
+| `initialValues/initialValue` | `soilTypeIndex`, `deltas` (relatív térkép: P, K kg/ha, OM %-pont a céltól) vagy `levels` (tárolt szintek, abszolút térképhez) | lásd a config |
 | `targets/target` | `soilTypeIndex`, `value` | P 420/500/600/460, K 500/700/740/820, OM 1,8/2,5/3,2/4,0 |
 | `yieldMappings/yieldMapping` | `difference`, `yieldFactor` (a kulcsok közt lineáris) | lásd a config |
 | `phEfficiency/key` (csak P) | `ph`, `value` (0,3–1 közé szorítva, pH szerint rendezve; a tartományon kívül az első / utolsó érték marad) | 5,0 → 0,70 … 6,2–7,2 → 1,00 … 8,2 → 0,80 |
@@ -249,7 +252,7 @@ A megadatlan `removal`, `removalStraw` alapértéke 0, a `targetScale` alapért�
 | `leaching` (csak K) | `weights` (12 érték), `rate`: `soilTypeIndex`, `value` (kg K₂O/ha/év) | súlyok 0,16 0,12 0,08 0,06 0,03 0,02 0,03 0,06 0,10 0,11 0,11 0,12; arány 40/25/15/10 |
 | `mineralisation` (csak OM) | `rate` (éves veszteség a cél törtrészében), `weights` (12 érték), `nPerPercent` (kg N/ha/év 1 % OM-ra) | 0,00365; súlyok 0,06 0,09 0,11 0,13 0,15 0,15 0,12 0,08 0,05 0,02 0,02 0,02; 8 |
 
-A kimosódás csak a talajtípus célja fölötti tartalmat érinti. Egy térkép `map.xml`-ében a `leaching` blokk elhagyása nem kapcsolja ki a kimosódást, mert a mod configja a térkép előtt töltődik be és megmarad. Kikapcsoláshoz a térkép adja meg a `rate` értékeket 0-val. A `mineralisation` `rate="0"` az OM lebomlását és az N-leadást kapcsolja ki.
+A kimosódás csak a talajtípus célján (relatív térképen a 0-n) vagy fölötte lévő tartalmat érinti. Egy térkép `map.xml`-ében a `leaching` blokk elhagyása nem kapcsolja ki a kimosódást, mert a mod configja a térkép előtt töltődik be és megmarad. Kikapcsoláshoz a térkép adja meg a `rate` értékeket 0-val. A `mineralisation` `rate="0"` az OM lebomlását és az N-leadást kapcsolja ki.
 
 </details>
 
@@ -258,8 +261,8 @@ A kimosódás csak a talajtípus célja fölötti tartalmat érinti. Egy térké
 
 | Blokk | Attribútumok | Alapérték | Hatás |
 |---|---|---|---|
-| `<balance>` | `inputScale`, `removalScale`, `yieldReference` | 1, 1, 1,5 | `inputScale`: kijuttatás, aratási nyereség, takarónövény-nyereség. `removalScale`: aratási elvonás, OM lebomlás és a belőle leadott N, K kimosódás, a `targetRemovalShare` növényi része, az automatikus mennyiség elvonási tagja (0 leállítja a lebomlást és az N-leadást is). `yieldReference`: az a PF hozamszorzó, amelyre az elvonások vonatkoznak; 0 kikapcsolja a hozamskálát |
-| `<autoRate>` | `buildYears`, `maxLitersPerHa` | 3, 2500 | az automatikus P/K mennyiség építési ideje (év, legalább 1) és felső korlátja |
+| `<balance>` | `inputScale`, `removalScale`, `yieldReference` | 1, 1, 1,5 | `inputScale`: kijuttatás, aratási nyereség, takarónövény-nyereség. `removalScale`: aratási elvonás, OM lebomlás és a belőle leadott N, K kimosódás, a `targetRemovalShare` növényi része (0 leállítja a lebomlást és az N-leadást is). `yieldReference`: az a PF hozamszorzó, amelyre az elvonások vonatkoznak; 0 kikapcsolja a hozamskálát |
+| `<autoRate>` | `maxLitersPerHa` | 2500 | az automatikus P/K mennyiség felső korlátja (l/ha). A mennyiség maga a mezőinfóban látható célig tartó hiány, építési idő és a betakarítás elvonásának pótlása nélkül |
 | `<baseFertilizer>` | `enabled` | false | az alapjáték FERTILIZER P és K tartalma |
 | `<catchCrops>` | `fruitTypes` | OILSEEDRADISH MUSTARD HUMUSACTIVE FLOWERINGCATCHCROP | a takarónövények listája (szóközzel elválasztva) |
 | `<minimap>` | `product`: `fillType`, `map` (`N`, `P`, `K`, `OM`) | MANURE, LIQUIDMANURE, DIGESTATE → N | a minitérkép rétege szóráskor; az alap a termék legnagyobb tartalmú tápanyaga |
@@ -276,18 +279,18 @@ A térképek a mentés mappájába kerülnek `.grle` fájlként:
 
 | Térkép | Fájl |
 |---|---|
-| Foszfor (P) | `vtsz_pMap.grle` |
-| Kálium (K) | `vtsz_kMap.grle` |
+| Foszfor (P) | `vtsz_pMap8.grle` |
+| Kálium (K) | `vtsz_kMap8.grle` |
 | Szerves anyag (OM) | `vtsz_omMap8.grle` |
 | Utolsó kijuttatott termék (zár, 5 bit, csak a szerveren) | `vtsz_productMap.grle` |
 
-A fájlnév a bitmélységtől függ: 5 bit esetén `vtsz_<id>Map.grle`, bármely más mélységnél `vtsz_<id>Map<bit>.grle` (innen a `vtsz_omMap8`).
+A fájlnév a bitmélységtől függ: 5 bit esetén `vtsz_<id>Map.grle`, bármely más mélységnél `vtsz_<id>Map<bit>.grle` (innen a `vtsz_pMap8`, a `vtsz_kMap8` és a `vtsz_omMap8`). A korábbi verziók a P és K térképet 5 biten tárolták (`vtsz_pMap.grle`, `vtsz_kMap.grle`, abszolút értékek). Ezeket a fájlokat most figyelmen kívül hagyja a mod, ezért egy régebbi verzió mentése a P és K térképet újra a kezdőértékekről indítja.
 
 > [!WARNING]
-> A `numChannels` megváltoztatása **új térképet indít**: a mentésben lévő régi mélységű fájlt a mod nem találja meg, ezért a térkép az `initialValues` kezdőértékeiről indul, a játékos addigi P/K/OM állapota elvész. Ugyanez történik, ha a mentett térkép mérete eltér a PF talajtérképétől: a mod újraépíti a térképet a kezdőértékekből. Egy már játszott mentésen ne változtasd a bitmélységet.
+> A `numChannels` megváltoztatása **új térképet indít**: a mentésben lévő régi mélységű fájlt a mod nem találja meg (így járnak a régi, 5 bites P és K térképet tartalmazó mentések is: a mod az új, 8 bites fájlt keresi, ezért a P és K a kezdőértékekről indul), ezért a térkép az `initialValues` kezdőértékeiről indul, a játékos addigi P/K/OM állapota elvész. Ugyanez történik, ha a mentett térkép mérete eltér a PF talajtérképétől: a mod újraépíti a térképet a kezdőértékekből. Egy már játszott mentésen ne változtasd a bitmélységet.
 
 ![Képernyőkép hamarosan: log.txt részlet a három [VTSZ-NUT] térképsorral (P, K, OM) betöltéskor](images/placeholder-map-makers-log-lines.svg)
 
-Betöltéskor a `log.txt`-ben három sort kell látnod, térképenként egyet, például `[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new` (új térkép) vagy a végén `loaded from savegame` (betöltött mentés).
+Betöltéskor a `log.txt`-ben három sort kell látnod, térképenként egyet, például `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (új térkép) vagy a végén `loaded from savegame` (betöltött mentés).
 
 Lásd még: [Első lépések](HU-01-Elso-lepesek) · [Technikai részletek](HU-08-Technikai-reszletek) · [Konzolparancsok](HU-09-Konzolparancsok) · [Ismert korlátok](HU-10-Ismert-korlatok)

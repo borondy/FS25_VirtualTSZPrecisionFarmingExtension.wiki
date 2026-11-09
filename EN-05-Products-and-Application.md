@@ -9,7 +9,7 @@
 
 - 9 solid and 2 liquid products, with nitrogen, phosphorus and potassium.
 - For nitrogen-free products you set the rate yourself (`Left Ctrl + .` and `Left Ctrl + ,`).
-- The mod calculates the automatic phosphorus and potassium rate from the revealed map.
+- The mod calculates the automatic phosphorus and potassium rate from the revealed map: it spreads exactly the gap to the target.
 - The same product counts only once per pixel in a pass, so spread the full amount in one go.
 - The HUD, the minimap and the help page show what goes into the soil.
 - Manual and automatic rates are not fully tested in game yet: where it matters, we say so.
@@ -109,9 +109,13 @@ The automatic rate works from a **base nutrient** (N, P or K). By default it is 
 
 ### The formula in words
 
-Nutrient to apply (kg/ha) = (target value − current value) / 3 + the removal of one typical harvest.
+Nutrient to apply (kg/ha) = target value − current value, never below zero.
 
-The 3 is the number of build-up years: the deficit is made up over about three years, and the removal of the next harvest is covered on top. The target value is the pH-adjusted target also used for the yield factor. Above the target the deficit term turns negative, so the rate falls gradually to zero. The l/ha follows from the nutrient content of the product and is capped: at most 2500 l/ha, and for products with a manual rate, their own maximum (for example potassium chloride: 450).
+That is exactly the gap the field info box shows: if it says P −200 and K −150, the automatic rate spreads 200 kg P₂O₅ and 150 kg K₂O per hectare (from two different products, one base nutrient each). For both P and K the target is the soil type target, the same for every crop, so the rate is just the map value with the sign flipped. The soil pH is ignored: on an acid or alkaline field the automatic rate still fills only the gap to the soil type target, and the yield factor stays below 1 until the pH is corrected with lime. There is no build-up over several years and no extra for the removal of the next harvest. At or above the target the rate is zero. The l/ha follows from the nutrient content of the product and is capped: at most 2500 l/ha, and for products with a manual rate, their own maximum (for example potassium chloride: 450).
+
+**The auto rate equals the gap in the field info box.** The next harvest removes nutrients again, and the field info box shows that as a new gap after the harvest, which the next auto rate refills. After a harvest you only add what is missing.
+
+Example: sugar beet on loam, the field info box says `-120 kg/ha K2O`, a gap of 120. The auto rate asks for 120 kg K₂O/ha. Potassium chloride 60 MOP holds 660 kg K₂O per 1000 l, so that is about 182 l/ha, within the product's maximum of 450 l/ha. A bigger gap than 450 l/ha (about 297 kg K₂O) takes **several passes**. Because of the product lock (below), the next pass of the same product only counts on the same pixel after tillage, sowing or harvest; a different product counts at once.
 
 ### Two paths
 

@@ -31,12 +31,12 @@ A mod három új térképet hoz létre (foszfor, kálium, szerves anyag), a Prec
 
 - **Új mentésen** a három térkép a kezdőértékekből indul.
 - **Meglévő mentésen**, amelyben a mod még nem járt, ugyanez történik: a mod nem talál mentett térképet, ezért a kezdőértékekből készíti el őket. A mentésed addigi története (korábbi betakarítások, trágyázás) nem számít bele. A mező úgy indul, mintha most kezdődne a mod.
-- **Már használt mentésen** a mod a mentett térképeket tölti be (`vtsz_pMap.grle`, `vtsz_kMap.grle`, `vtsz_omMap8.grle`). A mentés és a betöltés a játékban még **nincs tesztelve** (egyjátékos módban és multiplayerben sem).
+- **Már használt mentésen** a mod a mentett térképeket tölti be (`vtsz_pMap8.grle`, `vtsz_kMap8.grle`, `vtsz_omMap8.grle`). A foszfor és a kálium régi, 5 bites térképfájlját (`vtsz_pMap.grle`, `vtsz_kMap.grle`) a mod nem tölti be, ezért az ilyen mentésben a P és K újra a kezdőértékekről indul. A mentés és a betöltés a játékban még **nincs tesztelve** (egyjátékos módban és multiplayerben sem).
 
 Ha azt akarod tudni, betöltődött-e a mod, keresd a `[VTSZ-NUT]` sorokat a `log.txt`-ben (a játék felhasználói mappájában):
 
 ```
-[VTSZ-NUT] P map 2048 x 2048, 5 bit, step 25, new
+[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new
 ```
 
 A sor végén a `new` új térképet jelent, a `loaded from savegame` mentésből betöltöttet. Mindhárom térképnek (P, K, OM) van ilyen sora. Ha nincs `[VTSZ-NUT]` sor, vagy a közelében `Error` áll, a mod nem töltődött be rendesen. Nézd meg, hogy a két előfeltétel be van-e kapcsolva.
@@ -60,23 +60,28 @@ A színek piros-sárga-zöld átmenetet adnak: piros a kevés, zöld a sok. Szí
 
 | Réteg | Jelmagyarázat |
 |---|---|
-| Foszfor | 300 – 700 kg/ha P₂O₅ |
-| Kálium | 400 – 1000 kg/ha K₂O |
+| Foszfor | −300 … +100 kg/ha P₂O₅ a céltól |
+| Kálium | −600 … +300 kg/ha K₂O a céltól (+200-ig zöld, csak fölötte kék, ahol a túltrágyázás már hozamot visz) |
 | Szerves anyag | −1,4 … +0,2 %-pont a céltól (mind a négy talajtípuson játékban még nincs ellenőrizve) |
 
-A **szerves anyag térképe relatív**: nem a százalékot mutatja, hanem azt, hogy a talajtípus célértékétől mennyire vagy távol. A zöld minden talajtípuson azt jelenti, hogy a célnál vagy fölötte vagy, a piros a célnál sokkal alacsonyabb értéket. (A sárga kb. −0,6-nál és a piros kb. −1,2-nél játékban még nincs ellenőrizve.) Részletek: [Szerves anyag](HU-04-Szerves-anyag).
+**Mindhárom térkép relatív**: nem a talaj tartalmát mutatja, hanem azt, hogy a talajtípus célértékétől mennyire vagy távol. A **0 minden talajtípuson a célérték**, a **mínusz hiány**, a **plusz többlet**. A piros a mély hiányt jelzi. (A szerves anyagnál a kb. −0,6-nál lévő sárga és a kb. −1,2-nél lévő piros játékban még nincs ellenőrizve.) Így a színek ugyanazt jelentik agyagos homokon és iszapos agyagon is. A foszfor és a kálium relatív térképe az új változatban játékban még nincs végigpróbálva. Részletek: [Foszfor](HU-02-Foszfor), [Kálium](HU-03-Kalium), [Szerves anyag](HU-04-Szerves-anyag).
+
+> [!NOTE]
+> A térkép csak a **talaj** állapotát mutatja. A kálium célja minden növénynél ugyanaz. A foszfornál a savanyú vagy lúgos talaj csökkenti a hozamtényezőt, ezt a sor színe és a mezőinfó szövege mutatja (lásd lent).
 
 ### A mezőinfóban
 
-Ha mintavételezett mezőn állsz, a mezőinfóban megjelenik három új sor. Példa foszforra:
+Ha mintavételezett mezőn állsz, a mezőinfóban megjelenik három új sor. Példa káliumra:
 
 ```
-Foszfor (P2O5): 525 kg/ha P2O5 / 706 kg/ha P2O5
+Kálium (K2O, a céltól): -120 kg/ha K2O
 ```
 
-Az első szám a talaj mostani értéke, a második a célérték, amelyet a mező növénye és talajtípusa ad. Ha a pH miatt a célt a mod megemeli, a sor végén a " (pH-hoz igazítva)" megjegyzés áll (lásd [Foszfor](HU-02-Foszfor)). A kálium sora ugyanilyen (`Kálium (K2O)`).
+- Ez a talaj állapota a talajtípus céljához képest (itt 120 kg/ha-ral a cél alatt), ugyanaz az érték, mint a térképen.
+- A kálium célja minden növénynél ugyanaz, ezért csak ez az egy szám áll a sorban, és az automatikus mennyiség pontosan ezt a hiányt juttatja ki.
+- A foszfor sora (`Foszfor (P2O5, a céltól)`) szintén egyetlen számot mutat: a talajtípus céljától mért egyszerű távolságot, például `-150 kg/ha P2O5`. A pH nem változtatja a számot, de a sor színét és a hozamtényezőt igen. Ha a talajban elég a foszfor, de a pH miatt a növény nem tudja felvenni, a sor ezt írja: `alacsony felvehetőség (pH)`. Ezt mésszel javítsd, több foszfor nem segít (lásd [Foszfor](HU-02-Foszfor)).
 
-A szerves anyagnál nincs "mostani / cél" pár, csak a céltól való távolság, például `Szerves anyag (a céltól): −0,32 %`.
+A szerves anyagnál nincs második szám, csak a céltól való távolság, például `Szerves anyag (a céltól): −0,32 %`.
 
 A sor színe és az utána álló szöveg a **hozamtényezőt** mutatja, vagyis azt, hogy ez a tápanyag mennyire fogja vissza a termést:
 
@@ -99,9 +104,9 @@ A permetezőn és a szórón a HUD mutatja a kijuttatási mennyiséget, és azt,
 ## Az első szezonod
 
 1. **Végezz talajmintavételt** a táblán, és nézd meg mindhárom réteget a térképmenüben.
-2. **Olvasd le a mezőinfót** a tábla közepén: melyik sor sárga vagy piros? A hozamot a foszfor és a kálium közül a szűkösebb korlátozza, a szerves anyag ezen felül külön szorzó.
+2. **Olvasd le a mezőinfót** a tábla közepén: melyik sor sárga vagy piros, és mennyivel van a térképi érték a 0 alatt? A hozamot a foszfor és a kálium közül a szűkösebb korlátozza, a szerves anyag ezen felül külön szorzó.
 3. **Válassz terméket.** Foszforhiányra foszfortartalmú, káliumhiányra káliumtartalmú műtrágya kell. A szerves anyagot műtrágya nem emeli: ahhoz trágya, szalma, pillangós vagy takarónövény kell. A termékeket a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldal sorolja fel.
-4. **Használd az automatikus mennyiséget.** A mod a P és K termékekhez saját automatikus kijuttatási mennyiséget ad (a Precision Farming sajátja csak a nitrogént kezeli).
+4. **Használd az automatikus mennyiséget.** A mod a P és K termékekhez saját automatikus kijuttatási mennyiséget ad (a Precision Farming sajátja csak a nitrogént kezeli). Pontosan a célig hiányzó mennyiséget juttatja ki.
 5. **Takarítsd be a termést**, és nézd meg, mennyit vitt el a növény. A betakarítás csökkenti a foszfort és a káliumot, a szerves anyagot is.
 6. **A következő szezonban mintázz újra**, és hasonlítsd össze az értékeket az előzővel. Így látod, elég volt-e a pótlás.
 

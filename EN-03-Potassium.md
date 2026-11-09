@@ -9,7 +9,8 @@
 
 **After silage maize, sugar beet and potatoes, potassium runs out fastest, and when it does, your yield drops.**
 
-- Every field has its own potassium (K₂O) map, in kg K₂O/ha.
+- Every field has its own potassium (K₂O) map. It shows the **distance from the target** of the soil type in kg K₂O/ha: `0` is on target, minus is a deficit, plus is a surplus.
+- The target is the same for every crop. The crop only changes how much a harvest takes out.
 - Every harvest takes some out: little for grain, a lot for silage, sugar beet and potatoes.
 - Manure and potassium fertiliser put it back.
 - The part above the target slowly leaches away.
@@ -22,33 +23,22 @@ The mod only takes yield away when the soil gives too little potassium. It never
 
 ### Targets per soil type
 
-The table shows the **base target** of each soil type and the range of starting values (kg K₂O/ha). On a new savegame the starting value varies within a field, in four steps.
+Every soil type has a **base target**. The map does not show it as a number: it shows the **distance from it**, so `0` means "on the base target" on every soil type, and the colours mean the same everywhere. The table gives the target as a content in the soil and the starting value as a distance from it (kg K₂O/ha). On a new savegame the starting value varies within a field, in four steps.
 
-| Soil type | K₂O target | Starting range |
+| Soil type | Base target = 0 on the map (kg K₂O/ha) | Starting value vs. target (kg K₂O/ha) |
 |---|--:|---|
-| Loamy Sand | 500 | 360 – 560 |
-| Sandy Loam | 700 | 520 – 800 |
-| Loam | 740 | 560 – 840 |
-| Silty Clay | 820 | 640 – 920 |
+| Loamy Sand | 500 | −140 … +60 |
+| Sandy Loam | 700 | −180 … +100 |
+| Loam | 740 | −180 … +100 |
+| Silty Clay | 820 | −180 … +100 |
 
-### The target depends on the crop
+### The target is the same for every crop
 
-Crops that need a lot of potassium need a higher soil level than cereals. So the mod adds **half of the crop's K removal** to the soil type target. Examples (kg K₂O/ha):
-
-| Crop | Loamy Sand | Sandy Loam | Loam | Silty Clay |
-|---|--:|--:|--:|--:|
-| (soil type base target) | 500 | 700 | 740 | 820 |
-| Winter wheat | 522 | 722 | 762 | 842 |
-| Canola | 515 | 715 | 755 | 835 |
-| Sugar beet | ≈ 588 | ≈ 788 | ≈ 828 | ≈ 908 |
-| Silage maize | 595 | 795 | 835 | 915 |
-| Potato | 620 | 820 | 860 | 940 |
-
-The mod measures the yield against this crop target. The same K level can be enough for wheat and too little for potatoes.
+The K target is the soil type target for every crop: wheat, sugar beet and potatoes are all measured against the same `0` on the map. The crop only changes how much each harvest takes out (see the removal table below), and that is what you refill. A map maker can still add a crop extra in the config, but the default config uses 0.
 
 ### The yield factor
 
-The factor depends on how far the actual K is below or above the crop target. The mod interpolates linearly between the points.
+The factor depends on how far the actual K is below or above the soil type target. The mod interpolates linearly between the points.
 
 | Difference from target | Yield factor |
 |---|--:|
@@ -61,11 +51,11 @@ The factor depends on how far the actual K is below or above the crop target. Th
 | +400 kg | 0.97 |
 | +600 kg or more | 0.95 |
 
-Example: on loam under silage maize the target is 835 and the map shows 700. The difference is −135 kg, so the factor is about 0.93.
+Example: on loam the map shows −135 (605 kg/ha in the soil, target 740). The factor is about 0.93, whatever crop is on the field. The field info row says `-135 kg/ha K2O`.
 
 The mild penalty above the target (0.97 at +400 kg, 0.95 at +600 kg) is a game-balance rule with a small real basis: a lot of K hinders magnesium uptake. The size is an estimate; there is no measured data behind it.
 
-Status: `vtszSelfTest` checks the factors at calculation level. The harvest yield factor has not been tried in game yet.
+Status: `vtszSelfTest` checks the factors at calculation level. The harvest yield factor and the distance display have not been tried in game yet.
 
 ## What lowers it
 
@@ -130,7 +120,7 @@ For cereals, the "+ baled straw" value only comes off when you remove the straw.
 
 ### Leaching
 
-K **above the soil type target** slowly leaches away, more on light soils. Anything at or below the target stays. The yearly loss (estimates):
+K **at or above the soil type target** (0 or more on the map) slowly leaches away, more on light soils. Anything below the target stays. The yearly loss (estimates):
 
 | Soil type | Yearly loss (kg K₂O/ha) |
 |---|--:|
@@ -169,20 +159,20 @@ Per hectare: 25,000 l of slurry gives about +125 kg K₂O, 20,000 l of manure ab
 ## How to see it
 
 1. **Soil sampling.** Like the PF nitrogen and pH layers, the K layer stays hidden until you sample the field. Without a sample the layer is empty.
-2. **Map layer.** ESC › Map › PF selector › **Potassium**. Red-yellow-green legend, from 400 to 1000 kg K₂O/ha.
-3. **Field info box.** Standing on a field, you see `Potassium (K2O): X kg/ha K2O / target`. If K is short, "low" or "very low" appears next to it.
+2. **Map layer.** ESC › Map › PF selector › **Potassium**. The layer shows the distance from the base target: **minus is a deficit, plus is a surplus**. Red-yellow-green up to the target, green up to +200 (no penalty), blue only above +200, where the yield penalty starts. Legend −600 to +300 kg K₂O/ha.
+3. **Field info box.** Standing on a field, you see `Potassium (K2O, vs. target): -120 kg/ha K2O`. It is one number: the distance from the soil type target, here 120 short. If K is short, "low" or "very low" appears next to it.
 
-![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend 400-1000 visible)](images/placeholder-potassium-map-layer.svg)
+![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend −500 to +500 visible)](images/placeholder-potassium-map-layer.svg)
 
 ![Screenshot coming soon: field info box with the Potassium (K2O) line](images/placeholder-potassium-fieldinfo.svg)
 
-Tried in game (single player): the layer in the PF selector, soil sampling, the legend and the field info lines. We have not yet checked the K effect in the "expected yield" line of the field info box.
+Tried in game (single player) in the earlier, absolute version: the layer in the PF selector, soil sampling, the legend and the field info lines. The distance display in the field info row is new and not yet checked in game, and neither is the K effect in the "expected yield" line of the field info box.
 
 ## Special rules
 
-### Crop-dependent target
+### Same target for every crop
 
-See above. In practice: before silage maize or potatoes, look at the crop's target, not the soil type's, because the mod measures the yield against it. The mod's help page lists it too (ESC › Help › VirtualTSZ nutrients › Crop nutrient requirements). We have not checked the help page in game yet.
+The target does not depend on the crop. Before a crop that takes a lot out (silage maize, sugar beet, potatoes), look at how far the map is below 0 and plan for the removal of the harvest from the table above. The mod's help page lists the soil type targets as content in the soil (ESC › Help › VirtualTSZ nutrients). We have not checked the help page in game yet.
 
 ### Chloride in potassium chloride
 
@@ -192,16 +182,17 @@ No source gives a hard single-dose limit, so the cap is a lenient estimate, not 
 
 ## Map limits
 
-The K map stores at most **1240 kg K₂O/ha**. Anything above that is lost, so building up far beyond the target is a waste. On loam the cap is 500 kg above the soil type target, and above the potato target (860) only 380 kg of headroom is left.
+The K map stores values from **−600 to +675 kg K₂O/ha** around the base target, in steps of 5 kg, on every soil type. There is no soft cap like on the phosphorus map, but anything above +675 is lost, so building up far beyond the target is a waste.
 
-This is a game rule. In reality, building up K is normal practice and the potassium does not disappear like this. On top of that, K above the target leaches slowly, and at very high levels the yield drops slightly.
+This is a game rule. In reality, building up K is normal practice and the potassium does not disappear like this. On top of that, K above the target leaches slowly, and at very high levels (from about +200 over the target) the yield drops slightly.
 
 ## Tips
 
 - After silage maize, do the sums: a typical harvest takes 190 kg K₂O, which about 290 l/ha of potassium chloride replaces. 25,000 l/ha of slurry gives back only about 125 kg.
+- After a harvest, or on a field that starts below 0, you only add what is missing. The crop does not change the target.
 - If you do not need the straw, chop it: 90 kg K₂O/ha stays on the field with wheat, 120 with barley.
 - On light soils (Loamy Sand, Sandy Loam) do not build up above the target, because that is where the most leaches out.
-- Before a crop that needs a lot of potassium (potato, sugar beet, silage maize), raise the level to the crop's target, not just the soil type's.
+- The automatic rate is exactly the gap to the target (the map value with the sign flipped): [Products and application](EN-05-Products-and-Application).
 - If the 450 l/ha cap of potassium chloride is too tight, spread it in two passes or use Patentkali.
 
 ## See also
