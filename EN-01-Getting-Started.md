@@ -52,7 +52,7 @@ The three layers stay hidden until you take soil samples, the same as the Precis
 
 ### In the map menu
 
-Open the Map page of the ESC menu and pick **Phosphorus**, **Potassium** or **Organic matter** in the Precision Farming layer selector. The three entries come after the seed rate layer.
+Open the Map page of the ESC menu and pick **P2O5**, **K2O** or **OM** (organic matter) in the Precision Farming layer selector. The three entries come after the seed rate layer. Each legend row shows the value range of its band and the approximate yield change at that level, for example `-120 - -80 kg/ha  -4 %`. The percentage has no crop or pH adjustment; the field info box shows the exact figure for a field.
 
 ![Screenshot coming soon: PF map menu with the Phosphorus, Potassium and Organic matter entries in the layer selector](images/placeholder-getting-started-map-menu.svg)
 

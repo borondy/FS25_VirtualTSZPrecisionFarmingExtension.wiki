@@ -52,7 +52,7 @@ A három réteg addig rejtve marad, amíg nem veszel talajmintát, ugyanúgy, mi
 
 ### A térképmenüben
 
-Nyisd meg az ESC menü Térkép oldalát, és válaszd ki a Precision Farming rétegválasztójában a **Foszfor**, **Kálium** vagy **Szerves anyag** réteget. A három bejegyzés a Vetőmag-mennyiség után áll.
+Nyisd meg az ESC menü Térkép oldalát, és válaszd ki a Precision Farming rétegválasztójában a **P2O5**, **K2O** vagy **SzA** (szerves anyag) réteget. A három bejegyzés a Vetőmag-mennyiség után áll. A jelmagyarázat minden sora a sáv értéktartományát és a hozam hozzávetőleges változását mutatja, például `-120 - -80 kg/ha  -4 %`. A százalék növény- és pH-korrekció nélkül számol; a pontos értéket a mezőinfó mutatja.
 
 ![Képernyőkép hamarosan: PF térképmenü, a Foszfor, Kálium és Szerves anyag bejegyzéssel a réteg-választóban](images/placeholder-getting-started-map-menu.svg)
 
