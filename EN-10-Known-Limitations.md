@@ -55,7 +55,7 @@ If you need it anyway, you can clear the soil's `FERTILIZER` state between two p
 PF handles nitrogen in 5 kg N/ha steps. For products that contain nitrogen the automatic rate can therefore be off by about ±16–30 l/ha (NPK 15-15-15: one step is about 32 l/ha, NPK 8-24-24: about 60 l/ha).
 
 ### Why does the application rate reset after loading?
-The mod does not save the manual rate; this is intentional. After saving and loading it returns to the product's default. Set it again with the keys (Left Ctrl + . and Left Ctrl + ,). See [Products and application](EN-05-Products-and-Application).
+The mod does not save the manual rate; this is intentional. After saving and loading it returns to the product's default. Set it again with the keys (Left Alt + K and Left Alt + M). See [Products and application](EN-05-Products-and-Application).
 
 ### What about large Potassium chloride 60 MOP rates?
 The amount of Potassium chloride 60 MOP per pass is held by a lenient, estimated cap (450 l/ha). For chloride-sensitive crops (potato, vegetables) split larger needs over two passes or use Patentkali, because the mod has no per-crop chloride sensitivity.

@@ -8,7 +8,7 @@
 **A boltban 11 új műtrágyát találsz, és te döntöd el, mennyit szórjon a gép: kézzel, vagy a térkép alapján automatikusan.**
 
 - 9 szilárd és 2 folyékony termék, nitrogénnel, foszforral és káliummal.
-- A nitrogén nélküli termékeknél a mennyiséget te állítod be (`Bal Ctrl + .` és `Bal Ctrl + ,`).
+- A nitrogén nélküli termékeknél a mennyiséget te állítod be (`Bal Ctrl + K` és `Bal Ctrl + M`).
 - A foszfor és a kálium automatikus mennyiségét a mod számolja a felfedett térképből: pontosan a célig hiányzó mennyiséget juttatja ki.
 - Ugyanaz a termék ugyanarra a pixelre egy menetben számít, ezért egyben szórd ki a teljes mennyiséget.
 - A HUD, a minitérkép és a súgó megmutatja, mi kerül a talajba.
@@ -95,7 +95,7 @@ A Precision Farming csak a nitrogént tartalmazó termékek mennyiségét kezeli
 | Kálisó 60 (0-0-60) | 230 | 25 | 10 | 450 |
 | Patentkali (0-0-30) | 210 | 25 | 10 | 800 |
 
-Az alapértékek kb. 250 kg/ha terméknek felelnek meg. Billentyűk: `Bal Ctrl + .` növel, `Bal Ctrl + ,` csökkent (átköthetők). A mennyiség járművenként külön érvényes, multiplayerben szinkronizál (multiplayerben még nem teszteltük), és nem kerül a mentésbe: betöltés után az alapértékre áll.
+Az alapértékek kb. 250 kg/ha terméknek felelnek meg. Billentyűk: `Bal Ctrl + K` növel, `Bal Ctrl + M` csökkent (átköthetők). A mennyiség járművenként külön érvényes, multiplayerben szinkronizál (multiplayerben még nem teszteltük), és nem kerül a mentésbe: betöltés után az alapértékre áll.
 
 **Miért csak 450 l/ha a Kálisó?** A Kálisó 60 kálium-klorid, a klorid pedig bizonyos növényeknek (burgonya, zöldségek) árt. 450 l/ha kb. 495 kg terméket, 297 kg K₂O-t és kb. 230 kg kloridot jelent menetenként. A források szezononkénti határokat adnak (a klorid-érzékeny növények kb. 675 kg Cl/ha-t viselnek el, a szokásos növények kb. 140 kg Cl/ha-ig nem mutatnak kárt), de **egyetlen forrás sem ad kemény egyszeri határt**, ezért a 450 l/ha engedékeny, becsült korlát. Nagyobb igényt oszd két menetre (ehhez kell talajművelés, vetés vagy betakarítás a menetek között, lásd a termékzárat lent), vagy használj Patentkalit. A mod nem modellez növényenkénti kloridérzékenységet.
 
@@ -105,7 +105,7 @@ A Precision Farming automatikus adagolója csak a nitrogénre figyel. A mod ezt 
 
 ### Alap tápanyag
 
-Az automata egy **alap tápanyag** (N, P vagy K) szerint számol. Alapértelmezés a termék legnagyobb tápanyagtartalma: a Tripleszuperfoszfát és a MAP alapja P, az NPK (8-24-24)-é is P, az NPK (15-15-15)-é N (egyenlőségnél N, mint a PF-nél). A szerves trágyák (Trágya, Hígtrágya, Fermentált) kivételek: az alapjuk N, mint a Precision Farmingben. `Bal Alt + M` körbeléptet a termékben lévő tápanyagok között, a HUD mutatja az aktuálisat. Terméket váltva visszaáll az alapértelmezésre.
+Az automata egy **alap tápanyag** (N, P vagy K) szerint számol. Alapértelmezés a termék legnagyobb tápanyagtartalma: a Tripleszuperfoszfát és a MAP alapja P, az NPK (8-24-24)-é is P, az NPK (15-15-15)-é N (egyenlőségnél N, mint a PF-nél). A szerves trágyák (Trágya, Hígtrágya, Fermentált) kivételek: az alapjuk N, mint a Precision Farmingben. `Bal Alt + B` körbeléptet a termékben lévő tápanyagok között, a HUD mutatja az aktuálisat. Terméket váltva visszaáll az alapértelmezésre.
 
 ### A képlet szavakkal
 
@@ -164,10 +164,10 @@ Mind átköthető a játék billentyűbeállításaiban. A mod saját akciókat 
 
 | Billentyű | Akció a beállításokban | Mit csinál |
 |---|---|---|
-| `Bal Ctrl + .` | Kijuttatási mennyiség + | Kézi mennyiség növelése (nitrogén nélküli termékek) |
-| `Bal Ctrl + ,` | Kijuttatási mennyiség - | Kézi mennyiség csökkentése |
+| `Bal Ctrl + K` | Kijuttatási mennyiség + | Kézi mennyiség növelése (nitrogén nélküli termékek) |
+| `Bal Ctrl + M` | Kijuttatási mennyiség - | Kézi mennyiség csökkentése |
 | `Bal Alt + ,` | Automata mennyiség (P/K termékek) | A mod saját automatájának be- és kikapcsolása (nitrogén nélküli termékek) |
-| `Bal Alt + M` | Automata mennyiség alap tápanyaga | Alap tápanyag váltása (N, P, K) |
+| `Bal Alt + B` | Automata mennyiség alap tápanyaga | Alap tápanyag váltása (N, P, K) |
 | `Bal Alt + .` | Minitérkép réteg | Minitérkép réteg lapozása |
 
 ## Lásd még

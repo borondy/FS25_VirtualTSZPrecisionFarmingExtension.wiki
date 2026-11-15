@@ -55,7 +55,7 @@ Ha mégis szükséged van rá, két menet között törölheted a talaj `FERTILI
 A PF nitrogénje 5 kg N/ha-os lépcsőkben mozog. Nitrogént tartalmazó terméknél ezért az automatikus mennyiség kb. ±16–30 l/ha-ral térhet el (NPK 15-15-15: egy lépcső kb. 32 l/ha, NPK 8-24-24: kb. 60 l/ha).
 
 ### Miért áll vissza a kijuttatási mennyiség betöltés után?
-A kézi mennyiséget a mod szándékosan nem menti, mentés és betöltés után a termék alapértékére áll vissza. Állítsd be újra a gombokkal (Bal Ctrl + . és Bal Ctrl + ,). Lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
+A kézi mennyiséget a mod szándékosan nem menti, mentés és betöltés után a termék alapértékére áll vissza. Állítsd be újra a gombokkal (Bal Ctrl + K és Bal Ctrl + M). Lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
 
 ### Mi a helyzet a nagy kálisó-adagokkal?
 A Kálisó 60 menetenkénti mennyiségét egy engedékeny, becsült felső korlát fogja (450 l/ha). Klorid-érzékeny növényeknél (burgonya, zöldségek) a nagyobb igényt érdemes két menetben vagy Patentkalival kiadni, mert a mod növényenkénti klorid-érzékenységet nem kezel.

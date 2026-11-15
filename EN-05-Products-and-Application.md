@@ -8,7 +8,7 @@
 **The shop has 11 new fertilisers, and you decide how much the machine spreads: by hand, or automatically from the map.**
 
 - 9 solid and 2 liquid products, with nitrogen, phosphorus and potassium.
-- For nitrogen-free products you set the rate yourself (`Left Ctrl + .` and `Left Ctrl + ,`).
+- For nitrogen-free products you set the rate yourself (`Left Alt + K` and `Left Alt + M`).
 - The mod calculates the automatic phosphorus and potassium rate from the revealed map: it spreads exactly the gap to the target.
 - The same product counts only once per pixel in a pass, so spread the full amount in one go.
 - The HUD, the minimap and the help page show what goes into the soil.
@@ -95,7 +95,7 @@ Precision Farming only manages the rate of products that contain nitrogen. For t
 | Potassium chloride 60 MOP (0-0-60) | 230 | 25 | 10 | 450 |
 | Patentkali (0-0-30) | 210 | 25 | 10 | 800 |
 
-The defaults are about 250 kg/ha of product. Keys: `Left Ctrl + .` raises the rate, `Left Ctrl + ,` lowers it (rebindable). The rate is per vehicle, synced in multiplayer (not tested in multiplayer yet), and not saved: after loading it goes back to the default.
+The defaults are about 250 kg/ha of product. Keys: `Left Alt + K` raises the rate, `Left Alt + M` lowers it (rebindable). The rate is per vehicle, synced in multiplayer (not tested in multiplayer yet), and not saved: after loading it goes back to the default.
 
 **Why is potassium chloride limited to 450 l/ha?** Potassium chloride 60 (KCl) is a chloride, and chloride harms some crops (potatoes, vegetables). 450 l/ha is about 495 kg of product, 297 kg K₂O and about 230 kg chloride per pass. The sources give seasonal limits (chloride-sensitive crops tolerate about 675 kg Cl/ha, typical crops show no harm up to about 140 kg Cl/ha), but **no source gives a hard single-pass limit**, so 450 l/ha is a lenient, estimated cap. Split larger needs over two passes (which needs tillage, sowing or harvest in between, see the product lock below) or use Patentkali. The mod does not model chloride sensitivity per crop.
 
@@ -105,7 +105,7 @@ Precision Farming's automatic rate only looks at nitrogen. The mod adds to it: i
 
 ### Base nutrient
 
-The automatic rate works from a **base nutrient** (N, P or K). By default it is the nutrient with the largest content in the product: the base of triple superphosphate and MAP is P, NPK (8-24-24) is P, NPK (15-15-15) is N (a tie goes to N, as in PF). Manure, slurry and digestate are the exception: their base is N, as in Precision Farming. `Left Alt + M` cycles through the nutrients in the product, and the HUD shows the current one. Changing the product resets it to the default.
+The automatic rate works from a **base nutrient** (N, P or K). By default it is the nutrient with the largest content in the product: the base of triple superphosphate and MAP is P, NPK (8-24-24) is P, NPK (15-15-15) is N (a tie goes to N, as in PF). Manure, slurry and digestate are the exception: their base is N, as in Precision Farming. `Left Alt + B` cycles through the nutrients in the product, and the HUD shows the current one. Changing the product resets it to the default.
 
 ### The formula in words
 
@@ -166,10 +166,10 @@ All of them can be rebound in the game's key settings. The mod uses its own acti
 
 | Key | Action in the settings | What it does |
 |---|---|---|
-| `Left Ctrl + .` | Application rate + | Raise the manual rate (nitrogen-free products) |
-| `Left Ctrl + ,` | Application rate - | Lower the manual rate |
+| `Left Alt + K` | Application rate + | Raise the manual rate (nitrogen-free products) |
+| `Left Alt + M` | Application rate - | Lower the manual rate |
 | `Left Alt + ,` | Automatic rate (P/K products) | Switch the mod's own automatic rate on or off (nitrogen-free products) |
-| `Left Alt + M` | Automatic rate base nutrient | Cycle the base nutrient (N, P, K) |
+| `Left Alt + B` | Automatic rate base nutrient | Cycle the base nutrient (N, P, K) |
 | `Left Alt + .` | Minimap layer | Cycle the minimap layer |
 
 ## See also
