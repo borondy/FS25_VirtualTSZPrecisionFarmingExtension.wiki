@@ -73,7 +73,7 @@ A self-test of the P, K and OM maps. The result is in `log.txt`, one line per ch
 
 At the end there is a `SUMMARY` line, and the console prints a summary: `vtszSelfTest pass=… fail=… warn=… skip=… (… ms) - details in log.txt`. Without a parameter, `all` runs (without `world`).
 
-![Screenshot coming soon: log.txt excerpt with the [VTSZ-NUT] startup lines (P map 2048 x 2048, 8 bit, step 5) and a vtszSelfTest SUMMARY line](images/placeholder-technical-console-log.svg)
+![The start of a vtszSelfTest all run in the console and log.txt: one PASS line per check (register, map, config), beginning with the BEGIN line](images/selftest-log.png)
 
 <details>
 <summary>Test groups and what they check</summary>

@@ -139,14 +139,14 @@ Példa: 25 000 l/ha hígtrágya +42 kg P₂O₅/ha. A trágyák foszfortartalma 
 
 1. **Talajmintavétel.** A PF nitrogén- és pH-rétegéhez hasonlóan a foszforréteg is rejtett, amíg nem mintavételezed a mezőt. Mintavétel nélkül a térkép üres.
 2. **Térképréteg.** ESC › Térkép › PF választó › **Foszfor**. A térkép relatív: a jelmagyarázat −300 és +100 kg P₂O₅/ha között fut a céltól. A 0 a talajtípus célértéke, a mínusz hiány, a plusz többlet. Színtévesztő módban a PF saját színei látszanak.
-3. **Mezőinfó.** Állj a mezőre, és ezt látod: `Foszfor (P2O5, a céltól): -75 kg/ha P2O5`. A szám a talajtípus céljától mért egyszerű távolság. A sor színe a hozamtényezőtől függ, ebben a pH hatása is benne van. Ha a talaj a célon vagy fölötte van, de a pH miatt mégis kisebb a hozam, a sor ezt írja: „alacsony felvehetőség (pH)” (lásd lent). A szín:
+3. **Mezőinfó.** Állj a mezőre, és ezt látod: `Foszfor (P2O5, a céltól): -60 kg/ha P2O5`. A szám a talajtípus céljától mért egyszerű távolság. A sor színe a hozamtényezőtől függ, ebben a pH hatása is benne van. Ha a talaj a célon vagy fölötte van, de a pH miatt mégis kisebb a hozam, a sor ezt írja: „alacsony felvehetőség (pH)” (lásd lent). A szín:
    - 0,99 vagy több: zöld
    - 0,90 és 0,99 között: sárga, „alacsony”
    - 0,90 alatt: piros, „nagyon alacsony”
 
-![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn, jelmagyarázattal](images/placeholder-phosphorus-map-layer.svg)
+![PF térképmenü, P2O5 réteg egy mintavételezett mezőn, jelmagyarázattal (a sávok felső határa kg/ha P2O5-ben és a hozamváltozás)](images/p205map.jpg)
 
-![Képernyőkép hamarosan: Mezőinfó a foszfor sorral (távolság a céltól, „alacsony” jelzés)](images/placeholder-phosphorus-fieldinfo.svg)
+![Mezőinfó a foszfor sorral (távolság a céltól, „alacsony” jelzés)](images/field-info.jpg)
 
 A mintavételezés, a jelmagyarázat és a mezőinfó sorai az eredeti (abszolút) térképpel játékban ki voltak próbálva. A relatív változatot (a céltól mért távolság a mezőinfóban) játékban még nem próbáltuk végig. Részletek: [Első lépések](HU-01-Elso-lepesek).
 
@@ -168,7 +168,7 @@ Példa: vályogon a cél 600 kg/ha, ez a térképen a 0. pH 5,5-nél a hozamhoz 
 
 **Mit tegyél.** A pH-t mésszel javítsd (lásd a mésztermékeket). Több foszfor nem segít. Az automatikus mennyiség csak a talajtípus céljáig tölti fel a hiányt, a pH-t nem veszi figyelembe, ezért savanyú vagy lúgos mezőn a hozamtényező 1 alatt marad, amíg a pH-t nem hozod rendbe.
 
-![Képernyőkép hamarosan: Mezőinfó savanyú mezőn, foszfor sor „alacsony felvehetőség (pH)” szöveggel](images/placeholder-phosphorus-ph-adjusted.svg)
+![Mezőinfó savanyú mezőn (pH 5,500, rossz): a foszfor sor +0 kg/ha-on áll, mégis „alacsony felvehetőség (pH)” szöveggel](images/field-info-ph-adjusted.png)
 
 **Korlát.** A pH-hoz igazított célt a mod legfeljebb a lágy plafon (+300) alatt egy lépéssel, +295 kg/ha-nál vágja le, hogy a teljesen feltrágyázott mező mindig elérhesse az 1,0-s tényezőt. A Szalók talajtípusain ez nem számít: a legsavanyúbb esetben (pH 5,0) a hozamtényező mögötti igazított cél agyagos homokon 600 (a talajcélnál +180), homokos vályogon 714 (+214), iszapos agyagon 657 (+197), vályogon 857 (+257). A vályog +257 még belefér a +300-as plafonba. Ezért a plafon nem állítható +260 alá.
 

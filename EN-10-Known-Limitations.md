@@ -49,7 +49,7 @@ The P/K-based automatic rate never applies more nitrogen than PF's own automatic
 ### Why does the second product's nitrogen not show on the nitrogen map?
 The PF nitrogen map locks by the soil's spray type, and all shop products use the same one (`FERTILIZER`). If you spread two nitrogen-containing products on the same pixel without tillage in between, the nitrogen of the second is expected not to reach the PF nitrogen map. On the mod's own P, K and OM maps both products count. We left this unsolved on purpose, because a separate spray type per product would cost a lot of performance.
 
-If you need it anyway, you can clear the soil's `FERTILIZER` state between two passes with the `clearFertilizerState` admin command of the [FS25_FertilizerStateCleaner](https://github.com/borondy/FS25_FertilizerStateCleaner) mod. The `FERTILIZER` state is what you have to look for in Easy Development Controls. See [Products and application](EN-05-Products-and-Application).
+If you need it anyway, you can clear the soil's `FERTILIZER` state between two passes with the `clearFertilizerState` admin command of the [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod. The `FERTILIZER` state is what you have to look for in Easy Development Controls. See [Products and application](EN-05-Products-and-Application).
 
 ### Why does the automatic rate differ from the value I want?
 PF handles nitrogen in 5 kg N/ha steps. For products that contain nitrogen the automatic rate can therefore be off by about ±16–30 l/ha (NPK 15-15-15: one step is about 32 l/ha, NPK 8-24-24: about 60 l/ha).
@@ -88,7 +88,7 @@ These are deliberate simplifications or missing parts, not bugs.
 | Topic | What is the situation |
 |---|---|
 | Phosphorus leaching | None. The P level changes only through application and harvest. (Potassium does leach, and organic matter does decompose.) |
-| Absolute content on the map | The maps show the distance from the target, not the content in the soil. The help page lists the soil type targets as content. |
+| Absolute content on the map | The maps show the distance from the target, not the content in the soil. The help page shows the removal per crop (also with baled straw or a forage harvest where that differs), no targets. A second page lists the content of every fertilizer per 1000 l. |
 | Tillage and organic matter | Tillage does not speed up decomposition. Incorporating or mulching catch crops does add organic matter, though. |
 | Nitrogen losses | None (leaching, denitrification). PF does not model them either, so unused nitrogen stays on the map. The mod only adds the nitrogen released by decomposing organic matter to the PF nitrogen map. |
 | Nitrogen fixation by alfalfa | Not modelled, and PF does not model it either. In the example rotations, slurry after each cut makes up for it. |

@@ -49,13 +49,13 @@ A P/K alapú automatikus mennyiség sosem juttat ki több nitrogént, mint amenn
 ### Miért nem látszik a második termék nitrogénje a nitrogéntérképen?
 A PF nitrogéntérképe a talaj spray típusa szerint zár, és a bolti termékek mind ugyanazt a típust (`FERTILIZER`) használják. Ezt az állapotot kell keresned az Easy Development Controls modban. Ha két nitrogént tartalmazó terméket szórsz ugyanarra a pixelre művelés nélkül, a másodiké várhatóan nem kerül a PF nitrogéntérképére. A mod saját P, K és OM térképein viszont mindkét termék számít. Ezt szándékosan nem oldottuk meg: minden termékhez külön talajtípus sokat rontana a játék futásán.
 
-Ha mégis szükséged van rá, két menet között törölheted a talaj `FERTILIZER` állapotát a [FS25_FertilizerStateCleaner](https://github.com/borondy/FS25_FertilizerStateCleaner) mod `clearFertilizerState` admin parancsával. Lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
+Ha mégis szükséged van rá, két menet között törölheted a talaj `FERTILIZER` állapotát a [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod `clearFertilizerState` admin parancsával. Lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
 
 ### Miért tér el az automatikus mennyiség a kívánt értéktől?
 A PF nitrogénje 5 kg N/ha-os lépcsőkben mozog. Nitrogént tartalmazó terméknél ezért az automatikus mennyiség kb. ±16–30 l/ha-ral térhet el (NPK 15-15-15: egy lépcső kb. 32 l/ha, NPK 8-24-24: kb. 60 l/ha).
 
 ### Miért áll vissza a kijuttatási mennyiség betöltés után?
-A kézi mennyiséget a mod szándékosan nem menti, mentés és betöltés után a termék alapértékére áll vissza. Állítsd be újra a gombokkal (Bal Ctrl + K és Bal Ctrl + M). Lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
+A kézi mennyiséget a mod szándékosan nem menti, mentés és betöltés után a termék alapértékére áll vissza. Állítsd be újra a gombokkal (Bal Alt + K és Bal Alt + M). Lásd [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas).
 
 ### Mi a helyzet a nagy kálisó-adagokkal?
 A Kálisó 60 menetenkénti mennyiségét egy engedékeny, becsült felső korlát fogja (450 l/ha). Klorid-érzékeny növényeknél (burgonya, zöldségek) a nagyobb igényt érdemes két menetben vagy Patentkalival kiadni, mert a mod növényenkénti klorid-érzékenységet nem kezel.
@@ -88,7 +88,7 @@ Ezek tudatos egyszerűsítések vagy hiányzó részek, nem hibák.
 | Téma | Mi a helyzet |
 |---|---|
 | Foszfor-kimosódás | Nincs. A P szint csak kijuttatással és betakarítással változik. (A káliumnak van kimosódása, a szerves anyagnak lebomlása.) |
-| Abszolút tartalom a térképen | A térképek a céltól való távolságot mutatják, nem a talaj tartalmát. A súgóoldal a talajtípusok célértékeit tartalomként adja meg. |
+| Abszolút tartalom a térképen | A térképek a céltól való távolságot mutatják, nem a talaj tartalmát. A súgóoldal a növényenkénti elvitelt mutatja (bálázott szalmával vagy szecskázással is, ahol az eltér), célértékeket nem. Egy második oldal minden műtrágya 1000 literenkénti tartalmát listázza. |
 | Talajművelés és szerves anyag | A talajművelés nem gyorsítja a lebomlást. A takarónövények bedolgozása és mulcsozása viszont szerves anyagot ad. |
 | Nitrogénveszteség | Nincs (kimosódás, denitrifikáció). A PF sem modellezi, ezért a fel nem használt nitrogén a térképen marad. A mod a PF nitrogéntérképét csak a lebomló szerves anyag nitrogénjével növeli. |
 | Lucerna nitrogénkötése | Nincs modellezve, a PF sem teszi. A példavetésforgókban a kaszálásonkénti hígtrágya pótolja. |

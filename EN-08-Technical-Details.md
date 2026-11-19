@@ -20,7 +20,7 @@ The size of the three nutrient maps **always follows the size of the Precision F
 | Unit | kg P₂O₅/ha from the soil type target (**relative**) | kg K₂O/ha from the soil type target (**relative**) | percentage points from the soil type target (**relative**) |
 | Bit depth, step | 8 bit, 5 kg | 8 bit, 5 kg | 8 bit, 0.0243 % |
 | Range | −600 … +675 (spreading stops at +300) | −600 … +675 | −4.01 … +2.19 from the target |
-| Legend window | −300 … +100 | −500 … +500 | −1.4 … +0.2 |
+| Legend window | −300 … +100 | −600 … +300 | −1.4 … +0.2 |
 | Save file | `vtsz_pMap8.grle` | `vtsz_kMap8.grle` | `vtsz_omMap8.grle` |
 
 - All three maps store the **distance from the target** of the soil type, never the content itself. The soil type targets still exist in the config (they are the zero of the map and drive the pH effect on P, OM decomposition and nitrogen release), but you do not see them as a number on the map.
@@ -47,7 +47,7 @@ A pixel changes **only once per product in one pass**. That is what stops a doub
 - **Adding or removing a product shifts the product IDs** (the rank of the product names, sorted by name). The saved map holds the old IDs, so for one pass the lock can be wrong: a pixel may get one application too many or too few. Do not mistake this for a bug after you add a product.
 
 > [!NOTE]
-> **Known limitation (deliberate): the Precision Farming nitrogen map locks by a different rule.** The PF N map locks by the ground spray type, and the shop products all use the same `FERTILIZER` type. If you spread two different products that contain nitrogen one after the other **without tilling in between**, the second product's nitrogen is expected not to reach the PF N map. P, K and OM still count correctly for both. A separate spray type per product would cost a lot of performance, so we did not solve it. According to the description of the [FS25_FertilizerStateCleaner](https://github.com/borondy/FS25_FertilizerStateCleaner) mod, its admin command `clearFertilizerState [fieldId]` clears the field's fertiliser spray type and also releases this mod's lock (in multiplayer only an admin can use it). This page has not tested the cleaner mod itself.
+> **Known limitation (deliberate): the Precision Farming nitrogen map locks by a different rule.** The PF N map locks by the ground spray type, and the shop products all use the same `FERTILIZER` type. If you spread two different products that contain nitrogen one after the other **without tilling in between**, the second product's nitrogen is expected not to reach the PF N map. P, K and OM still count correctly for both. A separate spray type per product would cost a lot of performance, so we did not solve it. According to the description of the [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod, its admin command `clearFertilizerState [fieldId]` clears the field's fertiliser spray type and also releases this mod's lock (in multiplayer only an admin can use it). This page has not tested the cleaner mod itself.
 
 ## Random rounding (why pixels differ)
 
@@ -94,7 +94,7 @@ A harvest does three things: it removes from the map, it works out the **yield f
 
 ## Field info box and soil sampling
 
-![Screenshot coming soon: Field info box showing a P, K and OM line in green, yellow and red (the same field at three values set with vtszNutrientSet)](images/placeholder-technical-fieldinfo-colours.svg)
+![Field info box with three colours: potassium green, phosphorus yellow (low availability, pH) and organic matter red (very low)](images/field-info-colours.png)
 
 - The colour and text of the field info line depend on the **yield factor**, not on the raw number:
 
@@ -105,14 +105,14 @@ A harvest does three things: it removes from the map, it works out the **yield f
 | below 0.90 | red, with a warning sign | "very low" |
 
 - In colour-blind mode the mod uses its own colours.
-- The P and K lines show the **distance from the soil type target** (`%+d kg/ha`, for example −120 kg/ha K₂O). Both rows show one number only. The pH does not change it, but the line colour and the yield factor include it; the automatic rate uses the plain distance and ignores the pH. The OM line shows the **distance from the target** (`%+.2f %`, for example −0.32 %). If there is no crop or soil type under the cursor, the line shows only the current value.
+- The P and K lines show the **distance from the soil type target** (`%+d kg/ha`, for example −100 kg/ha K₂O). Both rows show one number only. The pH does not change it, but the line colour and the yield factor include it; the automatic rate uses the plain distance and ignores the pH. The OM line shows the **distance from the target** (`%+.2f %`, for example −0.32 %). If there is no crop or soil type under the cursor, the line shows only the current value.
 - The map shows the soil only. The K target is the soil type target for every crop; the pH effect on P lives in the yield factor, the line colour and the "low availability (pH)" text.
 - **Unsampled (uncovered) soil is only hidden in the interface**: the field info box, the map and the automatic rate see nothing of it. Application, harvest and the yield factor always use the **real value**, sampled or not.
 - The mod does not write its own yield data into the PF field info box (PF handles only nitrogen data there). The factor still reaches the "expected yield" line of the info box; that line has not been checked in game yet.
 
 ## Minimap
 
-![Screenshot coming soon: Minimap with the potassium layer shown while a Potassium chloride 60 MOP spreader works on a field, plus the Minimap layer message](images/placeholder-technical-minimap-layer.svg)
+![The four minimap layers with their legends: Nitrogen (0 - 220 kg/ha), P2O5 (-300 - +100 kg/ha), K2O (-600 - +300 kg/ha) and OM (-1.40 - +0.20 %)](images/minimap-layers.png)
 
 - While spreading, the minimap switches to the layer of the nutrient the product contains most of. For organic fertilisers (manure, slurry, digestate) the default is nitrogen. `Left Alt + .` pages through Auto, N, P, K, OM. Changing the product resets it to Auto.
 - The layer is chosen by the **first sprayer in the controlled vehicle chain that holds a product**, **on a field**. After paging, a "Minimap layer: …" message shows for 3 seconds.

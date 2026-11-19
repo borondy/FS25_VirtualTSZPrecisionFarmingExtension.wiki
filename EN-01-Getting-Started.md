@@ -52,9 +52,9 @@ The three layers stay hidden until you take soil samples, the same as the Precis
 
 ### In the map menu
 
-Open the Map page of the ESC menu and pick **P2O5**, **K2O** or **OM** (organic matter) in the Precision Farming layer selector. The three entries come after the seed rate layer. Each legend row shows the value range of its band and the approximate yield change at that level, for example `-120 - -80 kg/ha  -4 %`. The percentage has no crop or pH adjustment; the field info box shows the exact figure for a field.
+Open the Map page of the ESC menu and pick **P2O5**, **K2O** or **OM** (organic matter) in the Precision Farming layer selector. The three entries come after the seed rate layer. Each legend row shows the upper limit of its band and the approximate yield change, for example `-80 kg/ha  -4 %`. **The percentage is the value at the middle of the band, not its minimum or maximum**: a field at the edge of the band loses a bit more or less. It has no crop or pH adjustment; the field info box shows the exact figure for a field.
 
-![Screenshot coming soon: PF map menu with the Phosphorus, Potassium and Organic matter entries in the layer selector](images/placeholder-getting-started-map-menu.svg)
+![Screenshot coming soon: PF map menu with the Phosphorus, Potassium and Organic matter entries in the layer selector](images/placeholder-getting-started-map-menu.jpg)
 
 Colours run from red through yellow to green: red is low, green is high. In colour-blind mode the game uses Precision Farming's own colour-blind gradient. The legend window covers this range for each layer:
 
@@ -73,12 +73,12 @@ The map shows the **soil**. The potassium target is the same for every crop. For
 When you stand on a sampled field, the field info box shows three new lines. Example for potassium:
 
 ```
-Potassium (K2O, vs. target): -120 kg/ha K2O
+Potassium (K2O, vs. target) (low): -100 kg/ha K2O
 ```
 
-This is the map value: the distance of the soil from its target (here 120 kg below). The potassium target is the same for every crop, so there is only this one number, and the automatic rate spreads exactly this gap.
+This is the map value: the distance of the soil from its target (here 100 kg below, with the yellow "low" mark). The potassium target is the same for every crop, so there is only this one number, and the automatic rate spreads exactly this gap.
 
-The phosphorus line (`Phosphorus (P2O5, vs. target)`) shows one number as well: the plain distance from the soil type target, for example `-150 kg/ha P2O5`. The soil pH does not change the number, but it changes the line colour and the yield factor. If the soil holds enough phosphorus but the pH keeps the plants from using it, the line says `low availability (pH)`. Fix that with lime, more phosphorus does not help (see [Phosphorus](EN-02-Phosphorus)).
+The phosphorus line (`Phosphorus (P2O5, vs. target)`) shows one number as well: the plain distance from the soil type target, for example `-60 kg/ha P2O5`. The soil pH does not change the number, but it changes the line colour and the yield factor. If the soil holds enough phosphorus but the pH keeps the plants from using it, the line says `low availability (pH)`. Fix that with lime, more phosphorus does not help (see [Phosphorus](EN-02-Phosphorus)).
 
 Organic matter shows only the distance from the target, for example `Organic matter (vs. target): -0.32 %`.
 
@@ -92,13 +92,13 @@ The colour of the line and the word after it show the **yield factor**, meaning 
 
 When there is no crop or soil type under the cursor, the line shows only the map value, without a target.
 
-![Screenshot coming soon: Field info box on a sampled field: the three nutrient lines with colours and the 'low' label](images/placeholder-getting-started-fieldinfo.svg)
+![Field info box on a sampled field: pH, nitrogen, phosphorus, potassium and organic matter lines with colours and the 'low' label](images/field-info.jpg)
 
 ### While spreading
 
 On a sprayer or spreader, the HUD shows the application rate and how much N, P₂O₅ and K₂O goes out per hectare. The minimap shows the layer that fits the product in the machine. Every detail is on [Products and application](EN-05-Products-and-Application).
 
-![Screenshot coming soon: Sprayer HUD with the application rate and the N / P2O5 / K2O line](images/placeholder-getting-started-hud.svg)
+![The Precision Farming sprayer box while spreading: the product and l/ha line and the N | P2O5 | K2O kg/ha line below it](images/sprayer-hud.jpg)
 
 ## Your first season
 

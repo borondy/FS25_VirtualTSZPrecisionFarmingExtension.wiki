@@ -139,13 +139,13 @@ Status: the phosphorus content of the products is verified at calculation level 
 
 1. **Soil sampling.** Like PF's nitrogen and pH layers, the phosphorus layer is hidden until you sample the field. Without a sample the map is empty.
 2. **Map layer.** ESC › Map › PF selector › **Phosphorus**. The layer shows the distance from the target: **minus is a deficit, plus is a surplus**. The legend runs red-yellow-green between −300 and +100 kg P₂O₅/ha (in colour-blind mode PF's own colours). The colours mean the same on every soil type, because the zero is always the target of that soil type.
-3. **Field info box.** Stand on the field: `Phosphorus (P2O5, vs. target): -75 kg/ha P2O5`. The number is the plain distance from the soil type target. The line colour follows the yield factor, which includes the pH effect: 0.99 or more is green, 0.90 to 0.99 is yellow "low", below 0.90 is red "very low". If the soil is at or above the target but the pH still holds the yield back, the row says "low availability (pH)" (see below).
+3. **Field info box.** Stand on the field: `Phosphorus (P2O5, vs. target): -60 kg/ha P2O5`. The number is the plain distance from the soil type target. The line colour follows the yield factor, which includes the pH effect: 0.99 or more is green, 0.90 to 0.99 is yellow "low", below 0.90 is red "very low". If the soil is at or above the target but the pH still holds the yield back, the row says "low availability (pH)" (see below).
 
 There is only this one number. The yield factor behind the colour also includes the soil pH, but the pH never changes the number itself.
 
-![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field with the legend](images/placeholder-phosphorus-map-layer.svg)
+![PF map menu, P2O5 layer on a sampled field with the legend (upper band limits in kg/ha P2O5 and the yield change)](images/p205map.jpg)
 
-![Screenshot coming soon: Field info box with the phosphorus line (distance from the target, "low" warning)](images/placeholder-phosphorus-fieldinfo.svg)
+![Field info box with the phosphorus line (distance from the target, "low" warning)](images/field-info.jpg)
 
 Soil sampling, the layer and the legend were tried in game in the earlier (absolute) version. The distance display in the field info row is new and not yet checked in game. More in [Getting started](EN-01-Getting-Started).
 
@@ -169,7 +169,7 @@ Example: on loam the target is 600 kg/ha. At pH 5.5 you need 600 / 0.85 = 706 kg
 
 **What to do.** Fix the pH with lime (see the lime products). Spreading more phosphorus does not help. The automatic rate fills only the gap to the soil type target and ignores the pH, so on an acid or alkaline field the yield factor stays below 1 until the pH is corrected.
 
-![Screenshot coming soon: Field info box on an acid field, phosphorus line with "low availability (pH)"](images/placeholder-phosphorus-ph-adjusted.svg)
+![Field info box on an acid field (pH 5.500, bad): the phosphorus line sits at +0 kg/ha but reads "low availability (pH)"](images/field-info-ph-adjusted.png)
 
 **What it asks for at the worst pH.** At pH 5.0 (availability 70 %) the yield factor needs a stock above the map's zero by: Loamy Sand +180, Sandy Loam +214, Silty Clay +197, Loam +257 kg P₂O₅/ha. Spreading stops at +300 (see below) and the pH-adjusted target behind the yield factor is never set above that cap minus one step, so a fully fertilised field can always reach a yield factor of 1.0. Even loam at pH 5.0 (+257) stays below the cap.
 

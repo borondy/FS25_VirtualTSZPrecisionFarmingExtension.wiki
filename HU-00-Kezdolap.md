@@ -18,7 +18,7 @@
 - **Sok mód a pótlásra:** műtrágya, trágya, aprított szalma, pillangósok, lucerna és takarónövények.
 - **Soha nem ad extra hozamot:** a mod csak levon a Precision Farming hozamából, ha valami hiányzik a talajból.
 - **11 bolti termék** valósághű NPK-tartalommal, **automatikus kijuttatási mennyiség** foszforra és káliumra, kijuttatás-HUD és minitérkép-réteg.
-- **Játékbeli súgó** minden növény tápanyagigényével és **öt kidolgozott példa vetésforgó**.
+- **Játékbeli súgó** minden növény tápanyag-elvitelével (bálázott szalmával és szecskázással is), minden műtrágya tartalmával és **öt kidolgozott példa vetésforgó**.
 
 ## Miért készült?
 
@@ -42,7 +42,7 @@ Mindhárom beleszámít a hozamba, és mindhármat mintavétellel fedheted fel. 
 
 Minden betakarítás elviszi, vissza csak műtrágyával és trágyával kerül. A talaj pH-ja dönti el, mennyit tud felvenni belőle a növény. A célérték alatt csökken a hozam. A térkép a hiányt (mínusz) vagy a többletet (plusz) mutatja kg/ha-ban.
 
-![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-phosphorus.svg)
+![Képernyőkép hamarosan: PF térképmenü, foszfor réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-phosphorus.jpg)
 
 Részletek: [Foszfor](HU-02-Foszfor)
 
@@ -50,7 +50,7 @@ Részletek: [Foszfor](HU-02-Foszfor)
 
 Az elvonás a növénytől függ: a siló, a burgonya és a cukorrépa sokat visz, a gabona keveset. A térkép csak a talaj állapotát mutatja a talajtípus céljához képest. A kálium célja minden növénynél ugyanaz, a növény csak azt változtatja meg, mennyit visz el egy aratás. A talajtípus célértéke fölött a kálium lassan kimosódik, főleg a könnyű talajokon.
 
-![Képernyőkép hamarosan: PF térképmenü, kálium réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-potassium.svg)
+![Képernyőkép hamarosan: PF térképmenü, kálium réteg egy mintavételezett mezőn (jelmagyarázattal)](images/placeholder-home-potassium.jpg)
 
 Részletek: [Kálium](HU-03-Kalium)
 
@@ -62,7 +62,7 @@ Minden hónapban lebomlik, nyáron a leggyorsabban, és közben nitrogént ad a 
 - **Növeli:** az aprított szalma, a trágya, a pillangósok, a lucerna és a takarónövények.
 - Ha túl alacsony, csökken a hozam.
 
-![Képernyőkép hamarosan: Mezőinfó a szerves anyag sorral, mellette az OM réteg](images/placeholder-home-om.svg)
+![Mezőinfó a szerves anyag sorral](images/field-info.jpg)
 
 Részletek: [Szerves anyag](HU-04-Szerves-anyag)
 
@@ -72,7 +72,7 @@ Részletek: [Szerves anyag](HU-04-Szerves-anyag)
 - Automatikus kijuttatási mennyiség foszforra és káliumra (a Precision Farming saját automatája csak a nitrogént kezeli).
 - HUD, amely hektáronként mutatja a kijuttatott N, P₂O₅ és K₂O mennyiséget.
 - Minitérkép-réteg, amely a permetezőben lévő terméket követi.
-- Játékbeli súgóoldal minden növény tápanyagigényével.
+- Játékbeli súgóoldal minden növény tápanyag-elvitelével.
 - Öt kidolgozott példa vetésforgó: [Vetésforgók](HU-06-Vetesforgok)
 
 ## Mi kell hozzá?

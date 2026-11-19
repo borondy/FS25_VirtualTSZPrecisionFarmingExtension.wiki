@@ -52,9 +52,9 @@ A három réteg addig rejtve marad, amíg nem veszel talajmintát, ugyanúgy, mi
 
 ### A térképmenüben
 
-Nyisd meg az ESC menü Térkép oldalát, és válaszd ki a Precision Farming rétegválasztójában a **P2O5**, **K2O** vagy **SzA** (szerves anyag) réteget. A három bejegyzés a Vetőmag-mennyiség után áll. A jelmagyarázat minden sora a sáv értéktartományát és a hozam hozzávetőleges változását mutatja, például `-120 - -80 kg/ha  -4 %`. A százalék növény- és pH-korrekció nélkül számol; a pontos értéket a mezőinfó mutatja.
+Nyisd meg az ESC menü Térkép oldalát, és válaszd ki a Precision Farming rétegválasztójában a **P2O5**, **K2O** vagy **SzA** (szerves anyag) réteget. A három bejegyzés a Vetőmag-mennyiség után áll. A jelmagyarázat minden sora a sáv felső határát és a hozam hozzávetőleges változását mutatja, például `-80 kg/ha  -4 %`. **A százalék a sáv közepén érvényes érték, nem a sáv minimuma vagy maximuma**: a sáv szélén álló mező kicsit többet vagy kevesebbet veszít. Növény- és pH-korrekció nélkül számol; a pontos értéket a mezőinfó mutatja.
 
-![Képernyőkép hamarosan: PF térképmenü, a Foszfor, Kálium és Szerves anyag bejegyzéssel a réteg-választóban](images/placeholder-getting-started-map-menu.svg)
+![Képernyőkép hamarosan: PF térképmenü, a Foszfor, Kálium és Szerves anyag bejegyzéssel a réteg-választóban](images/placeholder-getting-started-map-menu.jpg)
 
 A színek piros-sárga-zöld átmenetet adnak: piros a kevés, zöld a sok. Színtévesztő módban a játék a Precision Farming saját színtévesztő átmenetét használja. A jelmagyarázat ablaka rétegenként ennyit mutat:
 
@@ -74,12 +74,12 @@ A színek piros-sárga-zöld átmenetet adnak: piros a kevés, zöld a sok. Szí
 Ha mintavételezett mezőn állsz, a mezőinfóban megjelenik három új sor. Példa káliumra:
 
 ```
-Kálium (K2O, a céltól): -120 kg/ha K2O
+Kálium (K2O, a céltól) (alacsony): -100 kg/ha K2O
 ```
 
-- Ez a talaj állapota a talajtípus céljához képest (itt 120 kg/ha-ral a cél alatt), ugyanaz az érték, mint a térképen.
+- Ez a talaj állapota a talajtípus céljához képest (itt 100 kg/ha-ral a cél alatt, sárga „alacsony” jelzéssel), ugyanaz az érték, mint a térképen.
 - A kálium célja minden növénynél ugyanaz, ezért csak ez az egy szám áll a sorban, és az automatikus mennyiség pontosan ezt a hiányt juttatja ki.
-- A foszfor sora (`Foszfor (P2O5, a céltól)`) szintén egyetlen számot mutat: a talajtípus céljától mért egyszerű távolságot, például `-150 kg/ha P2O5`. A pH nem változtatja a számot, de a sor színét és a hozamtényezőt igen. Ha a talajban elég a foszfor, de a pH miatt a növény nem tudja felvenni, a sor ezt írja: `alacsony felvehetőség (pH)`. Ezt mésszel javítsd, több foszfor nem segít (lásd [Foszfor](HU-02-Foszfor)).
+- A foszfor sora (`Foszfor (P2O5, a céltól)`) szintén egyetlen számot mutat: a talajtípus céljától mért egyszerű távolságot, például `-60 kg/ha P2O5`. A pH nem változtatja a számot, de a sor színét és a hozamtényezőt igen. Ha a talajban elég a foszfor, de a pH miatt a növény nem tudja felvenni, a sor ezt írja: `alacsony felvehetőség (pH)`. Ezt mésszel javítsd, több foszfor nem segít (lásd [Foszfor](HU-02-Foszfor)).
 
 A szerves anyagnál nincs második szám, csak a céltól való távolság, például `Szerves anyag (a céltól): −0,32 %`.
 
@@ -93,13 +93,13 @@ A sor színe és az utána álló szöveg a **hozamtényezőt** mutatja, vagyis 
 
 Ha a kurzor alatt nincs növény vagy talajtípus, a sor csak az aktuális értéket mutatja, célt nem.
 
-![Képernyőkép hamarosan: Mezőinfó egy mintavételezett mezőn: a három tápanyagsor színekkel és az 'alacsony' jelzéssel](images/placeholder-getting-started-fieldinfo.svg)
+![Mezőinfó egy mintavételezett mezőn: pH, nitrogén, foszfor, kálium és szerves anyag sor színekkel és az 'alacsony' jelzéssel](images/field-info.jpg)
 
 ### Kijuttatás közben
 
 A permetezőn és a szórón a HUD mutatja a kijuttatási mennyiséget, és azt, hogy hektáronként mennyi N, P₂O₅ és K₂O kerül ki. A minitérkép a gépben lévő termékhez illő réteget mutatja. Minden részlet a [Termékek és kijuttatás](HU-05-Termekek-es-kijuttatas) oldalon van.
 
-![Képernyőkép hamarosan: Permetező HUD a kijuttatási mennyiséggel és az N / P2O5 / K2O sorral](images/placeholder-getting-started-hud.svg)
+![A Precision Farming permetezőpanel kijuttatás közben: a termék és l/ha sor, alatta az N | P2O5 | K2O kg/ha sor](images/sprayer-hud.jpg)
 
 ## Az első szezonod
 

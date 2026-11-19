@@ -19,7 +19,7 @@
 
 The mod adds 11 fertilisers to the shop: solids come in big bags (1000 l) for spreaders, liquids in IBCs (1000 l) for sprayers. Prices are game prices scaled from estimated 2026 EU price ratios (not official data); the currency is the game's.
 
-![Screenshot coming soon: Shop: the VirtualTSZ fertilizer products (big bags and IBCs)](images/placeholder-products-shop.svg)
+![The VirtualTSZ fertiliser products in the shop: nine big bags and two IBCs with their price per 1000 l](images/shop-products-en.png)
 
 | Product | Form | N-P₂O₅-K₂O % | Price / 1000 l | Good for |
 |---|---|---|--:|---|
@@ -115,7 +115,7 @@ That is exactly the gap the field info box shows: if it says P −200 and K −1
 
 **The auto rate equals the gap in the field info box.** The next harvest removes nutrients again, and the field info box shows that as a new gap after the harvest, which the next auto rate refills. After a harvest you only add what is missing.
 
-Example: sugar beet on loam, the field info box says `-120 kg/ha K2O`, a gap of 120. The auto rate asks for 120 kg K₂O/ha. Potassium chloride 60 MOP holds 660 kg K₂O per 1000 l, so that is about 182 l/ha, within the product's maximum of 450 l/ha. A bigger gap than 450 l/ha (about 297 kg K₂O) takes **several passes**. Because of the product lock (below), the next pass of the same product only counts on the same pixel after tillage, sowing or harvest; a different product counts at once.
+Example: sugar beet on loam, the field info box says `-100 kg/ha K2O`, a gap of 100. The auto rate asks for 100 kg K₂O/ha. Potassium chloride 60 MOP holds 660 kg K₂O per 1000 l, so that is about 152 l/ha, within the product's maximum of 450 l/ha. A bigger gap than 450 l/ha (about 297 kg K₂O) takes **several passes**. Because of the product lock (below), the next pass of the same product only counts on the same pixel after tillage, sowing or harvest; a different product counts at once.
 
 ### Two paths
 
@@ -141,24 +141,26 @@ A pixel changes only once per product until tillage, sowing or harvest releases 
 
 Two *different* products spread one after another both count on the mod's own maps (P, K, OM). Precision Farming's nitrogen map, however, locks by the soil's spray type, and all of the mod's products use the same type. So the nitrogen of a second product is expected not to reach the PF nitrogen map on the same pixel without tillage in between. This is a **known limitation and not planned to be fixed**: a separate soil type for each product would cost too much performance.
 
-If you want to spread two different products that contain nitrogen one after another, you can use the [FS25_FertilizerStateCleaner](https://github.com/borondy/FS25_FertilizerStateCleaner) mod between the passes. According to the cleaner mod's description, its admin console command `clearFertilizerState [fieldId]` clears the field's fertiliser spray type (it leaves manure and lime alone; in multiplayer only an admin can use it). The command also releases this mod's lock, so the same product counts again afterwards. This page has not tested the cleaner mod itself.
+If you want to spread two different products that contain nitrogen one after another, you can use the [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod between the passes. According to the cleaner mod's description, its admin console command `clearFertilizerState [fieldId]` clears the field's fertiliser spray type (it leaves manure and lime alone; in multiplayer only an admin can use it). The command also releases this mod's lock, so the same product counts again afterwards. This page has not tested the cleaner mod itself.
 
 > [!TIP]
 > You typically need to clear when the previous pass also spread a shop product that contains nitrogen (CAN 27, urea, MAP, NPK, Nitrosol, yeast vinasse), and there has been no sowing, harvest or tillage since. You do not need to clear around manures (they have their own type) or nitrogen-free products (potassium chloride, triple superphosphate, single superphosphate, Patentkali).
 
 ## HUD, minimap, help page
 
-**HUD.** While spreading, two lines show in the top left: the product and l/ha, and below it `N | P2O5 | K2O kg/ha`, the nutrients you apply per hectare. For the base game fertiliser, P and K only show when `baseFertilizer` is on. With the automatic rate on, the HUD also shows the base nutrient, for example `(auto K)`. The HUD line, and whether the HUD value matches the amount really spread, have not been tested in game yet.
+**HUD.** While spreading, the Precision Farming sprayer box shows two lines at its bottom: the product and l/ha, and below it `N | P2O5 | K2O kg/ha`, the nutrients you apply per hectare. For the base game fertiliser, P and K only show when `baseFertilizer` is on. With the automatic rate on, the HUD also shows the base nutrient, for example `(auto K)`. The HUD line, and whether the HUD value matches the amount really spread, have not been tested in game yet.
 
-![Screenshot coming soon: HUD in the top left while spreading (product, l/ha, N | P2O5 | K2O line, auto marker)](images/placeholder-products-hud.svg)
+**Seeders with a fertiliser tank** (fertilising sowing machines) work like sprayers: the HUD, the manual and automatic rate keys and the base nutrient choice are the same, and the nutrients go into the maps while you sow. Not tested in game yet.
+
+![The sprayer box while spreading NPK (8-24-24): application rate, 416 L/HA, and the line N 35 | P2O5 105 | K2O 105 KG/HA](images/sprayer-hud.jpg)
 
 **Minimap.** When you are in a field with a product in the machine, the minimap switches to the layer of the product's largest nutrient: MAP, triple superphosphate and NPK (8-24-24) show P, potassium chloride and Patentkali show K, the manures show N. `Left Alt + .` cycles the layers: Auto › Nitrogen › Phosphorus › Potassium › Organic matter. Changing the product resets it to Auto. In game this was only tried while spreading slurry (the layer followed the product); the rest has not been tested yet.
 
-![Screenshot coming soon: Minimap showing the P2O5 layer while spreading TSP in a field](images/placeholder-products-minimap.svg)
+![The minimap layers, in the order Left Alt + . cycles them: Nitrogen, P2O5, K2O and OM, each with its legend](images/minimap-layers.png)
 
-**Help page.** ESC › Help › VirtualTSZ nutrients lists the N, P₂O₅ and K₂O target of every crop per soil type and the removal of one harvest. The help page reads the data from the loaded map when you open it. The help page has not been tested in game yet.
+**Help page.** ESC › Help › VirtualTSZ nutrients lists, for every crop, what one harvest removes from the soil (N, P₂O₅, K₂O in kg/ha; grain harvest, straw chopped and left on the field). For cereals and other crops where it makes a difference it adds a second line with the totals when the straw is baled, and for a forage harvest. It shows no target values, because the maps show the distance from the soil type target. A second help page, "Fertilizer content", lists every fertilizer and lime of the loaded map with its content per 1000 l (N, P₂O₅, K₂O in kg; the OM gain in percentage points and the pH rise only where the product has one). A third help page, "Using fertilizers", is plain text: the order of work, typical use and an l/ha band for each fertilizer group, a yearly calendar, advice per crop, the game rules to watch and suggested server house rules. The realistic advice on it is general practice, not mod behaviour; the mod does not model incorporation, chloride damage or surface losses. The first two help pages read the data from the loaded map when you open them, so they follow the config and the map.xml. The help pages have not been tested in game yet.
 
-![Screenshot coming soon: In-game help page ESC > Help > VirtualTSZ nutrients, crop requirements list](images/placeholder-products-help.svg)
+![Screenshot coming soon: In-game help page ESC > Help > VirtualTSZ nutrients, crop removal list](images/placeholder-products-help.svg)
 
 ## Keys
 

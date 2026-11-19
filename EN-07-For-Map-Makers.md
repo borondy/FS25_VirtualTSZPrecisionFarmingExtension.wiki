@@ -289,7 +289,7 @@ The file name depends on the bit depth: `vtsz_<id>Map.grle` at 5 bit, `vtsz_<id>
 > [!WARNING]
 > Changing `numChannels` **starts a new map**: the mod does not find the old file saved at the old depth, so the map starts from the `initialValues` and the players' P/K/OM state is lost. The same happens if the saved map has a different size from the Precision Farming soil map: the mod rebuilds the map from the starting values. Do not change the bit depth on a savegame that has been played.
 
-![Screenshot coming soon: log.txt excerpt with the three [VTSZ-NUT] map lines (P, K, OM) at map load](images/placeholder-map-makers-log-lines.svg)
+![Screenshot coming soon: log.txt excerpt with the three [VTSZ-NUT] map lines (P, K, OM) at map load](images/placeholder-map-makers-log-lines.jpg)
 
 On loading you should see three lines in `log.txt`, one per map, for example `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (new map) or ending in `loaded from savegame`.
 

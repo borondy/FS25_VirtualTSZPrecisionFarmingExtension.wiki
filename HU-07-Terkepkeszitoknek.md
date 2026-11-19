@@ -289,7 +289,7 @@ A fájlnév a bitmélységtől függ: 5 bit esetén `vtsz_<id>Map.grle`, bármel
 > [!WARNING]
 > A `numChannels` megváltoztatása **új térképet indít**: a mentésben lévő régi mélységű fájlt a mod nem találja meg (így járnak a régi, 5 bites P és K térképet tartalmazó mentések is: a mod az új, 8 bites fájlt keresi, ezért a P és K a kezdőértékekről indul), ezért a térkép az `initialValues` kezdőértékeiről indul, a játékos addigi P/K/OM állapota elvész. Ugyanez történik, ha a mentett térkép mérete eltér a PF talajtérképétől: a mod újraépíti a térképet a kezdőértékekből. Egy már játszott mentésen ne változtasd a bitmélységet.
 
-![Képernyőkép hamarosan: log.txt részlet a három [VTSZ-NUT] térképsorral (P, K, OM) betöltéskor](images/placeholder-map-makers-log-lines.svg)
+![Képernyőkép hamarosan: log.txt részlet a három [VTSZ-NUT] térképsorral (P, K, OM) betöltéskor](images/placeholder-map-makers-log-lines.jpg)
 
 Betöltéskor a `log.txt`-ben három sort kell látnod, térképenként egyet, például `[VTSZ-NUT] P map 2048 x 2048, 8 bit, step 5, new` (új térkép) vagy a végén `loaded from savegame` (betöltött mentés).
 

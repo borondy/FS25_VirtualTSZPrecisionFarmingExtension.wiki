@@ -73,7 +73,7 @@ Mire jó:
 
 A végén egy `SUMMARY` sor van, a konzol pedig egy összegzést ír: `vtszSelfTest pass=… fail=… warn=… skip=… (… ms) - details in log.txt`. Paraméter nélkül az `all` fut le (a `world` nélkül).
 
-![Képernyőkép hamarosan: log.txt részlet a [VTSZ-NUT] induló sorokkal és egy vtszSelfTest SUMMARY sorral](images/placeholder-technical-console-log.svg)
+![Egy vtszSelfTest all futás eleje a konzolban és a log.txt-ben: ellenőrzésenként egy PASS sor (regisztráció, térkép, config), a BEGIN sorral kezdve](images/selftest-log.png)
 
 <details>
 <summary>Tesztcsoportok és amit ellenőriznek</summary>

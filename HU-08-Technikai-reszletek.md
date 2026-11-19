@@ -20,7 +20,7 @@ A három tápanyagtérkép **mérete mindig a Precision Farming talajtérképén
 | Egység | kg P₂O₅/ha a talajtípus céljától (**relatív**) | kg K₂O/ha a talajtípus céljától (**relatív**) | %-pont a talajtípus céljától (**relatív**) |
 | Bitmélység, lépés | 8 bit, 5 kg | 8 bit, 5 kg | 8 bit, 0,0243 % |
 | Tartomány | −600 … +675 a céltól (kijuttatás +300-ig) | −600 … +675 a céltól | −4,01 … +2,19 a céltól |
-| Jelmagyarázat ablaka | −300 … +100 | −500 … +500 | −1,4 … +0,2 |
+| Jelmagyarázat ablaka | −300 … +100 | −600 … +300 | −1,4 … +0,2 |
 | Mentésfájl | `vtsz_pMap8.grle` | `vtsz_kMap8.grle` | `vtsz_omMap8.grle` |
 
 - A tartomány **kemény korlát**. Ami fölé kerülne, elvész: a határ fölé szórt tápanyag pazarlás. Ez játékszabály, nem a valóság (a valóságban a foszfor a talajban marad).
@@ -48,7 +48,7 @@ Egy pixel **termékenként csak egyszer változik egy menetben**. Így nem dupl�
 - **Termék felvétele vagy törlése eltolja a termékazonosítókat** (a termékek név szerint rendezett sorszáma számít). A mentett térkép a régi azonosítókat tartalmazza, ezért egy menetre a zár tévedhet: egy pixel eggyel több vagy kevesebb kijuttatást kaphat. Új termék hozzáadása után ezt ne tévesszd össze hibával.
 
 > [!NOTE]
-> **Ismert korlát (szándékos): a Precision Farming nitrogéntérképe más szabály szerint zár.** A PF N térképe a talaj spray típusa szerint zár, és a bolti termékek ugyanazt a `FERTILIZER` típust használják. Ha két különböző, nitrogént tartalmazó terméket szórsz egymás után **talajművelés nélkül**, a második termék nitrogénje várhatóan nem kerül a PF N térképére. A P, K és OM ettől még mindkét terméknél rendben számít. Külön talajtípus minden termékhez sokat rontana a futásteljesítményen, ezért nem oldottuk meg. A [FS25_FertilizerStateCleaner](https://github.com/borondy/FS25_FertilizerStateCleaner) mod leírása szerint a `clearFertilizerState [mezőId]` admin parancsa törli a mező műtrágya-permetezési típusát, és ezzel a mod saját zárát is oldja (multiplayerben csak admin használhatja). Magát a cleaner modot ezen az oldalon nem teszteltük.
+> **Ismert korlát (szándékos): a Precision Farming nitrogéntérképe más szabály szerint zár.** A PF N térképe a talaj spray típusa szerint zár, és a bolti termékek ugyanazt a `FERTILIZER` típust használják. Ha két különböző, nitrogént tartalmazó terméket szórsz egymás után **talajművelés nélkül**, a második termék nitrogénje várhatóan nem kerül a PF N térképére. A P, K és OM ettől még mindkét terméknél rendben számít. Külön talajtípus minden termékhez sokat rontana a futásteljesítményen, ezért nem oldottuk meg. A [FS25_NotSoEasyDeveloperControls](https://github.com/borondy/FS25_NotSoEasyDeveloperControls) mod leírása szerint a `clearFertilizerState [mezőId]` admin parancsa törli a mező műtrágya-permetezési típusát, és ezzel a mod saját zárát is oldja (multiplayerben csak admin használhatja). Magát a cleaner modot ezen az oldalon nem teszteltük.
 
 ## Véletlen kerekítés (miért térnek el a pixelek)
 
@@ -95,7 +95,7 @@ Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamté
 
 ## Mezőinfó és mintavétel
 
-![Képernyőkép hamarosan: Mezőinfó doboz zöld, sárga és piros P, K és OM sorral (vtszNutrientSet-tel beállított három érték)](images/placeholder-technical-fieldinfo-colours.svg)
+![Mezőinfó három színnel: a kálium zöld, a foszfor sárga (alacsony felvehetőség, pH), a szerves anyag piros (nagyon alacsony)](images/field-info-colours.png)
 
 - A mezőinfó színe és szövege a **hozamtényezőtől** függ, nem a nyers számtól:
 
@@ -106,14 +106,14 @@ Az aratás három dolgot tesz: elvon a térképből, megállapítja a **hozamté
 | 0,90 alatt | piros, figyelmeztető jellel | „nagyon alacsony" |
 
 - Színtévesztő módban a mod saját színeket használ.
-- Mindhárom sor a **céltól való távolságot** mutatja: P és K `%+d kg/ha`, például `-120 kg/ha K2O`, OM `%+.2f %`, például −0,32 %.
+- Mindhárom sor a **céltól való távolságot** mutatja: P és K `%+d kg/ha`, például `-100 kg/ha K2O`, OM `%+.2f %`, például −0,32 %.
 - A P sora is egyetlen szám. A pH nem változtatja, de a sor színében és a hozamtényezőben benne van; az automatikus mennyiség az egyszerű távolságot használja, a pH-t nem. Az OM soránál sincs második szám. Ha a kurzor alatt nincs növény vagy talajtípus, a sor csak az aktuális értéket mutatja.
 - **A felfedetlen (nem mintavételezett) talajt csak a felület rejti el**: a mezőinfó, a térkép és az automatikus mennyiség nem lát belőle semmit. A kijuttatás, az aratás és a hozamtényező mindig a **valós értékkel** számol, mintavétel nélkül is.
 - A mod nem ír saját hozamadatot a PF mezőinfó dobozába (a PF ott csak N-adatot kezel). A tényező ettől még eljut a mezőinfó „várható hozam" sorába; ezt a sort játékban még nem ellenőriztük.
 
 ## Minitérkép
 
-![Képernyőkép hamarosan: Minitérkép a kálium réteggel, miközben Kálisó 60-nal szórnak egy mezőn, és a Minitérkép réteg üzenet](images/placeholder-technical-minimap-layer.svg)
+![A minitérkép négy rétege jelmagyarázattal: nitrogén (0 - 220 kg/ha), P2O5 (-300 - +100 kg/ha), K2O (-600 - +300 kg/ha) és OM (-1,40 - +0,20 %)](images/minimap-layers.png)
 
 - Szóráskor a minitérkép a termék legnagyobb tartalmú tápanyagának rétegére vált. A szerves trágyáknál (trágya, hígtrágya, fermentált) alapból a nitrogén. A `Bal Alt + .` lapoz: Automatikus, N, P, K, OM. Termékváltáskor visszaáll Automatikusra.
 - A réteget az irányított jármű láncának **első, termékkel teli permetezője** választja, **mezőn**. Lapozás után 3 másodpercig „Minitérkép réteg: …" üzenet látszik.

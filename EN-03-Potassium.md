@@ -160,11 +160,11 @@ Per hectare: 25,000 l of slurry gives about +125 kg K₂O, 20,000 l of manure ab
 
 1. **Soil sampling.** Like the PF nitrogen and pH layers, the K layer stays hidden until you sample the field. Without a sample the layer is empty.
 2. **Map layer.** ESC › Map › PF selector › **Potassium**. The layer shows the distance from the base target: **minus is a deficit, plus is a surplus**. Red-yellow-green up to the target, green up to +200 (no penalty), blue only above +200, where the yield penalty starts. Legend −600 to +300 kg K₂O/ha.
-3. **Field info box.** Standing on a field, you see `Potassium (K2O, vs. target): -120 kg/ha K2O`. It is one number: the distance from the soil type target, here 120 short. If K is short, "low" or "very low" appears next to it.
+3. **Field info box.** Standing on a field, you see `Potassium (K2O, vs. target): -100 kg/ha K2O`. It is one number: the distance from the soil type target, here 100 short. If K is short, "low" or "very low" appears next to it.
 
-![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend −500 to +500 visible)](images/placeholder-potassium-map-layer.svg)
+![PF map menu, K2O layer on a sampled field with the legend (15 bands of 60 kg/ha, upper band limits and the yield change, blue above +200)](images/potassium-layer.png)
 
-![Screenshot coming soon: field info box with the Potassium (K2O) line](images/placeholder-potassium-fieldinfo.svg)
+![Field info box with the Potassium (K2O) line](images/field-info.jpg)
 
 Tried in game (single player) in the earlier, absolute version: the layer in the PF selector, soil sampling, the legend and the field info lines. The distance display in the field info row is new and not yet checked in game, and neither is the K effect in the "expected yield" line of the field info box.
 
@@ -172,7 +172,7 @@ Tried in game (single player) in the earlier, absolute version: the layer in the
 
 ### Same target for every crop
 
-The target does not depend on the crop. Before a crop that takes a lot out (silage maize, sugar beet, potatoes), look at how far the map is below 0 and plan for the removal of the harvest from the table above. The mod's help page lists the soil type targets as content in the soil (ESC › Help › VirtualTSZ nutrients). We have not checked the help page in game yet.
+The target does not depend on the crop. Before a crop that takes a lot out (silage maize, sugar beet, potatoes), look at how far the map is below 0 and plan for the removal of the harvest from the table above. The mod's help page lists the removal of every crop per harvest, with baled straw and forage harvest totals where they differ (ESC › Help › VirtualTSZ nutrients). We have not checked the help page in game yet.
 
 ### Chloride in potassium chloride
 

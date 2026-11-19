@@ -18,7 +18,7 @@
 - **Many ways to put it back:** fertiliser, manure, chopped straw, legumes, alfalfa and catch crops.
 - **Never extra yield:** the mod only takes yield away from what Precision Farming gives when the soil is short of something.
 - **11 shop products** with realistic NPK contents, **automatic application rate** for phosphorus and potassium, an application HUD and a minimap layer.
-- **In-game help page** with the nutrient needs of every crop, and **five worked example crop rotations**.
+- **In-game help page** with the nutrient removal of every crop (also with baled straw and forage harvest), a page with the content of every fertilizer, and **five worked example crop rotations**.
 
 ## Why was it made?
 
@@ -42,7 +42,7 @@ All three count towards the yield, and you reveal all three by soil sampling. Al
 
 Every harvest removes it, and it only comes back with fertiliser and manure. Soil pH decides how much of it the crop can take up, and the field info box shows what is still missing. Below the target value the yield drops. The map shows the deficit (minus) or the surplus (plus) in kg/ha.
 
-![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field (legend visible)](images/placeholder-home-phosphorus.svg)
+![Screenshot coming soon: PF map menu, phosphorus layer on a sampled field (legend visible)](images/placeholder-home-phosphorus.jpg)
 
 Details: [Phosphorus](EN-02-Phosphorus)
 
@@ -50,7 +50,7 @@ Details: [Phosphorus](EN-02-Phosphorus)
 
 Removal depends on the crop: silage, potatoes and sugar beet take a lot, grain takes little. Each crop needs its own amount over the soil type's target, and the field info box shows that target. Above the soil type's target, potassium slowly leaches out, especially on light soils.
 
-![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend visible)](images/placeholder-home-potassium.svg)
+![Screenshot coming soon: PF map menu, potassium layer on a sampled field (legend visible)](images/placeholder-home-potassium.jpg)
 
 Details: [Potassium](EN-03-Potassium)
 
@@ -62,7 +62,7 @@ It decomposes every month, fastest in summer, and releases nitrogen into the Pre
 - **Raises it:** chopped straw, manure, legumes, alfalfa and catch crops.
 - If it gets too low, the yield drops.
 
-![Screenshot coming soon: Field info box with the organic matter line, next to the OM layer](images/placeholder-home-om.svg)
+![Field info box with the organic matter line](images/field-info.jpg)
 
 Details: [Organic matter](EN-04-Organic-Matter)
 
@@ -72,7 +72,7 @@ Details: [Organic matter](EN-04-Organic-Matter)
 - Automatic application rate for phosphorus and potassium (Precision Farming's own automatic rate only handles nitrogen).
 - A HUD that shows the N, P₂O₅ and K₂O you apply per hectare.
 - A minimap layer that follows the product in the sprayer.
-- An in-game help page with the nutrient needs of every crop.
+- An in-game help page with the nutrient removal of every crop.
 - Five worked example crop rotations: [Crop rotations](EN-06-Crop-Rotations)
 
 ## What do you need?

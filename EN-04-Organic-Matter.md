@@ -140,9 +140,9 @@ The harvest values follow the yield only halfway: a poor harvest adds or removes
    The [phosphorus](EN-02-Phosphorus) and [potassium](EN-03-Potassium) maps work the same way: they also show the distance from the soil type's target (0 = on target, minus = deficit, plus = surplus). The difference: organic matter has no crop-specific need on top of the map value, while potassium (and phosphorus on acid soil) show the crop target next to the map value in the field info row.
 4. **Field info box.** The "Organic matter (vs. target)" line shows only the distance, for example `−0.32 %`. The colour follows the yield factor: green at 0.99 or more (down to about −0.2), yellow "low" between 0.90 and 0.99, red "very low" below 0.90 (own colours in colour-blind mode).
 
-![Screenshot coming soon: PF map menu, organic matter layer on a sampled field with the relative legend](images/placeholder-organic-matter-map-layer.svg)
+![PF map menu, OM layer on a sampled field with the relative legend (upper band limits in percentage points and the yield change)](images/om-layer.jpg)
 
-![Screenshot coming soon: field info box with the "Organic matter (vs. target)" line and a yellow "low" mark](images/placeholder-organic-matter-field-info.svg)
+![Field info box with the "Organic matter (vs. target)" line and a yellow "low" mark](images/field-info.jpg)
 
 ## Special rules for OM
 

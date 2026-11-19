@@ -160,11 +160,11 @@ Hektáronként: 25 000 l hígtrágya kb. +125 kg K₂O, 20 000 l trágya kb. +84
 
 1. **Talajmintavétel.** Mint a PF nitrogén- és pH-rétege, a K réteg is rejtett, amíg le nem mintázod a mezőt. Mintavétel nélkül a réteg üres.
 2. **Térképréteg.** ESC › Térkép › PF választó › **Kálium**. Relatív térkép, piros-sárga-zöld a célig, +200-ig zöld (nincs büntetés), csak +200 fölött kék, ahol a hozambüntetés kezdődik; jelmagyarázat −600-tól +300 kg K₂O/ha-ig a céltól. A 0 a talajtípus célértéke.
-3. **Mezőinfó.** A mezőn állva ezt látod: `Kálium (K2O, a céltól): -120 kg/ha K2O`. Egyetlen szám: a talaj távolsága a talajtípus céljától, itt 120 a hiány. Ha kevés a K, mellette "alacsony" vagy "nagyon alacsony" áll.
+3. **Mezőinfó.** A mezőn állva ezt látod: `Kálium (K2O, a céltól): -100 kg/ha K2O`. Egyetlen szám: a talaj távolsága a talajtípus céljától, itt 100 a hiány. Ha kevés a K, mellette "alacsony" vagy "nagyon alacsony" áll.
 
-![Képernyőkép hamarosan: PF térképmenü, a kálium réteg egy mintavételezett mezőn (a −500 … +500 jelmagyarázattal)](images/placeholder-potassium-map-layer.svg)
+![PF térképmenü, K2O réteg egy mintavételezett mezőn, jelmagyarázattal (15 sáv 60 kg/ha-onként, a sávok felső határa és a hozamváltozás, +200 fölött kék)](images/potassium-layer.png)
 
-![Képernyőkép hamarosan: mezőinfó a Kálium (K2O, a céltól) sorral](images/placeholder-potassium-fieldinfo.svg)
+![Mezőinfó a Kálium (K2O, a céltól) sorral](images/field-info.jpg)
 
 Egyjátékos módban az eredeti (abszolút) térképpel játékban kipróbáltuk: a réteg a PF választóban, a mintavétel, a jelmagyarázat és a mezőinfó sorok. A relatív változatot a mezőinfóban játékban még nem próbáltuk végig. A K hatását a mezőinfó "várható hozam" sorában még nem ellenőriztük.
 
@@ -172,7 +172,7 @@ Egyjátékos módban az eredeti (abszolút) térképpel játékban kipróbáltuk
 
 ### Minden növénynél ugyanaz a cél
 
-A cél nem függ a növénytől. Sokat elvivő növény (silókukorica, cukorrépa, burgonya) előtt nézd meg, mennyivel van a térkép 0 alatt, és számolj az aratás elvonásával a fenti táblából. A mod súgója a talajtípusok célját talajtartalomként írja ki (ESC › Súgó › VirtualTSZ tápanyagok). A súgóoldalt játékban még nem ellenőriztük.
+A cél nem függ a növénytől. Sokat elvivő növény (silókukorica, cukorrépa, burgonya) előtt nézd meg, mennyivel van a térkép 0 alatt, és számolj az aratás elvonásával a fenti táblából. A mod súgója minden növény betakarításonkénti elvitelét listázza, bálázott szalmával és szecskázással is, ahol az eltér (ESC › Súgó › VirtualTSZ tápanyagok). A súgóoldalt játékban még nem ellenőriztük.
 
 ### A Kálisó klórtartalma
 
