@@ -16,7 +16,7 @@
 
 ## Install
 
-1. Download the mod: {{RELEASES_URL}}
+1. Download the mod: https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
 2. Put the zip file into the game's `mods` folder. Do not unzip it.
 3. In your savegame's mod list, enable the mod **and its two requirements**:
    - Precision Farming DLC (`FS25_precisionFarming`)

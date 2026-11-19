@@ -16,7 +16,7 @@
 
 ## Telepítés
 
-1. Töltsd le a modot: {{RELEASES_URL}}
+1. Töltsd le a modot: https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
 2. Tedd a zip fájlt a játék `mods` mappájába. Ne csomagold ki.
 3. Kapcsold be a mentésed mod-listáján a modot **és a két előfeltételét**:
    - Precision Farming DLC (`FS25_precisionFarming`)

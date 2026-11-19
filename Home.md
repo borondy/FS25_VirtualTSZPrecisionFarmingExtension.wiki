@@ -84,7 +84,7 @@ Details: [Organic matter](EN-04-Organic-Matter)
 
 On a dedicated server the mod must be installed on the server and on every client.
 
-**Download (GitHub releases):** {{RELEASES_URL}}
+**Download:** https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
 
 ## Where does it stand? (honest status)
 

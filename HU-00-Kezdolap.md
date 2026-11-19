@@ -84,7 +84,7 @@ Részletek: [Szerves anyag](HU-04-Szerves-anyag)
 
 Dedikált szerveren a modot a szerverre és minden kliensre fel kell tenni.
 
-**Letöltés (GitHub kiadások):** {{RELEASES_URL}}
+**Letöltés:** https://sharemods.com/3ezx9j54cuoa/FS25_VirtualTSZPrecisionFarmingExtension.zip.html
 
 ## Hol tart most? (őszinte állapot)
 
